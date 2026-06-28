@@ -1,0 +1,36 @@
+import type { SetField, FieldMatrix } from '../page';
+import GeneratorCheckbox from './Checkbox';
+
+interface FormSectionProps {
+  fieldMatrix: FieldMatrix;
+  setField: SetField;
+}
+export default function FormSection({
+  fieldMatrix,
+  setField,
+}: FormSectionProps) {
+  return (
+    <section>
+      {fieldMatrix.map((row, rowIndex) => {
+        return (
+          <div key={rowIndex}>
+            {row.map((field, columnIndex) => {
+              return (
+                <GeneratorCheckbox
+                  key={`${String(rowIndex)}-${String(columnIndex)}`}
+                  {...{
+                    setField,
+                    fieldName: field.fieldName,
+                    row: rowIndex,
+                    column: columnIndex,
+                    value: Boolean(field.value),
+                  }}
+                />
+              );
+            })}
+          </div>
+        );
+      })}
+    </section>
+  );
+}

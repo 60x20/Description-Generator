@@ -3,6 +3,7 @@
 import { useState } from 'react';
 
 import DescriptionPreview from './_components/DescriptionPreview';
+import FormSection from './_components/FormSection';
 import TitlePreview, {
   type prioritiesHighToLow,
 } from './_components/TitlePreview';
@@ -68,6 +69,7 @@ export default function Generate() {
 
   return (
     <div className="flex flex-col gap-8 p-1">
+      <FormSection {...{ fieldMatrix, setField }} />
       <TitlePreview {...{ fieldMatrix }} />
       <DescriptionPreview {...{ fieldMatrix }} />
     </div>
