@@ -3,6 +3,10 @@
 import { useState } from 'react';
 
 import DescriptionPreview from './_components/DescriptionPreview';
+import TitlePreview, {
+  type prioritiesHighToLow,
+} from './_components/TitlePreview';
+
 /** @TODO get data from database */
 const initialFieldMatrix: FieldMatrix = [
   [
@@ -30,10 +34,11 @@ const initialFieldMatrix: FieldMatrix = [
 ];
 
 export type FieldMatrix = AnyField[][];
+export type Priorities = (typeof prioritiesHighToLow)[number];
 export interface Title {
   text: string;
   /** whether to place */
-  priority?: 'high' | 'mid' | 'low';
+  priority?: Priorities;
   /** where to place
    * @TODO add 'leftmost' | 'rightmost'
    * */
@@ -63,6 +68,7 @@ export default function Generate() {
 
   return (
     <div className="flex flex-col gap-8 p-1">
+      <TitlePreview {...{ fieldMatrix }} />
       <DescriptionPreview {...{ fieldMatrix }} />
     </div>
   );

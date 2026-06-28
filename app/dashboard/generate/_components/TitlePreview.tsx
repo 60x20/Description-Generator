@@ -1,0 +1,79 @@
+import type { FieldMatrix, Priorities, Title } from '../page';
+
+export default function TitlePreview({
+  fieldMatrix,
+}: {
+  fieldMatrix: FieldMatrix;
+}) {
+  const title = generateTitle(fieldMatrix);
+
+  return <section>{title}</section>;
+}
+
+const maxTitleSize = 100;
+export const prioritiesHighToLow = ['high', 'mid', 'low'] as const;
+function generateTitle(fieldMatrix: FieldMatrix): string {
+  // flatten to make it easy to work with
+  const titles: Record<Priorities, Title[]> = {
+    high: [],
+    mid: [],
+    low: [],
+  };
+  for (const row of fieldMatrix) {
+    for (const field of row) {
+      if (field.value === true && field.title) {
+        const priority = field.title.priority ?? 'low';
+        titles[priority].push(field.title);
+      }
+    }
+  }
+
+  // select due to size limit
+  const selectedTitles: Title[] = [];
+  for (const priority of prioritiesHighToLow) {
+    for (const title of titles[priority]) {
+      /** @TODO exit early if very close to size limit as optimization */
+      // check to see if the title would exceed the limit to stay below limit
+      if (
+        calculateLengthFromField(selectedTitles.concat(title)) <= maxTitleSize
+      )
+        selectedTitles.push(title);
+    }
+  }
+
+  // insert low-priority ones first to ensure high-priority ones ordered correctly
+  // selectedTitles is already sorted High => Low
+  const orderedSelectedTitleTexts: string[] = [];
+  const lowToHighSelectedTitles = selectedTitles.toReversed();
+  lowToHighSelectedTitles.forEach((title) => {
+    switch (title.order) {
+      case 'right':
+        orderedSelectedTitleTexts.push(title.text);
+        break;
+      case 'left':
+        orderedSelectedTitleTexts.unshift(title.text);
+        break;
+      case 'mid':
+      default:
+        orderedSelectedTitleTexts.splice(
+          getMiddleIndex(orderedSelectedTitleTexts),
+          0,
+          title.text,
+        );
+    }
+  });
+
+  return orderedSelectedTitleTexts.join(' ');
+
+  function getMiddleIndex(arr: unknown[]) {
+    return Math.floor(arr.length / 2);
+  }
+
+  function calculateLengthFromField(titles: Title[]) {
+    const titleTexts: string[] = [];
+    titles.forEach((title) => {
+      titleTexts.push(title.text);
+    });
+    return titleTexts.join(' ').length;
+  }
+}
