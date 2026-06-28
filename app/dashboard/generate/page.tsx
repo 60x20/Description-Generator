@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 
+import DescriptionPreview from './_components/DescriptionPreview';
 /** @TODO get data from database */
 const initialFieldMatrix: FieldMatrix = [
   [
@@ -62,6 +63,7 @@ export default function Generate() {
 
   return (
     <div className="flex flex-col gap-8 p-1">
+      <DescriptionPreview {...{ fieldMatrix }} />
     </div>
   );
 }
