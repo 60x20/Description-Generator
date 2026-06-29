@@ -16,6 +16,7 @@ export default defineConfig({
   rules: {
     "@typescript-eslint/consistent-type-imports": "error",
     "@typescript-eslint/consistent-type-exports": "error",
+    "@typescript-eslint/switch-exhaustiveness-check": "error",
     /* turn off since too annoying */
     "@typescript-eslint/no-misused-promises": [
       "error",

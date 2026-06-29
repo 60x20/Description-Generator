@@ -58,6 +58,7 @@ function generateTitle(fieldMatrix: FieldMatrix): string {
         orderedSelectedTitleTexts.unshift(title.text);
         break;
       case 'mid':
+      case undefined:
       default:
         orderedSelectedTitleTexts.splice(
           getMiddleIndex(orderedSelectedTitleTexts),
