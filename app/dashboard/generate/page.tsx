@@ -35,6 +35,23 @@ const initialFieldMatrix: FieldMatrix = [
       title: { text: 'VACANT' },
       type: 'checkbox',
     },
+    {
+      fieldName: 'heatingSystem',
+      type: 'select',
+      options: [
+        emptyOption,
+        {
+          optionName: 'Electric',
+          description: 'It has electric heating.',
+          title: { text: 'ELECTRIC HEATING' },
+        },
+        {
+          optionName: 'Coal',
+          description: 'It uses coal for heating.',
+          title: { text: 'COAL HEATING' },
+        },
+      ],
+    },
   ],
 ];
 
