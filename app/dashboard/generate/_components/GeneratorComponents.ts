@@ -31,14 +31,17 @@ export type SetField = (params: {
   column: number;
   newValue: GeneratorComponentProps['value'];
 }) => void;
+interface FieldCoords {
+  row: number;
+  column: number;
+}
 
 /** All data related to a generator component to render the component */
-export interface GeneratorComponentProps {
+export interface GeneratorComponentProps extends FieldCoords {
   fieldName: string;
   value: NonNullable<AnyField['value']>; // ensure non-nullable to avoid uncontrolled inputs
   setField: SetField;
-  row: number;
-  column: number;
+}
 export interface GeneratorCheckboxProps extends GeneratorComponentProps {
   value: boolean;
 }
