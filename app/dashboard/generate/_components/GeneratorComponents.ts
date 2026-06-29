@@ -3,7 +3,7 @@ export type FieldMatrix = AnyField[][];
 export const prioritiesHighToLow = ['high', 'mid', 'low'] as const;
 export type Priorities = (typeof prioritiesHighToLow)[number];
 
-export type Title = TitleWithText | FreeformTitle;
+// export type Title = TitleWithText | FreeformTitle;
 interface TitleProperties {
   /** whether to place */
   priority?: Priorities;
@@ -13,7 +13,7 @@ interface TitleProperties {
   order?: 'left' | 'mid' | 'right';
 }
 /** used when title text is pre-supplied */
-interface TitleWithText extends TitleProperties {
+export interface TitleWithText extends TitleProperties {
   text: string;
 }
 /** used when title text is input itself */

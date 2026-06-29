@@ -2,7 +2,7 @@ import {
   prioritiesHighToLow,
   type FieldMatrix,
   type Priorities,
-  type Title,
+  type TitleWithText,
 } from '../_components/GeneratorComponents';
 
 export default function TitlePreview({
@@ -18,7 +18,7 @@ export default function TitlePreview({
 const maxTitleSize = 100;
 function generateTitle(fieldMatrix: FieldMatrix): string {
   // flatten to make it easy to work with
-  const titles: Record<Priorities, Title[]> = {
+  const titles: Record<Priorities, TitleWithText[]> = {
     high: [],
     mid: [],
     low: [],
@@ -31,6 +31,20 @@ function generateTitle(fieldMatrix: FieldMatrix): string {
           if (field.value === true && field.title) {
             const priority = field.title.priority ?? 'low';
             titles[priority].push(field.title);
+          }
+          break;
+        }
+        case 'number': {
+          // make sure to only push when there's input
+          if (
+            typeof field.value === 'number' &&
+            field.title?.generateTitle === true
+          ) {
+            const priority = field.title.priority ?? 'low';
+            titles[priority].push({
+              ...field.title,
+              text: String(field.value),
+            });
           }
           break;
         }
@@ -48,7 +62,7 @@ function generateTitle(fieldMatrix: FieldMatrix): string {
   }
 
   // select due to size limit
-  const selectedTitles: Title[] = [];
+  const selectedTitles: TitleWithText[] = [];
   for (const priority of prioritiesHighToLow) {
     for (const title of titles[priority]) {
       /** @TODO exit early if very close to size limit as optimization */
@@ -89,7 +103,7 @@ function generateTitle(fieldMatrix: FieldMatrix): string {
     return Math.floor(arr.length / 2);
   }
 
-  function calculateLengthFromField(titles: Title[]) {
+  function calculateLengthFromField(titles: TitleWithText[]) {
     const titleTexts: string[] = [];
     titles.forEach((title) => {
       titleTexts.push(title.text);
