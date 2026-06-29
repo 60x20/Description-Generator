@@ -35,6 +35,14 @@ interface CheckboxField extends Field {
   defaultValue?: boolean;
 }
 
+interface TextField extends Field {
+  type: 'text';
+  /** `''` string for no-input */
+  value?: string;
+  defaultValue?: string;
+  title?: FreeformTitle;
+}
+
 interface EmptyOption {
   optionName: null;
 }
@@ -62,7 +70,7 @@ interface NumberField extends Field {
   title?: FreeformTitle;
 }
 
-type AnyField = CheckboxField | SelectField | NumberField;
+type AnyField = CheckboxField | TextField | SelectField | NumberField;
 
 interface FieldCoords {
   row: number;
@@ -73,6 +81,11 @@ interface SetCheckboxFieldParams extends FieldCoords {
   newValue: NonNullable<CheckboxField['value']>;
 }
 export type SetCheckboxField = (params: SetCheckboxFieldParams) => void;
+
+interface SetTextFieldParams extends FieldCoords {
+  newValue: NonNullable<TextField['value']>;
+}
+export type SetTextField = (params: SetTextFieldParams) => void;
 
 interface SetSelectFieldParams extends FieldCoords {
   newValue: NonNullable<SelectField['value']>;
@@ -92,6 +105,10 @@ export interface GeneratorComponentProps extends FieldCoords {
 export interface GeneratorCheckboxProps extends GeneratorComponentProps {
   value: boolean;
   setField: SetCheckboxField;
+}
+export interface GeneratorTextProps extends GeneratorComponentProps {
+  value: NonNullable<TextField['value']>;
+  setField: SetTextField;
 }
 export interface GeneratorSelectProps extends GeneratorComponentProps {
   options: SelectField['options'];
