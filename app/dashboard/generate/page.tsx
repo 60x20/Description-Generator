@@ -4,9 +4,8 @@ import { useState } from 'react';
 
 import DescriptionPreview from './_components/DescriptionPreview';
 import FormSection from './_components/FormSection';
-import TitlePreview, {
-  type prioritiesHighToLow,
-} from './_components/TitlePreview';
+import TitlePreview from './_components/TitlePreview';
+import type { FieldMatrix } from './_components/GeneratorComponents';
 
 /** @TODO get data from database */
 const initialFieldMatrix: FieldMatrix = [
@@ -33,29 +32,6 @@ const initialFieldMatrix: FieldMatrix = [
     },
   ],
 ];
-
-export type FieldMatrix = AnyField[][];
-export type Priorities = (typeof prioritiesHighToLow)[number];
-export interface Title {
-  text: string;
-  /** whether to place */
-  priority?: Priorities;
-  /** where to place
-   * @TODO add 'leftmost' | 'rightmost'
-   * */
-  order?: 'left' | 'mid' | 'right';
-}
-interface Field {
-  fieldName: string;
-  description: string;
-  title?: Title;
-}
-interface CheckboxField extends Field {
-  type: 'checkbox';
-  value?: boolean;
-  defaultValue?: boolean;
-}
-export type AnyField = CheckboxField;
 
 export default function Generate() {
   const [fieldMatrix, setFieldMatrix] =

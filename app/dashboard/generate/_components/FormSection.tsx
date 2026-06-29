@@ -1,5 +1,6 @@
-import type { SetField, FieldMatrix } from '../page';
+import type { SetField } from '../page';
 import GeneratorCheckbox from './Checkbox';
+import type { FieldMatrix } from './GeneratorComponents';
 
 interface FormSectionProps {
   fieldMatrix: FieldMatrix;

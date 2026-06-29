@@ -1,4 +1,9 @@
-import type { FieldMatrix, Priorities, Title } from '../page';
+import {
+  prioritiesHighToLow,
+  type FieldMatrix,
+  type Priorities,
+  type Title,
+} from './GeneratorComponents';
 
 export default function TitlePreview({
   fieldMatrix,
@@ -11,7 +16,6 @@ export default function TitlePreview({
 }
 
 const maxTitleSize = 100;
-export const prioritiesHighToLow = ['high', 'mid', 'low'] as const;
 function generateTitle(fieldMatrix: FieldMatrix): string {
   // flatten to make it easy to work with
   const titles: Record<Priorities, Title[]> = {
