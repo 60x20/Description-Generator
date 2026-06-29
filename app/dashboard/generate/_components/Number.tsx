@@ -11,7 +11,11 @@ export default function GeneratorNumber({
   column,
 }: GeneratorNumberProps) {
   function changeHandler(e: React.ChangeEvent<HTMLInputElement>) {
-    setField({ row, column, newValue: e.target.valueAsNumber });
+    setField({
+      row,
+      column,
+      newValue: convertNaNToEmptyString(e.target.valueAsNumber), // convert to empty string to allow deletion
+    });
   }
 
   return (
@@ -22,4 +26,8 @@ export default function GeneratorNumber({
       </label>
     </>
   );
+}
+
+function convertNaNToEmptyString(num: number) {
+  return Number.isNaN(num) ? '' : num;
 }
