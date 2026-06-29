@@ -34,6 +34,18 @@ function generateTitle(fieldMatrix: FieldMatrix): string {
           }
           break;
         }
+        case 'text': {
+          // avoid pushing if input is undefined or `''`
+          if (field.value && field.title?.generateTitle === true) {
+            const priority = field.title.priority ?? 'low';
+            titles[priority].push({
+              ...field.title,
+              /** @TODO pass user-selected language if different languages are supported */
+              text: field.value.toLocaleUpperCase(),
+            });
+          }
+          break;
+        }
         case 'number': {
           // make sure to only push when there's input
           if (
