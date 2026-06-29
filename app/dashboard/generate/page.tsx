@@ -7,6 +7,7 @@ import FormSection from './_sections/FormSection';
 import TitlePreview from './_sections/TitlePreview';
 import {
   emptyOption,
+  type SetNumberField,
   type FieldMatrix,
   type SetCheckboxField,
   type SetSelectField,
@@ -72,6 +73,11 @@ export default function Generate() {
     newFieldMatrix[row][column].value = newValue;
     setFieldMatrix(newFieldMatrix);
   };
+  const setNumberField: SetNumberField = ({ row, column, newValue }) => {
+    const newFieldMatrix = [...fieldMatrix];
+    newFieldMatrix[row][column].value = newValue;
+    setFieldMatrix(newFieldMatrix);
+  };
   const setSelectField: SetSelectField = ({ row, column, newValue }) => {
     const newFieldMatrix = [...fieldMatrix];
     newFieldMatrix[row][column].value = newValue;
@@ -80,7 +86,9 @@ export default function Generate() {
 
   return (
     <div className="flex flex-col gap-8 p-1">
-      <FormSection {...{ fieldMatrix, setSelectField, setCheckboxField }} />
+      <FormSection
+        {...{ fieldMatrix, setSelectField, setCheckboxField, setNumberField }}
+      />
       <TitlePreview {...{ fieldMatrix }} />
       <DescriptionPreview {...{ fieldMatrix }} />
     </div>

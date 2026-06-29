@@ -2,18 +2,22 @@ import GeneratorCheckbox from '../_components/Checkbox';
 import type {
   FieldMatrix,
   SetCheckboxField,
+  SetNumberField,
   SetSelectField,
 } from '../_components/GeneratorComponents';
+import GeneratorNumber from '../_components/Number';
 import GeneratorSelect from '../_components/Select';
 
 interface FormSectionProps {
   fieldMatrix: FieldMatrix;
   setCheckboxField: SetCheckboxField;
+  setNumberField: SetNumberField;
   setSelectField: SetSelectField;
 }
 export default function FormSection({
   fieldMatrix,
   setCheckboxField,
+  setNumberField,
   setSelectField,
 }: FormSectionProps) {
   return (
@@ -34,6 +38,19 @@ export default function FormSection({
                         row: rowIndex,
                         column: columnIndex,
                         value: Boolean(field.value),
+                      }}
+                    />
+                  );
+                case 'number':
+                  return (
+                    <GeneratorNumber
+                      key={`${String(rowIndex)}-${String(columnIndex)}`}
+                      {...{
+                        setField: setNumberField,
+                        fieldName: field.fieldName,
+                        row: rowIndex,
+                        column: columnIndex,
+                        value: field.value ?? '',
                       }}
                     />
                   );
