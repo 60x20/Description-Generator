@@ -18,8 +18,21 @@ function generateDescription(fieldMatrix: FieldMatrix): string {
     const descriptionRow: string[] = [];
     for (const field of row) {
       /** @TODO if value undefined use default value or always initialize to default value after retrieving */
-      if (field.value === true) {
-        descriptionRow.push(field.description);
+      switch (field.type) {
+        case 'checkbox': {
+          if (field.value === true) {
+            descriptionRow.push(field.description);
+          }
+          break;
+        }
+        case 'select': {
+          const selectedOption = field.options[field.value ?? 0];
+          // make sure the selected option is not no-select
+          if (selectedOption.optionName) {
+            descriptionRow.push(selectedOption.description);
+          }
+          break;
+        }
       }
     }
     descriptionMatrix.push(descriptionRow);
