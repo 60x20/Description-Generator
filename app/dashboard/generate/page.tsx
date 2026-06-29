@@ -53,6 +53,13 @@ const initialFieldMatrix: FieldMatrix = [
       ],
     },
   ],
+  [
+    {
+      fieldName: 'Area',
+      title: { generateTitle: true },
+      type: 'number',
+    },
+  ],
 ];
 
 export default function Generate() {
