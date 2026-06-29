@@ -3,14 +3,22 @@ export type FieldMatrix = AnyField[][];
 export const prioritiesHighToLow = ['high', 'mid', 'low'] as const;
 export type Priorities = (typeof prioritiesHighToLow)[number];
 
-export interface Title {
-  text: string;
+export type Title = TitleWithText | FreeformTitle;
+interface TitleProperties {
   /** whether to place */
   priority?: Priorities;
   /** where to place
    * @TODO add 'leftmost' | 'rightmost'
    * */
   order?: 'left' | 'mid' | 'right';
+}
+/** used when title text is pre-supplied */
+interface TitleWithText extends TitleProperties {
+  text: string;
+}
+/** used when title text is input itself */
+interface FreeformTitle extends TitleProperties {
+  generateTitle: boolean;
 }
 
 /** All data related to a form field to generate text and render a generator component */
@@ -23,7 +31,7 @@ interface CheckboxField extends Field {
   /** @TODO maybe always require to avoid undefined handling */
   value?: boolean;
   description: string;
-  title?: Title;
+  title?: TitleWithText;
   defaultValue?: boolean;
 }
 
@@ -36,7 +44,7 @@ export const emptyOption: EmptyOption = {
 interface ValidOption {
   optionName: string;
   description: string;
-  title?: Title;
+  title?: TitleWithText;
 }
 interface SelectField extends Field {
   type: 'select';
