@@ -6,8 +6,10 @@ import DescriptionPreview from './_components/DescriptionPreview';
 import FormSection from './_components/FormSection';
 import TitlePreview from './_components/TitlePreview';
 import {
+  emptyOption,
   type FieldMatrix,
   type SetCheckboxField,
+  type SetSelectField,
 } from './_components/GeneratorComponents';
 
 /** @TODO get data from database */
@@ -45,10 +47,15 @@ export default function Generate() {
     newFieldMatrix[row][column].value = newValue;
     setFieldMatrix(newFieldMatrix);
   };
+  const setSelectField: SetSelectField = ({ row, column, newValue }) => {
+    const newFieldMatrix = [...fieldMatrix];
+    newFieldMatrix[row][column].value = newValue;
+    setFieldMatrix(newFieldMatrix);
+  };
 
   return (
     <div className="flex flex-col gap-8 p-1">
-      <FormSection {...{ fieldMatrix, setCheckboxField }} />
+      <FormSection {...{ fieldMatrix, setSelectField, setCheckboxField }} />
       <TitlePreview {...{ fieldMatrix }} />
       <DescriptionPreview {...{ fieldMatrix }} />
     </div>
