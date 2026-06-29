@@ -23,4 +23,4 @@ interface CheckboxField extends Field {
   value?: boolean;
   defaultValue?: boolean;
 }
-export type AnyField = CheckboxField;
+type AnyField = CheckboxField;
