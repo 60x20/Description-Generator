@@ -58,12 +58,12 @@ const initialFieldMatrix: FieldMatrix = [
   [
     {
       fieldName: 'Area',
-      title: { generateTitle: true },
+      title: { addToTitle: true },
       type: 'number',
     },
     {
       fieldName: 'Location',
-      title: { generateTitle: true },
+      title: { addToTitle: true },
       type: 'text',
     },
   ],

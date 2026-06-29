@@ -36,7 +36,7 @@ function generateTitle(fieldMatrix: FieldMatrix): string {
         }
         case 'text': {
           // avoid pushing if input is undefined or `''`
-          if (field.value && field.title?.generateTitle === true) {
+          if (field.value && field.title?.addToTitle === true) {
             const priority = field.title.priority ?? 'low';
             titles[priority].push({
               ...field.title,
@@ -50,7 +50,7 @@ function generateTitle(fieldMatrix: FieldMatrix): string {
           // make sure to only push when there's input
           if (
             typeof field.value === 'number' &&
-            field.title?.generateTitle === true
+            field.title?.addToTitle === true
           ) {
             const priority = field.title.priority ?? 'low';
             titles[priority].push({

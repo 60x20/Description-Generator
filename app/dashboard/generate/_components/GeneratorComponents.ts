@@ -18,7 +18,7 @@ export interface TitleWithText extends TitleProperties {
 }
 /** used when title text is input itself */
 interface FreeformTitle extends TitleProperties {
-  generateTitle: boolean;
+  addToTitle: boolean;
 }
 
 /** All data related to a form field to generate text and render a generator component */
