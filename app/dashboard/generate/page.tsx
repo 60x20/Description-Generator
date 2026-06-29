@@ -60,6 +60,11 @@ const initialFieldMatrix: FieldMatrix = [
       title: { generateTitle: true },
       type: 'number',
     },
+    {
+      fieldName: 'Location',
+      title: { generateTitle: true },
+      type: 'text',
+    },
   ],
 ];
 
