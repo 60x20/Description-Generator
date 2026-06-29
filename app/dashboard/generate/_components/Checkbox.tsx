@@ -1,10 +1,6 @@
 'use client';
 
-import type { GeneratorComponentProps } from './GeneratorComponents';
-
-interface GeneratorCheckboxProps extends GeneratorComponentProps {
-  value: boolean;
-}
+import type { GeneratorCheckboxProps } from './GeneratorComponents';
 
 /** Adds the title and the description if checked, removes if unchecked */
 export default function GeneratorCheckbox({

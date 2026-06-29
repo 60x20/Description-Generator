@@ -39,4 +39,7 @@ export interface GeneratorComponentProps {
   setField: SetField;
   row: number;
   column: number;
+export interface GeneratorCheckboxProps extends GeneratorComponentProps {
+  value: boolean;
+}
 }
