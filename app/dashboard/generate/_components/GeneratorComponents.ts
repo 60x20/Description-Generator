@@ -42,7 +42,7 @@ interface SelectField extends Field {
   type: 'select';
   /** selected option index */
   value?: number;
-  defaultValue?: string;
+  defaultValue?: number;
   options: [EmptyOption, ...ValidOption[]];
 }
 
