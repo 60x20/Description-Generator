@@ -2,9 +2,9 @@
 
 import { useState } from 'react';
 
-import DescriptionPreview from './_components/DescriptionPreview';
-import FormSection from './_components/FormSection';
-import TitlePreview from './_components/TitlePreview';
+import DescriptionPreview from './_sections/DescriptionPreview';
+import FormSection from './_sections/FormSection';
+import TitlePreview from './_sections/TitlePreview';
 import {
   emptyOption,
   type FieldMatrix,

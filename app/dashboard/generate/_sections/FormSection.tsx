@@ -1,10 +1,10 @@
-import GeneratorCheckbox from './Checkbox';
+import GeneratorCheckbox from '../_components/Checkbox';
 import type {
   FieldMatrix,
   SetCheckboxField,
   SetSelectField,
-} from './GeneratorComponents';
-import GeneratorSelect from './Select';
+} from '../_components/GeneratorComponents';
+import GeneratorSelect from '../_components/Select';
 
 interface FormSectionProps {
   fieldMatrix: FieldMatrix;

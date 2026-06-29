@@ -1,4 +1,4 @@
-import type { FieldMatrix } from './GeneratorComponents';
+import type { FieldMatrix } from '../_components/GeneratorComponents';
 
 export default function DescriptionPreview({
   fieldMatrix,

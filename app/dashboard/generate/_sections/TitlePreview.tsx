@@ -3,7 +3,7 @@ import {
   type FieldMatrix,
   type Priorities,
   type Title,
-} from './GeneratorComponents';
+} from '../_components/GeneratorComponents';
 
 export default function TitlePreview({
   fieldMatrix,
