@@ -25,3 +25,18 @@ interface CheckboxField extends Field {
   defaultValue?: boolean;
 }
 type AnyField = CheckboxField;
+
+export type SetField = (params: {
+  row: number;
+  column: number;
+  newValue: GeneratorComponentProps['value'];
+}) => void;
+
+/** All data related to a generator component to render the component */
+export interface GeneratorComponentProps {
+  fieldName: string;
+  value: NonNullable<AnyField['value']>; // ensure non-nullable to avoid uncontrolled inputs
+  setField: SetField;
+  row: number;
+  column: number;
+}

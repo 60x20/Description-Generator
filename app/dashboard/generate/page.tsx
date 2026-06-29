@@ -5,7 +5,7 @@ import { useState } from 'react';
 import DescriptionPreview from './_components/DescriptionPreview';
 import FormSection from './_components/FormSection';
 import TitlePreview from './_components/TitlePreview';
-import type { FieldMatrix } from './_components/GeneratorComponents';
+import type { FieldMatrix, SetField } from './_components/GeneratorComponents';
 
 /** @TODO get data from database */
 const initialFieldMatrix: FieldMatrix = [
@@ -51,9 +51,3 @@ export default function Generate() {
     </div>
   );
 }
-
-export type SetField = (params: {
-  row: number;
-  column: number;
-  newValue: boolean;
-}) => void;

@@ -1,13 +1,9 @@
 'use client';
 
-import type { SetField } from '../page';
+import type { GeneratorComponentProps } from './GeneratorComponents';
 
-interface GeneratorCheckboxProps {
-  fieldName: string;
+interface GeneratorCheckboxProps extends GeneratorComponentProps {
   value: boolean;
-  setField: SetField;
-  row: number;
-  column: number;
 }
 
 /** Adds the title and the description if checked, removes if unchecked */
