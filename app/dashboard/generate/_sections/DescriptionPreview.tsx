@@ -25,6 +25,12 @@ function generateDescription(fieldMatrix: FieldMatrix): string {
           }
           break;
         }
+        case 'number': {
+          if (typeof field.value === 'number') {
+            descriptionRow.push(String(field.value));
+          }
+          break;
+        }
         case 'select': {
           const selectedOption = field.options[field.value ?? 0];
           // make sure the selected option is not no-select
