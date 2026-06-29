@@ -54,7 +54,15 @@ interface SelectField extends Field {
   options: [EmptyOption, ...ValidOption[]];
 }
 
-type AnyField = CheckboxField | SelectField;
+interface NumberField extends Field {
+  type: 'number';
+  /** `''` string for no-input */
+  value?: number | '';
+  defaultValue?: number;
+  title?: FreeformTitle;
+}
+
+type AnyField = CheckboxField | SelectField | NumberField;
 
 interface FieldCoords {
   row: number;
@@ -71,6 +79,11 @@ interface SetSelectFieldParams extends FieldCoords {
 }
 export type SetSelectField = (params: SetSelectFieldParams) => void;
 
+interface SetNumberFieldParams extends FieldCoords {
+  newValue: NonNullable<NumberField['value']>;
+}
+export type SetNumberField = (params: SetNumberFieldParams) => void;
+
 /** All data related to a generator component to render the component */
 export interface GeneratorComponentProps extends FieldCoords {
   fieldName: string;
@@ -84,4 +97,8 @@ export interface GeneratorSelectProps extends GeneratorComponentProps {
   options: SelectField['options'];
   value: number;
   setField: SetSelectField;
+}
+export interface GeneratorNumberProps extends GeneratorComponentProps {
+  value: NonNullable<NumberField['value']>;
+  setField: SetNumberField;
 }
