@@ -25,6 +25,13 @@ function generateDescription(fieldMatrix: FieldMatrix): string {
           }
           break;
         }
+        case 'text': {
+          // if defined and not `''`
+          if (field.value) {
+            descriptionRow.push(field.value);
+          }
+          break;
+        }
         case 'number': {
           if (typeof field.value === 'number') {
             descriptionRow.push(String(field.value));
