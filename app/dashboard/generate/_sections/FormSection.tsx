@@ -4,19 +4,23 @@ import type {
   SetCheckboxField,
   SetNumberField,
   SetSelectField,
+  SetTextField,
 } from '../_components/GeneratorComponents';
 import GeneratorNumber from '../_components/Number';
 import GeneratorSelect from '../_components/Select';
+import GeneratorText from '../_components/Text';
 
 interface FormSectionProps {
   fieldMatrix: FieldMatrix;
   setCheckboxField: SetCheckboxField;
+  setTextField: SetTextField;
   setNumberField: SetNumberField;
   setSelectField: SetSelectField;
 }
 export default function FormSection({
   fieldMatrix,
   setCheckboxField,
+  setTextField,
   setNumberField,
   setSelectField,
 }: FormSectionProps) {
@@ -38,6 +42,19 @@ export default function FormSection({
                         row: rowIndex,
                         column: columnIndex,
                         value: Boolean(field.value),
+                      }}
+                    />
+                  );
+                case 'text':
+                  return (
+                    <GeneratorText
+                      key={`${String(rowIndex)}-${String(columnIndex)}`}
+                      {...{
+                        setField: setTextField,
+                        fieldName: field.fieldName,
+                        row: rowIndex,
+                        column: columnIndex,
+                        value: field.value ?? '',
                       }}
                     />
                   );
