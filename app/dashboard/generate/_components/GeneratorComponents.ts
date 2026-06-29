@@ -13,6 +13,7 @@ export interface Title {
   order?: 'left' | 'mid' | 'right';
 }
 
+/** All data related to a form field to generate text and render a generator component */
 interface Field {
   fieldName: string;
   description: string;
