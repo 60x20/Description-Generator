@@ -26,23 +26,22 @@ interface CheckboxField extends Field {
 }
 type AnyField = CheckboxField;
 
-export type SetField = (params: {
-  row: number;
-  column: number;
-  newValue: GeneratorComponentProps['value'];
-}) => void;
 interface FieldCoords {
   row: number;
   column: number;
 }
+interface SetCheckboxFieldParams extends FieldCoords {
+  newValue: NonNullable<CheckboxField['value']>;
+}
+export type SetCheckboxField = (params: SetCheckboxFieldParams) => void;
 
 /** All data related to a generator component to render the component */
 export interface GeneratorComponentProps extends FieldCoords {
   fieldName: string;
   value: NonNullable<AnyField['value']>; // ensure non-nullable to avoid uncontrolled inputs
-  setField: SetField;
 }
 export interface GeneratorCheckboxProps extends GeneratorComponentProps {
   value: boolean;
+  setField: SetCheckboxField;
 }
 }

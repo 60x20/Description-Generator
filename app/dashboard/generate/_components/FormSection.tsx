@@ -1,13 +1,16 @@
 import GeneratorCheckbox from './Checkbox';
-import type { FieldMatrix, SetField } from './GeneratorComponents';
+import type {
+  FieldMatrix,
+  SetCheckboxField,
+} from './GeneratorComponents';
 
 interface FormSectionProps {
   fieldMatrix: FieldMatrix;
-  setField: SetField;
+  setCheckboxField: SetCheckboxField;
 }
 export default function FormSection({
   fieldMatrix,
-  setField,
+  setCheckboxField,
 }: FormSectionProps) {
   return (
     /** @TODO what about a form element for semantic accuracy */

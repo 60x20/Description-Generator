@@ -5,7 +5,10 @@ import { useState } from 'react';
 import DescriptionPreview from './_components/DescriptionPreview';
 import FormSection from './_components/FormSection';
 import TitlePreview from './_components/TitlePreview';
-import type { FieldMatrix, SetField } from './_components/GeneratorComponents';
+import {
+  type FieldMatrix,
+  type SetCheckboxField,
+} from './_components/GeneratorComponents';
 
 /** @TODO get data from database */
 const initialFieldMatrix: FieldMatrix = [
@@ -37,7 +40,7 @@ export default function Generate() {
   const [fieldMatrix, setFieldMatrix] =
     useState<FieldMatrix>(initialFieldMatrix);
 
-  const setField: SetField = ({ row, column, newValue }) => {
+  const setCheckboxField: SetCheckboxField = ({ row, column, newValue }) => {
     const newFieldMatrix = [...fieldMatrix];
     newFieldMatrix[row][column].value = newValue;
     setFieldMatrix(newFieldMatrix);
@@ -45,7 +48,7 @@ export default function Generate() {
 
   return (
     <div className="flex flex-col gap-8 p-1">
-      <FormSection {...{ fieldMatrix, setField }} />
+      <FormSection {...{ fieldMatrix, setCheckboxField }} />
       <TitlePreview {...{ fieldMatrix }} />
       <DescriptionPreview {...{ fieldMatrix }} />
     </div>
