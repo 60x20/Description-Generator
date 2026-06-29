@@ -66,6 +66,7 @@ export default function Generate() {
   const [fieldMatrix, setFieldMatrix] =
     useState<FieldMatrix>(initialFieldMatrix);
 
+  /** @TODO avoid repetition */
   const setCheckboxField: SetCheckboxField = ({ row, column, newValue }) => {
     const newFieldMatrix = [...fieldMatrix];
     newFieldMatrix[row][column].value = newValue;
