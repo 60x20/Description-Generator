@@ -25,9 +25,24 @@ function generateTitle(fieldMatrix: FieldMatrix): string {
   };
   for (const row of fieldMatrix) {
     for (const field of row) {
-      if (field.value === true && field.title) {
-        const priority = field.title.priority ?? 'low';
-        titles[priority].push(field.title);
+      switch (field.type) {
+        case 'checkbox': {
+          // make sure to only push selected ones
+          if (field.value === true && field.title) {
+            const priority = field.title.priority ?? 'low';
+            titles[priority].push(field.title);
+          }
+          break;
+        }
+        case 'select': {
+          const selectedOption = field.options[field.value ?? 0];
+          // make sure the selected option is not no-select
+          if (selectedOption.optionName && selectedOption.title) {
+            const priority = selectedOption.title.priority ?? 'low';
+            titles[priority].push(selectedOption.title);
+          }
+          break;
+        }
       }
     }
   }
