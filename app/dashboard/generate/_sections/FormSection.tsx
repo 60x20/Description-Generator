@@ -35,6 +35,7 @@ export default function FormSection({
                 case 'checkbox':
                   return (
                     <GeneratorCheckbox
+                      /** @TODO prefer using field-id from the database */
                       key={`${String(rowIndex)}-${String(columnIndex)}`}
                       {...{
                         setField: setCheckboxField,
