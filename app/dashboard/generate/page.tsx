@@ -76,6 +76,7 @@ export default function Generate() {
 
   /** @TODO avoid repetition */
   const setCheckboxField: SetCheckboxField = ({ row, column, newValue }) => {
+    /** @TODO avoid mutating; in a shallow copy, indexes still hold references */
     const newFieldMatrix = [...fieldMatrix];
     newFieldMatrix[row][column].value = newValue;
     setFieldMatrix(newFieldMatrix);
