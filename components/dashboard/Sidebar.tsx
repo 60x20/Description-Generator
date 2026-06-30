@@ -7,12 +7,18 @@ import { usePathname } from 'next/navigation';
 import { useState } from 'react';
 import { Button } from '../ui/button';
 import {
+  LucideCircleCheck,
+  LucideCircleX,
   LucidePanelLeftClose,
   LucidePanelLeftOpen,
 } from 'lucide-react';
 
+import { useEditModeContext } from '@/app/dashboard/generate/_contexts/EditModeProvider';
+
 export default function Sidebar() {
   const pathname = usePathname();
+
+  const { editMode, setEditMode } = useEditModeContext();
 
   const [panelExpanded, setPanelExpanded] = useState(false);
 
@@ -66,6 +72,18 @@ export default function Sidebar() {
       {/* settings */}
       {panelExpanded && (
         <div className="flex flex-col gap-4">
+          <Button
+            onClick={() => {
+              setEditMode(!editMode);
+            }}
+          >
+            Edit mode{' '}
+            {editMode ? (
+              <LucideCircleCheck className="text-green-700" />
+            ) : (
+              <LucideCircleX className="text-red-700" />
+            )}
+          </Button>
         </div>
       )}
       {/* <div className="hover:bg-slate-900">History</div> */}
