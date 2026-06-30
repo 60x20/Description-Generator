@@ -62,7 +62,17 @@ export default function AddGenerator({ addFieldBound }: AddGeneratorProps) {
                 case 'checkbox':
                   return <AddCheckboxField {...{ addFieldBound }} />;
                 case 'text':
-                  return <AddTextField {...{ addFieldBound }} />;
+                  return (
+                    <AddFreeformField
+                      {...{ addFieldBound, fieldType: 'text' }}
+                    />
+                  );
+                case 'number':
+                  return (
+                    <AddFreeformField
+                      {...{ addFieldBound, fieldType: 'number' }}
+                    />
+                  );
             })()}
         </>
       )}
@@ -151,7 +161,10 @@ function AddCheckboxField({ addFieldBound }: AddGeneratorProps) {
   );
 }
 /** @TODO avoid repetition */
-function AddTextField({ addFieldBound }: AddGeneratorProps) {
+function AddFreeformField({
+  addFieldBound,
+  fieldType,
+}: AddGeneratorProps & { fieldType: 'number' | 'text' }) {
   const [includeTitle, setIncludeTitle] = useState(false);
 
   function handleSubmit(e: React.SubmitEvent<HTMLFormElement>) {
@@ -159,8 +172,7 @@ function AddTextField({ addFieldBound }: AddGeneratorProps) {
 
     const formData = new FormData(e.currentTarget);
 
-    const newTextField: FieldMap['text'] = {
-      type: 'text',
+    const newFreeformField: FieldMap[typeof fieldType] = {
       fieldName: formData.get('field-name') as string,
       title: includeTitle
         ? {
@@ -173,12 +185,24 @@ function AddTextField({ addFieldBound }: AddGeneratorProps) {
               (formData.get('title-order') as TitleOrders | '' | null) || 'mid',
           }
         : undefined,
-      /** @TODO handle default values */
-      defaultValue:
-        (formData.get('default-value') as string | null) ?? undefined,
+      ...(() =>
+        fieldType === 'text'
+          ? {
+              type: 'text',
+              defaultValue:
+                (formData.get('default-value') as string | null) ?? undefined,
+            }
+          : {
+              type: 'number',
+              defaultValue: (() => {
+                const defaultValue = formData.get('default-value');
+                if (defaultValue === null) return undefined;
+                return Number(defaultValue);
+              })(),
+            })(),
     };
 
-    addFieldBound(newTextField);
+    addFieldBound(newFreeformField);
 
     e.currentTarget.reset();
   }
@@ -215,7 +239,7 @@ function AddTextField({ addFieldBound }: AddGeneratorProps) {
       </div>
       <label>
         default value
-        <input type="text" name="default-value" />
+        <input type={fieldType} name="default-value" />
       </label>
       <Button type="submit" className="w-fit">
         Submit
