@@ -61,6 +61,8 @@ export default function AddGenerator({ addFieldBound }: AddGeneratorProps) {
               switch (fieldType) {
                 case 'checkbox':
                   return <AddCheckboxField {...{ addFieldBound }} />;
+                case 'text':
+                  return <AddTextField {...{ addFieldBound }} />;
             })()}
         </>
       )}
@@ -141,6 +143,79 @@ function AddCheckboxField({ addFieldBound }: AddGeneratorProps) {
       <label>
         default value
         <input type="checkbox" name="default-value" />
+      </label>
+      <Button type="submit" className="w-fit">
+        Submit
+      </Button>
+    </form>
+  );
+}
+/** @TODO avoid repetition */
+function AddTextField({ addFieldBound }: AddGeneratorProps) {
+  const [includeTitle, setIncludeTitle] = useState(false);
+
+  function handleSubmit(e: React.SubmitEvent<HTMLFormElement>) {
+    e.preventDefault();
+
+    const formData = new FormData(e.currentTarget);
+
+    const newTextField: FieldMap['text'] = {
+      type: 'text',
+      fieldName: formData.get('field-name') as string,
+      title: includeTitle
+        ? {
+            addToTitle: true,
+            priority:
+              // empty string for no-select
+              (formData.get('title-priority') as Priorities | '' | null) ||
+              'low',
+            order:
+              (formData.get('title-order') as TitleOrders | '' | null) || 'mid',
+          }
+        : undefined,
+      /** @TODO handle default values */
+      defaultValue:
+        (formData.get('default-value') as string | null) ?? undefined,
+    };
+
+    addFieldBound(newTextField);
+
+    e.currentTarget.reset();
+  }
+
+  return (
+    <form onSubmit={handleSubmit} className="flex flex-col bg-gray-200">
+      <label>
+        name
+        <input type="text" name="field-name" required />
+      </label>
+      <div>
+        <label>
+          include title
+          <input
+            type="checkbox"
+            checked={includeTitle}
+            onChange={() => {
+              setIncludeTitle(!includeTitle);
+            }}
+          />
+        </label>
+        {includeTitle && (
+          <div className="bg-gray-100">
+            <SelectWithEmptyOption
+              name="title-priority"
+              optionArray={[...prioritiesHighToLow]}
+            />
+            <SelectWithEmptyOption
+              name="title-order"
+              optionArray={[...titleOrders]}
+            />
+          </div>
+        )}
+      </div>
+      <label>
+        default value
+        <input type="text" name="default-value" />
       </label>
       <Button type="submit" className="w-fit">
         Submit
