@@ -73,6 +73,9 @@ export default function AddGenerator({ addFieldBound }: AddGeneratorProps) {
                       {...{ addFieldBound, fieldType: 'number' }}
                     />
                   );
+                case 'select':
+                  return <AddSelectField {...{ addFieldBound }} />;
+              }
             })()}
         </>
       )}
@@ -247,6 +250,38 @@ function AddFreeformField({
     </form>
   );
 }
+
+function AddSelectField({ addFieldBound }: AddGeneratorProps) {
+  function handleSubmit(e: React.SubmitEvent<HTMLFormElement>) {
+    e.preventDefault();
+
+    const formData = new FormData(e.currentTarget);
+
+    const newSelectField: FieldMap['select'] = {
+      type: 'select',
+      fieldName: formData.get('field-name') as string,
+    };
+
+    addFieldBound(newSelectField);
+
+    e.currentTarget.reset();
+  }
+
+  return (
+    <>
+      <form onSubmit={handleSubmit} className="flex flex-col bg-gray-200">
+        <label>
+          name
+          <input type="text" name="field-name" required />
+        </label>
+        <Button type="submit" className="w-fit">
+          Submit
+        </Button>
+      </form>
+    </>
+  );
+}
+
 function SelectWithEmptyOption({
   name,
   optionArray,
