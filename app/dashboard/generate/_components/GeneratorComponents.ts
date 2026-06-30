@@ -3,6 +3,9 @@ export type FieldMatrix = AnyField[][];
 export const prioritiesHighToLow = ['high', 'mid', 'low'] as const;
 export type Priorities = (typeof prioritiesHighToLow)[number];
 
+export const titleOrders = ['left', 'mid', 'right'] as const;
+export type TitleOrders = (typeof titleOrders)[number];
+
 // export type Title = TitleWithText | FreeformTitle;
 interface TitleProperties {
   /** whether to place */
@@ -10,7 +13,7 @@ interface TitleProperties {
   /** where to place
    * @TODO add 'leftmost' | 'rightmost'
    * */
-  order?: 'left' | 'mid' | 'right';
+  order?: TitleOrders;
 }
 /** used when title text is pre-supplied */
 export interface TitleWithText extends TitleProperties {
@@ -70,7 +73,19 @@ interface NumberField extends Field {
   title?: FreeformTitle;
 }
 
-type AnyField = CheckboxField | TextField | SelectField | NumberField;
+export const fieldTypes = [
+  'checkbox',
+  'text',
+  'number',
+  'select',
+] as const satisfies (keyof FieldMap)[];
+export type AnyField = FieldMap[keyof FieldMap];
+export interface FieldMap {
+  checkbox: CheckboxField;
+  text: TextField;
+  select: SelectField;
+  number: NumberField;
+}
 
 export interface FieldCoords {
   row: number;
