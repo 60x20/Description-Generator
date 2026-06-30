@@ -97,9 +97,15 @@ export default function Generate() {
     setFieldMatrix(newFieldMatrix);
   };
 
-  const addField: AddField = ({ row, column, newField }) => {
+  const addField: AddField = (params) => {
+    const { row, newField, addNewRow } = params;
     const newFieldMatrix = [...fieldMatrix];
-    newFieldMatrix[row][column] = newField;
+    if (addNewRow) {
+      newFieldMatrix[row] = [newField];
+    } else {
+      const { column } = params;
+      newFieldMatrix[row][column] = newField;
+    }
     setFieldMatrix(newFieldMatrix);
   };
   return (

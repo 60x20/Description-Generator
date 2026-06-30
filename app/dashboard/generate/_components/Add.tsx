@@ -6,24 +6,19 @@ import {
   fieldTypes,
   type Priorities,
   prioritiesHighToLow,
-  type AddField,
   type AnyField,
-  type FieldCoords,
   titleOrders,
   type TitleOrders,
+  type AddFieldBound,
 } from './GeneratorComponents';
 import { Button } from '@/components/ui/button';
 
-interface AddGeneratorProps extends FieldCoords {
-  addField: AddField;
+interface AddGeneratorProps {
+  addFieldBound: AddFieldBound;
 }
 
 /** adds a new field */
-export default function AddGenerator({
-  addField,
-  row,
-  column,
-}: AddGeneratorProps) {
+export default function AddGenerator({ addFieldBound }: AddGeneratorProps) {
   const [fieldType, setFieldType] = useState<AnyField['type'] | ''>(''); // value for empty option
 
   const [showAddMenu, setShowAddMenu] = useState(false);
@@ -65,7 +60,7 @@ export default function AddGenerator({
             (() => {
               switch (fieldType) {
                 case 'checkbox':
-                  return <AddCheckboxField {...{ row, column, addField }} />;
+                  return <AddCheckboxField {...{ addFieldBound }} />;
             })()}
         </>
       )}
@@ -73,7 +68,7 @@ export default function AddGenerator({
   );
 }
 
-function AddCheckboxField({ addField, row, column }: AddGeneratorProps) {
+function AddCheckboxField({ addFieldBound }: AddGeneratorProps) {
   const [includeTitle, setIncludeTitle] = useState(false);
 
   function handleSubmit(e: React.SubmitEvent<HTMLFormElement>) {
@@ -101,7 +96,7 @@ function AddCheckboxField({ addField, row, column }: AddGeneratorProps) {
         (formData.get('default-value') as boolean | null) ?? undefined,
     };
 
-    addField({ row, column, newField: newCheckboxField });
+    addFieldBound(newCheckboxField);
 
     e.currentTarget.reset();
   }

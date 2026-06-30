@@ -92,12 +92,36 @@ export default function FormSection({
                   );
               }
             })}
+            {/* add a column */}
             <AddGenerator
-              {...{ row: rowIndex, column: row.length, addField }}
+              {...{
+                addFieldBound(newField) {
+                  addField({
+                    row: rowIndex,
+                    column: row.length,
+                    newField,
+                    addNewRow: false,
+                  });
+                },
+              }}
             />
           </div>
         );
       })}
+      <div className="flex flex-row flex-wrap gap-4 bg-gray-300">
+        {/* add a row */}
+        <AddGenerator
+          {...{
+            addFieldBound(newField) {
+              addField({
+                row: fieldMatrix.length,
+                newField,
+                addNewRow: true,
+              });
+            },
+          }}
+        />
+      </div>
     </section>
   );
 }
