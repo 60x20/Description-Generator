@@ -26,10 +26,10 @@ export default function FormSection({
 }: FormSectionProps) {
   return (
     /** @TODO what about a form element for semantic accuracy */
-    <section>
+    <section className="flex flex-col gap-4">
       {fieldMatrix.map((row, rowIndex) => {
         return (
-          <div key={rowIndex}>
+          <div key={rowIndex} className="flex flex-row gap-4 bg-gray-300">
             {row.map((field, columnIndex) => {
               switch (field.type) {
                 case 'checkbox':

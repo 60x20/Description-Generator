@@ -7,10 +7,14 @@ export default function DescriptionPreview({
 }) {
   const description = generateDescription(fieldMatrix);
 
-  return <section>{description}</section>;
+  return (
+    <section className="flex flex-col gap-4 bg-gray-300 p-1">
+      {description}
+    </section>
+  );
 }
 
-function generateDescription(fieldMatrix: FieldMatrix): string {
+function generateDescription(fieldMatrix: FieldMatrix) {
   const descriptionMatrix: string[][] = [];
 
   // extract descriptions of selected fields
@@ -51,10 +55,6 @@ function generateDescription(fieldMatrix: FieldMatrix): string {
     descriptionMatrix.push(descriptionRow);
   }
 
-  // concatenate columns, insert newline for rows
-  let generatedDescription = '';
-  descriptionMatrix.forEach((row) => {
-    generatedDescription += row.join(' ') + '\n';
-  });
-  return generatedDescription;
+  // concatenate columns as <p> rows
+  return descriptionMatrix.map((row, i) => <p key={i}>{row.join(' ')}</p>);
 }

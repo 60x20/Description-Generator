@@ -12,7 +12,11 @@ export default function TitlePreview({
 }) {
   const title = generateTitle(fieldMatrix);
 
-  return <section>{title}</section>;
+  return (
+    <section className="bg-gray-300 p-1">
+      <p>{title}</p>
+    </section>
+  );
 }
 
 const maxTitleSize = 100;
