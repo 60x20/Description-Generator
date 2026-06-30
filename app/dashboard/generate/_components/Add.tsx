@@ -92,8 +92,7 @@ function AddCheckboxField({ addFieldBound }: AddGeneratorProps) {
           }
         : undefined,
       /** @TODO handle default values */
-      defaultValue:
-        (formData.get('default-value') as boolean | null) ?? undefined,
+      defaultValue: Boolean(formData.get('default-value') as 'on' | null),
     };
 
     addFieldBound(newCheckboxField);
