@@ -1,5 +1,7 @@
+import AddGenerator from '../_components/Add';
 import GeneratorCheckbox from '../_components/Checkbox';
 import type {
+  AddField,
   FieldMatrix,
   SetCheckboxField,
   SetNumberField,
@@ -12,6 +14,7 @@ import GeneratorText from '../_components/Text';
 
 interface FormSectionProps {
   fieldMatrix: FieldMatrix;
+  addField: AddField;
   setCheckboxField: SetCheckboxField;
   setTextField: SetTextField;
   setNumberField: SetNumberField;
@@ -19,6 +22,7 @@ interface FormSectionProps {
 }
 export default function FormSection({
   fieldMatrix,
+  addField,
   setCheckboxField,
   setTextField,
   setNumberField,
@@ -88,6 +92,9 @@ export default function FormSection({
                   );
               }
             })}
+            <AddGenerator
+              {...{ row: rowIndex, column: row.length, addField }}
+            />
           </div>
         );
       })}

@@ -12,6 +12,7 @@ import {
   type SetCheckboxField,
   type SetSelectField,
   type SetTextField,
+  type AddField,
 } from './_components/GeneratorComponents';
 
 /** @TODO get data from database */
@@ -95,11 +96,17 @@ export default function Generate() {
     setFieldMatrix(newFieldMatrix);
   };
 
+  const addField: AddField = ({ row, column, newField }) => {
+    const newFieldMatrix = [...fieldMatrix];
+    newFieldMatrix[row][column] = newField;
+    setFieldMatrix(newFieldMatrix);
+  };
   return (
     <div className="flex flex-col gap-8 p-1">
       <FormSection
         {...{
           fieldMatrix,
+          addField,
           setSelectField,
           setCheckboxField,
           setTextField,

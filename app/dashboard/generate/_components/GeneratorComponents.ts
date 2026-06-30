@@ -97,6 +97,11 @@ interface SetNumberFieldParams extends FieldCoords {
 }
 export type SetNumberField = (params: SetNumberFieldParams) => void;
 
+interface AddFieldParams extends FieldCoords {
+  newField: AnyField;
+}
+export type AddField = (params: AddFieldParams) => void;
+
 /** All data related to a generator component to render the component */
 export interface GeneratorComponentProps extends FieldCoords {
   fieldName: string;
