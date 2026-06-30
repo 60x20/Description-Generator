@@ -1,5 +1,5 @@
-import Header from '@/components/dashboard/Header';
-import Sidebar from '@/components/dashboard/Sidebar';
+import Header from './_components/Header';
+import Sidebar from './_components/Sidebar';
 import EditModeProvider from './generate/_contexts/EditModeProvider';
 
 export default function DashboardLayout({
