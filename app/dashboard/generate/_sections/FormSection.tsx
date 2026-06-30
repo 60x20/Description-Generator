@@ -97,6 +97,8 @@ export default function FormSection({
             })}
             {/* add a column */}
             <AddGenerator
+              // keep current column as key to ensure it remounts after addition
+              key={row.length}
               {...{
                 addFieldBound(newField) {
                   addField({
@@ -114,6 +116,8 @@ export default function FormSection({
       <div className="flex flex-row flex-wrap gap-4 bg-gray-300">
         {/* add a row */}
         <AddGenerator
+          // keep current row as key to ensure it remounts after addition
+          key={fieldMatrix.length}
           {...{
             addFieldBound(newField) {
               addField({
