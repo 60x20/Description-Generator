@@ -49,6 +49,7 @@ interface TextField extends Field {
 interface EmptyOption {
   optionName: null;
 }
+/** @TODO maybe prefer an option with `''` as value, and re-type SelectField['value'] as (number | '')  */
 export const emptyOption: EmptyOption = {
   optionName: null,
 } as const;
