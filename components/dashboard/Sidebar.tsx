@@ -4,9 +4,14 @@ import { cn } from '@/lib/utils';
 import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { useState } from 'react';
+import { Button } from '../ui/button';
+import { LucidePanelLeftClose, LucidePanelLeftOpen } from 'lucide-react';
 
-export default function Sidebar({ className }: { className?: string }) {
+export default function Sidebar() {
   const pathname = usePathname();
+
+  const [panelExpanded, setPanelExpanded] = useState(false);
 
   const navItems = [
     { name: 'Generate', href: '/dashboard/generate' },
@@ -17,11 +22,10 @@ export default function Sidebar({ className }: { className?: string }) {
   return (
     <aside
       className={cn(
-        'flex min-h-dvh flex-col gap-4 bg-slate-800 p-2',
-        className,
+        'flex min-h-dvh flex-col gap-4 bg-slate-800 p-2 transition-all duration-300',
+        panelExpanded ? 'w-48' : 'w-16',
       )}
     >
-      {/** @TODO toggle sidebar */}
       <Link href="/dashboard" className="mb-4 w-fit">
         <Image
           src="/generate.svg"
@@ -30,6 +34,14 @@ export default function Sidebar({ className }: { className?: string }) {
           height={'32'}
         ></Image>
       </Link>
+      <Button
+        className="w-fit"
+        onClick={() => {
+          setPanelExpanded(!panelExpanded);
+        }}
+      >
+        {panelExpanded ? <LucidePanelLeftClose /> : <LucidePanelLeftOpen />}
+      </Button>
       {navItems.map((item) => {
         const isActive = pathname === item.href;
         return (
@@ -42,7 +54,7 @@ export default function Sidebar({ className }: { className?: string }) {
                 : 'text-slate-300 hover:bg-slate-900'
             }`}
           >
-            {item.name}
+            {panelExpanded ? item.name : item.name[0]}
           </Link>
         );
       })}
