@@ -72,7 +72,7 @@ interface NumberField extends Field {
 
 type AnyField = CheckboxField | TextField | SelectField | NumberField;
 
-interface FieldCoords {
+export interface FieldCoords {
   row: number;
   column: number;
 }
