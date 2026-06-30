@@ -10,8 +10,11 @@ import {
   titleOrders,
   type TitleOrders,
   type AddFieldBound,
+  emptyOption as emptySelectFieldOption,
+  type ValidOption,
 } from './GeneratorComponents';
 import { Button } from '@/components/ui/button';
+import { Trash2 } from 'lucide-react';
 
 interface AddGeneratorProps {
   addFieldBound: AddFieldBound;
@@ -252,6 +255,20 @@ function AddFreeformField({
 }
 
 function AddSelectField({ addFieldBound }: AddGeneratorProps) {
+  const [includeTitle, setIncludeTitle] = useState(false);
+  const [newOptionMenu, setNewOptionMenu] = useState(false);
+
+  const [options, setOptions] = useState<ValidOption[]>([]);
+
+  function addOption(newOption: ValidOption) {
+    setOptions([...options, newOption]);
+  }
+  function removeOption(optionIndex: number) {
+    const newOptions = [...options];
+    newOptions.splice(optionIndex, 1);
+    setOptions(newOptions);
+  }
+
   function handleSubmit(e: React.SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
 
@@ -260,11 +277,49 @@ function AddSelectField({ addFieldBound }: AddGeneratorProps) {
     const newSelectField: FieldMap['select'] = {
       type: 'select',
       fieldName: formData.get('field-name') as string,
+      /** @TODO make sure at least 1 option exists */
+      options: [emptySelectFieldOption, ...options],
+
+      /** @TODO handle default values */
+      defaultValue: (() => {
+        const defaultValue = formData.get('default-value');
+        if (defaultValue === null) return undefined;
+        return Number(defaultValue) + 1; // add one since 0 is reserved for no-select
+      })(),
     };
 
     addFieldBound(newSelectField);
 
     e.currentTarget.reset();
+  }
+
+  function handleNewOptionSubmit(e: React.SubmitEvent<HTMLFormElement>) {
+    e.preventDefault();
+
+    const formData = new FormData(e.currentTarget);
+
+    const newOption: ValidOption = {
+      optionName: formData.get('option-name') as string,
+      description: formData.get('description') as string,
+      title: includeTitle
+        ? {
+            text: formData.get('title-text') as string,
+            priority:
+              // empty string for no-select
+              (formData.get('title-priority') as Priorities | '' | null) ||
+              'low',
+            order:
+              (formData.get('title-order') as TitleOrders | '' | null) || 'mid',
+          }
+        : undefined,
+    };
+
+    addOption(newOption);
+
+    e.currentTarget.reset();
+    /** @TODO move into its own component and use a key */
+    setNewOptionMenu(false);
+    setIncludeTitle(false);
   }
 
   return (
@@ -274,10 +329,102 @@ function AddSelectField({ addFieldBound }: AddGeneratorProps) {
           name
           <input type="text" name="field-name" required />
         </label>
+        <div>
+          {/** @TODO render more beautifully  */}
+          options:
+          <div className="flex flex-col gap-1">
+            {options.map((option, i) => {
+              return (
+                <p key={i} className="bg-gray-100">
+                  <span>name {option.optionName}, </span>
+                  <span>description {option.description}, </span>
+                  {option.title && (
+                    <>
+                      <span>{option.title.text}</span>
+                      {option.title.priority && (
+                        <span>priority: {option.title.priority}, </span>
+                      )}
+                      {option.title.order && (
+                        <span>order: {option.title.order}</span>
+                      )}
+                    </>
+                  )}
+                  <label>
+                    Default
+                    <input type="radio" name="default-value" value={i} />
+                  </label>
+                  <Button
+                    variant="destructive"
+                    type="button"
+                    onClick={() => {
+                      removeOption(i);
+                    }}
+                  >
+                    Delete
+                    <Trash2 />
+                  </Button>
+                </p>
+              );
+            })}
+          </div>
+          <Button
+            type="button"
+            onClick={() => {
+              setNewOptionMenu(!newOptionMenu);
+            }}
+            className="w-fit"
+          >
+            add new option
+          </Button>
+        </div>
         <Button type="submit" className="w-fit">
           Submit
         </Button>
       </form>
+      {/* for adding options */}
+      {newOptionMenu && (
+        <form onSubmit={handleNewOptionSubmit}>
+          <label>
+            name
+            <input type="text" name="option-name" required />
+          </label>
+          <label>
+            description
+            <input type="text" name="description" required />
+          </label>
+          <div>
+            <label>
+              include title
+              <input
+                type="checkbox"
+                checked={includeTitle}
+                onChange={() => {
+                  setIncludeTitle(!includeTitle);
+                }}
+              />
+            </label>
+            {includeTitle && (
+              <div className="bg-gray-100">
+                <label>
+                  title text
+                  <input type="text" name="title-text" required />
+                </label>
+                <SelectWithEmptyOption
+                  name="title-priority"
+                  optionArray={[...prioritiesHighToLow]}
+                />
+                <SelectWithEmptyOption
+                  name="title-order"
+                  optionArray={[...titleOrders]}
+                />
+              </div>
+            )}
+          </div>
+          <Button type="submit" className="w-fit">
+            Submit
+          </Button>
+        </form>
+      )}
     </>
   );
 }

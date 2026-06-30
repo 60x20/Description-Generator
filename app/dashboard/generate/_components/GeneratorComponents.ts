@@ -53,7 +53,7 @@ interface EmptyOption {
 export const emptyOption: EmptyOption = {
   optionName: null,
 } as const;
-interface ValidOption {
+export interface ValidOption {
   optionName: string;
   description: string;
   title?: TitleWithText;
