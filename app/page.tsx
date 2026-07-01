@@ -1,6 +1,5 @@
-// import Image from 'next/image';
-
 import { Button } from '@/components/ui/button';
+import Image from 'next/image';
 import Link from 'next/link';
 
 export default function Home() {
@@ -9,7 +8,7 @@ export default function Home() {
       <header className="flew-row flex h-8 items-center justify-between bg-white p-1 text-center text-black">
         {/* left group */}
         <div className="flex flex-row items-center gap-4">
-          <span>icon</span>
+          <Image src="/generate.svg" width={32} height={32} alt="icon" />
         </div>
         {/* right group */}
         <div className="flex flex-row items-center gap-4">
