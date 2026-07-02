@@ -11,11 +11,9 @@ export default function DashboardLayout({
     <div className="grid grid-cols-[auto_1fr]">
       <EditModeProvider>
         <Sidebar />
-        <div className="flex flex-col">
+        <div className="grid min-h-dvh grid-rows-[auto_1fr]">
           <Header />
-          <main className="min-h-[calc(100dvh-2rem)] bg-slate-100">
-            {children}
-          </main>
+          <main className="bg-slate-100">{children}</main>
         </div>
       </EditModeProvider>
     </div>
