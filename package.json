@@ -9,8 +9,10 @@
   },
   "dependencies": {
     "@kinde-oss/kinde-auth-nextjs": "^2.13.0",
+    "@neondatabase/serverless": "^1.1.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
+    "drizzle-orm": "^0.45.2",
     "lucide-react": "^1.21.0",
     "next": "^16.2.9",
     "radix-ui": "^1.6.0",
@@ -27,6 +29,7 @@
     "@types/node": "^24.13.2",
     "@types/react": "^19.2.17",
     "@types/react-dom": "^19.2.3",
+    "drizzle-kit": "^0.31.10",
     "eslint": "^9.39.4",
     "eslint-plugin-react-hooks": "^7.1.1",
     "prettier-plugin-tailwindcss": "^0.8.0",
