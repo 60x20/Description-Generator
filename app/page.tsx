@@ -1,6 +1,10 @@
+import {
+  RegisterLink,
+  LoginLink,
+} from '@kinde-oss/kinde-auth-nextjs/components';
+
 import { Button } from '@/components/ui/button';
 import Image from 'next/image';
-import Link from 'next/link';
 
 export default function Home() {
   return (
@@ -12,10 +16,13 @@ export default function Home() {
             <Image src="/generate.svg" width={32} height={32} alt="icon" />
           </div>
           {/* right group */}
-          <div className="flex flex-row items-center gap-4">
+          <div className="flex flex-row items-center gap-2">
             <span>how it works</span>
             <Button asChild>
-              <Link href={'/sign-in'}>sign in</Link>
+              <LoginLink>Log in</LoginLink>
+            </Button>
+            <Button asChild>
+              <RegisterLink>Sign up</RegisterLink>
             </Button>
           </div>
         </header>
