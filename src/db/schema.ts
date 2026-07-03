@@ -1,6 +1,14 @@
+import { sql } from 'drizzle-orm';
 import {
   pgTable,
+  serial,
   varchar,
+  integer,
+  boolean,
+  pgEnum,
+  jsonb,
+  check,
+  unique,
   timestamp,
 } from 'drizzle-orm/pg-core';
 
@@ -11,3 +19,40 @@ export const usersTable = pgTable('users', {
   email: varchar({ length: 255 }).notNull().unique(),
   created_at: timestamp({ withTimezone: true }).defaultNow(),
 });
+
+export const fieldTypeEnum = pgEnum('field_type', [
+  'checkbox',
+  'text',
+  'number',
+  'select',
+]);
+export const titlePriorityEnum = pgEnum('title_priority', [
+  'low',
+  'mid',
+  'high',
+]);
+export const titleOrderEnum = pgEnum('title_order', ['left', 'mid', 'right']);
+export const fieldsTable = pgTable(
+  'fields',
+  {
+    id: serial().primaryKey(),
+    user_id: varchar({ length: 255 })
+      .notNull()
+      .references(() => usersTable.id),
+    row_index: integer().notNull(),
+    column_index: integer().notNull(),
+    field_name: varchar({ length: 255 }).notNull(),
+    field_type: fieldTypeEnum().notNull(),
+    default_value: jsonb().$type<string | number | boolean>(),
+    description: varchar({ length: 255 }),
+    title: varchar({ length: 255 }),
+    add_to_title: boolean(),
+    title_priority: titlePriorityEnum(),
+    title_order: titleOrderEnum(),
+  },
+  (t) => [
+    unique('place').on(t.row_index, t.column_index),
+    check('row_non_negative', sql`${t.row_index} >= 0`),
+    check('column_non_negative', sql`${t.column_index} >= 0`),
+  ],
+);
