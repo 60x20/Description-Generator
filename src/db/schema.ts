@@ -56,3 +56,12 @@ export const fieldsTable = pgTable(
     check('column_non_negative', sql`${t.column_index} >= 0`),
   ],
 );
+
+export const selectOptionsTable = pgTable('select_options', {
+  id: serial().primaryKey(),
+  option_name: varchar({ length: 255 }).notNull(),
+  description: varchar({ length: 255 }).notNull(),
+  title: varchar({ length: 255 }),
+  title_priority: titlePriorityEnum(),
+  title_order: titleOrderEnum(),
+});
