@@ -2,9 +2,9 @@
 
 import { useState } from 'react';
 
-import DescriptionPreview from './_sections/DescriptionPreview';
-import FormSection from './_sections/FormSection';
-import TitlePreview from './_sections/TitlePreview';
+import DescriptionPreview from './DescriptionPreview';
+import FormSection from './FormSection';
+import TitlePreview from './TitlePreview';
 import {
   type SetNumberField,
   type FieldMatrix,
@@ -12,7 +12,7 @@ import {
   type SetSelectField,
   type SetTextField,
   type AddField,
-} from './_components/GeneratorComponents';
+} from '../_components/GeneratorComponents';
 
 export default function Generate() {
   const [fieldMatrix, setFieldMatrix] = useState<FieldMatrix>([]);
