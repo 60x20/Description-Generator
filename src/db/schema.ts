@@ -65,3 +65,5 @@ export const selectOptionsTable = pgTable('select_options', {
   title_priority: titlePriorityEnum(),
   title_order: titleOrderEnum(),
 });
+
+export type DbField = typeof fieldsTable.$inferSelect;

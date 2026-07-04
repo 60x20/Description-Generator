@@ -14,8 +14,13 @@ import {
   type AddField,
 } from '../_components/GeneratorComponents';
 
-export default function Generate() {
-  const [fieldMatrix, setFieldMatrix] = useState<FieldMatrix>([]);
+interface GenerateProps {
+  /** will be altered on the UI, without saving to DB */
+  initialFieldMatrix: FieldMatrix;
+}
+export default function Generate({ initialFieldMatrix }: GenerateProps) {
+  const [fieldMatrix, setFieldMatrix] =
+    useState<FieldMatrix>(initialFieldMatrix);
 
   /** @TODO avoid repetition */
   const setCheckboxField: SetCheckboxField = ({ row, column, newValue }) => {
