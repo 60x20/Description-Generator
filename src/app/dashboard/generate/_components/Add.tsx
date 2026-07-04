@@ -111,6 +111,7 @@ function AddCheckboxField({ addFieldBound }: AddGeneratorProps) {
               (formData.get('title-order') as TitleOrders | '' | null) || 'mid',
           }
         : undefined,
+      value: defaultValue,
     };
 
     e.currentTarget.reset(); // execute before to ensure e.currentTarget exists since async

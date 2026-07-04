@@ -31,8 +31,7 @@ interface Field {
 
 interface CheckboxField extends Field {
   type: 'checkbox';
-  /** @TODO maybe always require to avoid undefined handling */
-  value?: boolean;
+  value: boolean;
   description: string;
   title?: TitleWithText;
 }
