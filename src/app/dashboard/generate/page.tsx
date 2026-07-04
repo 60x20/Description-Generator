@@ -6,7 +6,6 @@ import DescriptionPreview from './_sections/DescriptionPreview';
 import FormSection from './_sections/FormSection';
 import TitlePreview from './_sections/TitlePreview';
 import {
-  emptyOption,
   type SetNumberField,
   type FieldMatrix,
   type SetCheckboxField,
@@ -15,64 +14,8 @@ import {
   type AddField,
 } from './_components/GeneratorComponents';
 
-/** @TODO get data from database */
-const initialFieldMatrix: FieldMatrix = [
-  [
-    {
-      fieldName: 'hasBalcony',
-      description: 'It has a balcony.',
-      title: { text: 'BALCONY' },
-      type: 'checkbox',
-    },
-    {
-      fieldName: 'hasRefrigerator',
-      description: 'It has a refrigerator.',
-      title: { text: 'REFRIGERATOR' },
-      type: 'checkbox',
-    },
-  ],
-  [
-    {
-      fieldName: 'isVacant',
-      description: "It's vacant.",
-      title: { text: 'VACANT' },
-      type: 'checkbox',
-    },
-    {
-      fieldName: 'heatingSystem',
-      type: 'select',
-      options: [
-        emptyOption,
-        {
-          optionName: 'Electric',
-          description: 'It has electric heating.',
-          title: { text: 'ELECTRIC HEATING' },
-        },
-        {
-          optionName: 'Coal',
-          description: 'It uses coal for heating.',
-          title: { text: 'COAL HEATING' },
-        },
-      ],
-    },
-  ],
-  [
-    {
-      fieldName: 'Area',
-      title: { addToTitle: true },
-      type: 'number',
-    },
-    {
-      fieldName: 'Location',
-      title: { addToTitle: true },
-      type: 'text',
-    },
-  ],
-];
-
 export default function Generate() {
-  const [fieldMatrix, setFieldMatrix] =
-    useState<FieldMatrix>(initialFieldMatrix);
+  const [fieldMatrix, setFieldMatrix] = useState<FieldMatrix>([]);
 
   /** @TODO avoid repetition */
   const setCheckboxField: SetCheckboxField = ({ row, column, newValue }) => {
