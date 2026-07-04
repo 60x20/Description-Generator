@@ -27,27 +27,7 @@ export default async function addDbField({
   userId,
 }: AddDbFieldParams) {
   switch (uiFieldData.type) {
-    case 'checkbox': {
-      await db.insert(fieldsTable).values({
-        user_id: userId,
-        field_type: uiFieldData.type,
-        row_index: row,
-        column_index: column,
-        field_name: uiFieldData.fieldName,
-
-        ...(uiFieldData.title
-          ? {
-              title: uiFieldData.title.text,
-              title_priority: uiFieldData.title.priority,
-              title_order: uiFieldData.title.order,
-            }
-          : {}),
-
-        default_value: defaultValue,
-        description: uiFieldData.description,
-      });
-      break;
-    }
+    case 'checkbox':
     case 'number':
     case 'text': {
       await db.insert(fieldsTable).values({
@@ -59,13 +39,18 @@ export default async function addDbField({
 
         ...(uiFieldData.title
           ? {
-              add_to_title: uiFieldData.title.addToTitle,
+              ...(uiFieldData.type === 'checkbox'
+                ? { title: uiFieldData.title.text }
+                : { add_to_title: uiFieldData.title.addToTitle }),
               title_priority: uiFieldData.title.priority,
               title_order: uiFieldData.title.order,
             }
           : {}),
 
         default_value: defaultValue,
+        ...(uiFieldData.type === 'checkbox'
+          ? { description: uiFieldData.description }
+          : {}),
       });
       break;
     }
