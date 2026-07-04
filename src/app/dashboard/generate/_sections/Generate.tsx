@@ -13,6 +13,7 @@ import {
   type SetTextField,
   type AddField,
 } from '../_components/GeneratorComponents';
+import addFieldToDbAction from '@/lib/actions/addFieldToDbAction';
 
 interface GenerateProps {
   /** will be altered on the UI, without saving to DB */
@@ -45,8 +46,8 @@ export default function Generate({ initialFieldMatrix }: GenerateProps) {
     setFieldMatrix(newFieldMatrix);
   };
 
-  const addField: AddField = (params) => {
-    const { row, newField, addNewRow } = params;
+  const addField: AddField = async (params) => {
+    const { row, newField, addNewRow, defaultValue } = params;
     const newFieldMatrix = [...fieldMatrix];
     if (addNewRow) {
       newFieldMatrix[row] = [newField];
@@ -54,6 +55,14 @@ export default function Generate({ initialFieldMatrix }: GenerateProps) {
       const { column } = params;
       newFieldMatrix[row][column] = newField;
     }
+
+    await addFieldToDbAction({
+      row,
+      column: 'column' in params ? params.column : 0,
+      uiFieldData: newField,
+      defaultValue,
+    });
+
     setFieldMatrix(newFieldMatrix);
   };
   return (

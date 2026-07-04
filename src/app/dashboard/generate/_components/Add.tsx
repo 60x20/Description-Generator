@@ -89,10 +89,12 @@ export default function AddGenerator({ addFieldBound }: AddGeneratorProps) {
 function AddCheckboxField({ addFieldBound }: AddGeneratorProps) {
   const [includeTitle, setIncludeTitle] = useState(false);
 
-  function handleSubmit(e: React.SubmitEvent<HTMLFormElement>) {
+  async function handleSubmit(e: React.SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
 
     const formData = new FormData(e.currentTarget);
+
+    const defaultValue = Boolean(formData.get('default-value') as 'on' | null);
 
     const newCheckboxField: FieldMap['checkbox'] = {
       type: 'checkbox',
@@ -113,9 +115,9 @@ function AddCheckboxField({ addFieldBound }: AddGeneratorProps) {
       defaultValue: Boolean(formData.get('default-value') as 'on' | null),
     };
 
-    addFieldBound(newCheckboxField);
+    e.currentTarget.reset(); // execute before to ensure e.currentTarget exists since async
 
-    e.currentTarget.reset();
+    await addFieldBound({ newField: newCheckboxField, defaultValue });
   }
 
   return (
@@ -173,7 +175,7 @@ function AddFreeformField({
 }: AddGeneratorProps & { fieldType: 'number' | 'text' }) {
   const [includeTitle, setIncludeTitle] = useState(false);
 
-  function handleSubmit(e: React.SubmitEvent<HTMLFormElement>) {
+  async function handleSubmit(e: React.SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
 
     const formData = new FormData(e.currentTarget);
@@ -208,9 +210,12 @@ function AddFreeformField({
             })(),
     };
 
-    addFieldBound(newFreeformField);
+    e.currentTarget.reset(); // execute before to ensure e.currentTarget exists since async
 
-    e.currentTarget.reset();
+    await addFieldBound({
+      newField: newFreeformField,
+      defaultValue: newFreeformField.defaultValue,
+    });
   }
 
   return (
@@ -269,7 +274,7 @@ function AddSelectField({ addFieldBound }: AddGeneratorProps) {
     setOptions(newOptions);
   }
 
-  function handleSubmit(e: React.SubmitEvent<HTMLFormElement>) {
+  async function handleSubmit(e: React.SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
 
     const formData = new FormData(e.currentTarget);
@@ -288,9 +293,12 @@ function AddSelectField({ addFieldBound }: AddGeneratorProps) {
       })(),
     };
 
-    addFieldBound(newSelectField);
+    e.currentTarget.reset(); // execute before to ensure e.currentTarget exists since async
 
-    e.currentTarget.reset();
+    await addFieldBound({
+      newField: newSelectField,
+      defaultValue: newSelectField.defaultValue,
+    });
   }
 
   function handleNewOptionSubmit(e: React.SubmitEvent<HTMLFormElement>) {

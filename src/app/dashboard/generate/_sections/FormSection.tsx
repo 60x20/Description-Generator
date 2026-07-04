@@ -104,12 +104,13 @@ export default function FormSection({
                 // keep current column as key to ensure it remounts after addition
                 key={row.length}
                 {...{
-                  addFieldBound(newField) {
-                    addField({
+                  async addFieldBound({ newField, defaultValue }) {
+                    await addField({
                       row: rowIndex,
                       column: row.length,
                       newField,
                       addNewRow: false,
+                      defaultValue,
                     });
                   },
                 }}
@@ -125,11 +126,12 @@ export default function FormSection({
             // keep current row as key to ensure it remounts after addition
             key={fieldMatrix.length}
             {...{
-              addFieldBound(newField) {
-                addField({
+              async addFieldBound({ newField, defaultValue }) {
+                await addField({
                   row: fieldMatrix.length,
                   newField,
                   addNewRow: true,
+                  defaultValue,
                 });
               },
             }}

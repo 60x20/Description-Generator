@@ -115,18 +115,26 @@ export type SetNumberField = (params: SetNumberFieldParams) => void;
 
 interface AddFieldParams extends FieldCoords {
   newField: AnyField;
+  defaultValue?: AnyField['value'];
   addNewRow: false;
 }
 interface AddFieldToNewRowParams {
   newField: AnyField;
+  defaultValue?: AnyField['value'];
   row: number;
   addNewRow: true;
 }
 export type AddField = (
   params: AddFieldParams | AddFieldToNewRowParams,
-) => void;
+) => Promise<void>;
 /** bound to avoid passing data */
-export type AddFieldBound = (newField: AnyField) => void;
+export type AddFieldBound = ({
+  newField,
+  defaultValue,
+}: {
+  newField: AnyField;
+  defaultValue: AnyField['value'];
+}) => Promise<void>;
 
 /** All data related to a generator component to render the component */
 export interface GeneratorComponentProps extends FieldCoords {
