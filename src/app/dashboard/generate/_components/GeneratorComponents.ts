@@ -35,7 +35,6 @@ interface CheckboxField extends Field {
   value?: boolean;
   description: string;
   title?: TitleWithText;
-  defaultValue?: boolean;
 }
 
 interface TextField extends Field {
