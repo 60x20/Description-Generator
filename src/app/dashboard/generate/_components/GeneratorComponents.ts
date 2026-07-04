@@ -29,6 +29,7 @@ interface Field {
   fieldName: string;
 }
 
+/** @TODO rename to UiCheckboxField for separation of concerns with database */
 interface CheckboxField extends Field {
   type: 'checkbox';
   value: boolean;
