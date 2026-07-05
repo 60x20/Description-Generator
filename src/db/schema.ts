@@ -70,3 +70,5 @@ export const selectOptionsTable = pgTable('select_options', {
 });
 
 export type DbField = typeof fieldsTable.$inferSelect;
+
+export type DbSelectOption = typeof selectOptionsTable.$inferSelect;
