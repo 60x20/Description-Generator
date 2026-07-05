@@ -1,14 +1,22 @@
-import type { DbField } from '@/db/schema';
-import type {
-  AnyField,
-  FieldMap,
-  FieldMatrix,
+import type { DbSelectOption } from '@/db/schema';
+import {
+  emptyOption,
+  type ValidOption,
+  type AnyField,
+  type FieldMap,
+  type FieldMatrix,
 } from '../_components/GeneratorComponents';
+import type { DbFieldsWithOptions } from '@/lib/queries/getDbFields';
 
-export default function parseAsFieldMatrix(dbFields: DbField[]): FieldMatrix {
+interface ParseAsFieldMatrixParams {
+  dbFieldsWithOptions: DbFieldsWithOptions;
+}
+export default function parseAsFieldMatrix({
+  dbFieldsWithOptions,
+}: ParseAsFieldMatrixParams): FieldMatrix {
   const fieldMatrix: FieldMatrix = [];
 
-  for (const dbField of dbFields) {
+  for (const dbField of dbFieldsWithOptions.fields) {
     let UiField: AnyField;
 
     switch (dbField.field_type) {
@@ -63,6 +71,37 @@ export default function parseAsFieldMatrix(dbFields: DbField[]): FieldMatrix {
         };
 
         UiField = freeformField;
+
+        break;
+      }
+      case 'select': {
+        const dbSelectOptions: DbSelectOption[] =
+          dbFieldsWithOptions.selectOptions[dbField.id];
+
+        const options: ValidOption[] = dbSelectOptions.map(
+          (dbSelectOption) => ({
+            description: dbSelectOption.description,
+            optionName: dbSelectOption.option_name,
+            ...(dbSelectOption.title
+              ? {
+                  title: {
+                    text: dbSelectOption.title,
+                    priority: dbSelectOption.title_priority ?? undefined,
+                    order: dbSelectOption.title_order ?? undefined,
+                  },
+                }
+              : {}),
+          }),
+        );
+
+        const selectField: FieldMap[typeof dbField.field_type] = {
+          type: 'select',
+          fieldName: dbField.field_name,
+          value: (dbField.default_value as number | null) ?? 0, // default to no-select
+          options: [emptyOption, ...options],
+        };
+
+        UiField = selectField;
 
         break;
       }
