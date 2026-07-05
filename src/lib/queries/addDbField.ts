@@ -25,28 +25,35 @@ export default async function addDbField({
   defaultValue,
   userId,
 }: AddDbFieldParams) {
-  await db.insert(fieldsTable).values({
-    user_id: userId,
-    field_type: uiFieldData.type,
-    row_index: row,
-    column_index: column,
-    field_name: uiFieldData.fieldName,
+  const {
+    0: { fieldId },
+  } = await db
+    .insert(fieldsTable)
+    .values({
+      user_id: userId,
+      field_type: uiFieldData.type,
+      row_index: row,
+      column_index: column,
+      field_name: uiFieldData.fieldName,
 
-    ...(uiFieldData.type !== 'select' && uiFieldData.title
-      ? {
-          ...(uiFieldData.type === 'checkbox'
-            ? { title: uiFieldData.title.text }
-            : { add_to_title: uiFieldData.title.addToTitle }),
-          title_priority: uiFieldData.title.priority,
-          title_order: uiFieldData.title.order,
-        }
-      : {}),
+      ...(uiFieldData.type !== 'select' && uiFieldData.title
+        ? {
+            ...(uiFieldData.type === 'checkbox'
+              ? { title: uiFieldData.title.text }
+              : { add_to_title: uiFieldData.title.addToTitle }),
+            title_priority: uiFieldData.title.priority,
+            title_order: uiFieldData.title.order,
+          }
+        : {}),
 
-    default_value: defaultValue,
-    ...(uiFieldData.type === 'checkbox'
-      ? { description: uiFieldData.description }
-      : {}),
-  });
+      default_value: defaultValue,
+      ...(uiFieldData.type === 'checkbox'
+        ? { description: uiFieldData.description }
+        : {}),
+    })
+    .returning({
+      fieldId: fieldsTable.id,
+    });
 
   if (uiFieldData.type === 'select') {
     const validOptions: ValidOption[] = uiFieldData.options.slice(
@@ -57,6 +64,7 @@ export default async function addDbField({
       validOptions.map((option) => ({
         description: option.description,
         option_name: option.optionName,
+        select_id: fieldId,
         ...(option.title
           ? {
               title: option.title.text,

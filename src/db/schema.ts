@@ -59,6 +59,9 @@ export const fieldsTable = pgTable(
 
 export const selectOptionsTable = pgTable('select_options', {
   id: serial().primaryKey(),
+  select_id: integer()
+    .notNull()
+    .references(() => fieldsTable.id),
   option_name: varchar({ length: 255 }).notNull(),
   description: varchar({ length: 255 }).notNull(),
   title: varchar({ length: 255 }),
