@@ -12,7 +12,7 @@ export default async function addFieldToDbAction(
   const { id } = (await getUser())!;
 
   try {
-    await addDbField({ ...params, userId: id });
+    await addDbField({ ...params, userId: id } as AddDbFieldParams);
     return { success: true };
   } catch (error) {
     console.error(error);
