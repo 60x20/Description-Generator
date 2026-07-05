@@ -24,7 +24,6 @@ interface FreeformTitle extends TitleProperties {
   addToTitle: boolean;
 }
 
-/** All data related to a form field to generate text and render a generator component */
 interface FieldBase {
   fieldName: string;
   type: keyof FieldMap;
@@ -80,6 +79,7 @@ export const fieldTypes = [
   'number',
   'select',
 ] as const satisfies (keyof FieldMap)[];
+/** All data related to a form field to generate text and render a generator component */
 export type UiField = FieldMap[keyof FieldMap];
 export interface FieldMap {
   checkbox: CheckboxField;
