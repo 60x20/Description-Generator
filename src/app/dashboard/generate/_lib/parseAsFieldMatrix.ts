@@ -33,6 +33,39 @@ export default function parseAsFieldMatrix(dbFields: DbField[]): FieldMatrix {
 
         break;
       }
+      case 'number':
+      case 'text': {
+        const freeformField: FieldMap[typeof dbField.field_type] = {
+          fieldName: dbField.field_name,
+
+          ...(dbField.field_type === 'text'
+            ? {
+                type: 'text',
+                value: (dbField.default_value as string | null) ?? '',
+              }
+            : {
+                type: 'number',
+                value:
+                  typeof dbField.default_value === 'number'
+                    ? dbField.default_value
+                    : '', // allow empty input
+              }),
+
+          ...(dbField.add_to_title === true
+            ? {
+                title: {
+                  addToTitle: dbField.add_to_title,
+                  priority: dbField.title_priority ?? undefined,
+                  order: dbField.title_order ?? undefined,
+                },
+              }
+            : {}),
+        };
+
+        UiField = freeformField;
+
+        break;
+      }
     }
 
     if (fieldMatrix[dbField.row_index]) {
