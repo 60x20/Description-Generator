@@ -1,4 +1,4 @@
-export type FieldMatrix = AnyField[][];
+export type FieldMatrix = UiField[][];
 
 export const prioritiesHighToLow = ['high', 'mid', 'low'] as const;
 export type Priorities = (typeof prioritiesHighToLow)[number];
@@ -31,7 +31,6 @@ interface FieldBase {
   value?: FieldMap[keyof FieldMap]['value'];
 }
 
-/** @TODO rename to UiCheckboxField for separation of concerns with database */
 interface CheckboxField extends FieldBase {
   type: 'checkbox';
   value: boolean;
@@ -81,7 +80,7 @@ export const fieldTypes = [
   'number',
   'select',
 ] as const satisfies (keyof FieldMap)[];
-export type AnyField = FieldMap[keyof FieldMap];
+export type UiField = FieldMap[keyof FieldMap];
 export interface FieldMap {
   checkbox: CheckboxField;
   text: TextField;
@@ -115,13 +114,13 @@ interface SetNumberFieldParams extends FieldCoords {
 export type SetNumberField = (params: SetNumberFieldParams) => void;
 
 interface AddFieldParams extends FieldCoords {
-  newField: AnyField;
-  defaultValue?: AnyField['value'];
+  newField: UiField;
+  defaultValue?: UiField['value'];
   addNewRow: false;
 }
 interface AddFieldToNewRowParams {
-  newField: AnyField;
-  defaultValue?: AnyField['value'];
+  newField: UiField;
+  defaultValue?: UiField['value'];
   row: number;
   addNewRow: true;
 }
@@ -133,14 +132,14 @@ export type AddFieldBound = ({
   newField,
   defaultValue,
 }: {
-  newField: AnyField;
-  defaultValue: AnyField['value'];
+  newField: UiField;
+  defaultValue: UiField['value'];
 }) => Promise<void>;
 
 /** All data related to a generator component to render the component */
 export interface GeneratorComponentProps extends FieldCoords {
   fieldName: string;
-  value: NonNullable<AnyField['value']>; // ensure non-nullable to avoid uncontrolled inputs
+  value: NonNullable<UiField['value']>; // ensure non-nullable to avoid uncontrolled inputs
 }
 export interface GeneratorCheckboxProps extends GeneratorComponentProps {
   value: boolean;

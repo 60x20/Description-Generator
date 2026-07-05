@@ -6,7 +6,7 @@ import {
   fieldTypes,
   type Priorities,
   prioritiesHighToLow,
-  type AnyField,
+  type UiField,
   titleOrders,
   type TitleOrders,
   type AddFieldBound,
@@ -22,7 +22,7 @@ interface AddGeneratorProps {
 
 /** adds a new field */
 export default function AddGenerator({ addFieldBound }: AddGeneratorProps) {
-  const [fieldType, setFieldType] = useState<AnyField['type'] | ''>(''); // value for empty option
+  const [fieldType, setFieldType] = useState<UiField['type'] | ''>(''); // value for empty option
 
   const [showAddMenu, setShowAddMenu] = useState(false);
 
@@ -46,7 +46,7 @@ export default function AddGenerator({ addFieldBound }: AddGeneratorProps) {
               name="field-type"
               value={fieldType}
               onChange={(e) => {
-                setFieldType(e.target.value as AnyField['type']);
+                setFieldType(e.target.value as UiField['type']);
               }}
             >
               {emptyOption}

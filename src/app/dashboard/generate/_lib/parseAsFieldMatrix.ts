@@ -2,7 +2,7 @@ import type { DbSelectOption } from '@/db/schema';
 import {
   emptyOption,
   type ValidOption,
-  type AnyField,
+  type UiField,
   type FieldMap,
   type FieldMatrix,
 } from '../_components/GeneratorComponents';
@@ -17,7 +17,7 @@ export default function parseAsFieldMatrix({
   const fieldMatrix: FieldMatrix = [];
 
   for (const dbField of dbFieldsWithOptions.fields) {
-    let UiField: AnyField;
+    let UiField: UiField;
 
     switch (dbField.field_type) {
       case 'checkbox': {
@@ -110,7 +110,7 @@ export default function parseAsFieldMatrix({
     if (fieldMatrix[dbField.row_index]) {
       fieldMatrix[dbField.row_index][dbField.column_index] = UiField;
     } else {
-      const newRow: AnyField[] = [];
+      const newRow: UiField[] = [];
       newRow[dbField.column_index] = UiField;
       fieldMatrix[dbField.row_index] = newRow;
     }
