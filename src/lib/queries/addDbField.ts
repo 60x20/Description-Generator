@@ -5,13 +5,12 @@ import type {
 import { db } from '@/db';
 import { fieldsTable, selectOptionsTable } from '@/db/schema';
 
-export type AddDbFieldParams =
-  (
-    | AddDbFieldParamsBase<'checkbox'>
-    | AddDbFieldParamsBase<'number'>
-    | AddDbFieldParamsBase<'text'>
-    | AddDbFieldParamsBase<'select'>
-  ) & { userId: string };
+export type AddDbFieldParams = (
+  | AddDbFieldParamsBase<'checkbox'>
+  | AddDbFieldParamsBase<'number'>
+  | AddDbFieldParamsBase<'text'>
+  | AddDbFieldParamsBase<'select'>
+) & { userId: string };
 
 interface AddDbFieldParamsBase<T extends keyof FieldMap> {
   row: number;
