@@ -25,19 +25,21 @@ interface FreeformTitle extends TitleProperties {
 }
 
 /** All data related to a form field to generate text and render a generator component */
-interface Field {
+interface FieldBase {
   fieldName: string;
+  type: keyof FieldMap;
+  value?: FieldMap[keyof FieldMap]['value'];
 }
 
 /** @TODO rename to UiCheckboxField for separation of concerns with database */
-interface CheckboxField extends Field {
+interface CheckboxField extends FieldBase {
   type: 'checkbox';
   value: boolean;
   description: string;
   title?: TitleWithText;
 }
 
-interface TextField extends Field {
+interface TextField extends FieldBase {
   type: 'text';
   /** `''` string for no-input */
   value?: string;
@@ -57,7 +59,7 @@ export interface ValidOption {
   description: string;
   title?: TitleWithText;
 }
-interface SelectField extends Field {
+interface SelectField extends FieldBase {
   type: 'select';
   /** selected option index */
   value?: number;
@@ -65,7 +67,7 @@ interface SelectField extends Field {
   options: [EmptyOption, ...ValidOption[]];
 }
 
-interface NumberField extends Field {
+interface NumberField extends FieldBase {
   type: 'number';
   /** `''` string for no-input */
   value?: number | '';
