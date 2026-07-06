@@ -5,34 +5,32 @@ import js from "@eslint/js";
 import tseslint from "typescript-eslint";
 import reactHooks from "eslint-plugin-react-hooks";
 
-export default defineConfig({
-  extends: [
-    js.configs.recommended,
-    ...tseslint.configs.strictTypeChecked,
-    reactHooks.configs.flat["recommended-latest"],
-    nextPlugin.configs.recommended,
-    nextPlugin.configs["core-web-vitals"],
-  ],
-  rules: {
-    "@typescript-eslint/consistent-type-imports": "error",
-    "@typescript-eslint/consistent-type-exports": "error",
-    "@typescript-eslint/switch-exhaustiveness-check": "error",
-    /* turn off since too annoying */
-    "@typescript-eslint/no-misused-promises": [
-      "error",
-      { checksVoidReturn: false },
+export default defineConfig(
+  // global ignores
+  { ignores: [".next/**", "out/**", "build/**", "next-env.d.ts"] },
+  // main app config
+  {
+    files: ["./src/**/*.{ts,tsx}"],
+    extends: [
+      js.configs.recommended,
+      ...tseslint.configs.strictTypeChecked,
+      reactHooks.configs.flat["recommended-latest"],
+      nextPlugin.configs.recommended,
+      nextPlugin.configs["core-web-vitals"],
     ],
+    rules: {
+      "@typescript-eslint/consistent-type-imports": "error",
+      "@typescript-eslint/consistent-type-exports": "error",
+      "@typescript-eslint/switch-exhaustiveness-check": "error",
+      /* turn off since too annoying */
+      "@typescript-eslint/no-misused-promises": [
+        "error",
+        { checksVoidReturn: false },
+      ],
+    },
+    languageOptions: {
+      ecmaVersion: 2020,
+      parserOptions: { projectService: true },
+    },
   },
-  files: ["**/*.{ts,tsx}"],
-  languageOptions: {
-    ecmaVersion: 2020,
-    parserOptions: { projectService: true },
-  },
-  ignores: [
-    // Default ignores of eslint-config-next:
-    ".next/**",
-    "out/**",
-    "build/**",
-    "next-env.d.ts",
-  ],
-});
+);
