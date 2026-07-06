@@ -6,6 +6,7 @@ import {
   mockGeneratedTitle,
   mockOrderedSelectedTitles,
   mockSelectedTitles,
+  mockSelectedTitlesLength,
 } from '@tests/mockFieldMatrix';
 
 const {
@@ -14,6 +15,7 @@ const {
   selectTitlesUntilLimit,
   orderSelectedTitles,
   getMiddleIndex,
+  calculateTextLengthFromTitles,
 } = testExports!;
 
 describe('generateTitle()', () => {
@@ -52,5 +54,12 @@ describe('getMiddleIndex()', () => {
     { arr: Array.from({ length: 0 }), middleIndex: 0, desc: '0' },
   ])('should return the middle index for $desc', ({ arr, middleIndex }) => {
     expect(getMiddleIndex(arr)).toBe(middleIndex);
+  });
+});
+describe('calculateTextLengthFromTitles()', () => {
+  it('should calculate concatenated title text length correctly', () => {
+    expect(calculateTextLengthFromTitles(mockSelectedTitles)).toBe(
+      mockSelectedTitlesLength,
+    );
   });
 });

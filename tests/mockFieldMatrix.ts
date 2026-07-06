@@ -81,6 +81,8 @@ export const mockOrderedSelectedTitles: string[] = [
   '100',
   'BALCONY',
 ];
+export const mockSelectedTitlesLength =
+  mockOrderedSelectedTitles.join(' ').length;
 
 export const mockGeneratedDescription =
   'Los Angeles 100\nIt has a balcony.\nIt has electric heating.';
