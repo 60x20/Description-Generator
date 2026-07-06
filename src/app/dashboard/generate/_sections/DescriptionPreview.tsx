@@ -14,7 +14,8 @@ export default function DescriptionPreview({
   );
 }
 
-function generateDescription(fieldMatrix: FieldMatrix) {
+/** @internal exported for unit testing */
+export function generateDescription(fieldMatrix: FieldMatrix) {
   const descriptionMatrix: string[][] = [];
 
   // extract descriptions of selected fields
