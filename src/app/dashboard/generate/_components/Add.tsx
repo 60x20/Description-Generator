@@ -179,6 +179,19 @@ function AddFreeformField({
 
     const formData = new FormData(e.currentTarget);
 
+    const defaultValue = {
+      get text() {
+        return (formData.get('default-value') as string | null) ?? undefined;
+      },
+      get number() {
+        return (() => {
+          const defaultValue = formData.get('default-value');
+          if (defaultValue === null) return undefined;
+          return Number(defaultValue);
+        })();
+      },
+    };
+
     const newFreeformField: FieldMap[typeof fieldType] = {
       fieldName: formData.get('field-name') as string,
       title: includeTitle
@@ -196,16 +209,11 @@ function AddFreeformField({
         fieldType === 'text'
           ? {
               type: 'text',
-              defaultValue:
-                (formData.get('default-value') as string | null) ?? undefined,
+              value: defaultValue.text ?? '',
             }
           : {
               type: 'number',
-              defaultValue: (() => {
-                const defaultValue = formData.get('default-value');
-                if (defaultValue === null) return undefined;
-                return Number(defaultValue);
-              })(),
+              value: defaultValue.number ?? '',
             })(),
     };
 
@@ -213,7 +221,7 @@ function AddFreeformField({
 
     await addFieldBound({
       newField: newFreeformField,
-      defaultValue: newFreeformField.defaultValue,
+      defaultValue: defaultValue[fieldType],
     });
   }
 
@@ -278,25 +286,25 @@ function AddSelectField({ addFieldBound }: AddGeneratorProps) {
 
     const formData = new FormData(e.currentTarget);
 
+    const defaultValue = (() => {
+      const defaultValue = formData.get('default-value');
+      if (defaultValue === null) return undefined;
+      return Number(defaultValue) + 1; // add one since 0 is reserved for no-select
+    })();
+
     const newSelectField: FieldMap['select'] = {
       type: 'select',
       fieldName: formData.get('field-name') as string,
       /** @TODO make sure at least 1 option exists */
       options: [emptySelectFieldOption, ...options],
-
-      /** @TODO handle default values */
-      defaultValue: (() => {
-        const defaultValue = formData.get('default-value');
-        if (defaultValue === null) return undefined;
-        return Number(defaultValue) + 1; // add one since 0 is reserved for no-select
-      })(),
+      value: defaultValue ?? 0, // default to no-select
     };
 
     e.currentTarget.reset(); // execute before to ensure e.currentTarget exists since async
 
     await addFieldBound({
       newField: newSelectField,
-      defaultValue: newSelectField.defaultValue,
+      defaultValue: defaultValue,
     });
   }
 
