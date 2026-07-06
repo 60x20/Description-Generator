@@ -21,7 +21,8 @@ export default function TitlePreview({
 
 /** @TODO make maxTitleSize a dynamic user preference */
 const maxTitleSize = 100;
-function generateTitle(fieldMatrix: FieldMatrix): string {
+/** @internal exported for unit testing */
+export function generateTitle(fieldMatrix: FieldMatrix): string {
   // flatten to make it easy to work with
   const titles: Record<Priorities, TitleWithText[]> = {
     high: [],
