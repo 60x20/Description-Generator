@@ -24,7 +24,7 @@ function generateDescription(fieldMatrix: FieldMatrix) {
       /** @TODO if value undefined use default value or always initialize to default value after retrieving */
       switch (field.type) {
         case 'checkbox': {
-          if (field.value === true) {
+          if (field.value) {
             descriptionRow.push(field.description);
           }
           break;
@@ -43,7 +43,7 @@ function generateDescription(fieldMatrix: FieldMatrix) {
           break;
         }
         case 'select': {
-          const selectedOption = field.options[field.value ?? 0];
+          const selectedOption = field.options[field.value];
           // make sure the selected option is not no-select
           if (selectedOption.optionName) {
             descriptionRow.push(selectedOption.description);

@@ -32,7 +32,7 @@ function generateTitle(fieldMatrix: FieldMatrix): string {
       switch (field.type) {
         case 'checkbox': {
           // make sure to only push selected ones
-          if (field.value === true && field.title) {
+          if (field.value && field.title) {
             const priority = field.title.priority ?? 'low';
             titles[priority].push(field.title);
           }
@@ -65,7 +65,7 @@ function generateTitle(fieldMatrix: FieldMatrix): string {
           break;
         }
         case 'select': {
-          const selectedOption = field.options[field.value ?? 0];
+          const selectedOption = field.options[field.value];
           // make sure the selected option is not no-select
           if (selectedOption.optionName && selectedOption.title) {
             const priority = selectedOption.title.priority ?? 'low';

@@ -52,7 +52,7 @@ export default function FormSection({
                         fieldName: field.fieldName,
                         row: rowIndex,
                         column: columnIndex,
-                        value: Boolean(field.value),
+                        value: field.value,
                       }}
                     />
                   );
@@ -65,7 +65,7 @@ export default function FormSection({
                         fieldName: field.fieldName,
                         row: rowIndex,
                         column: columnIndex,
-                        value: field.value ?? '',
+                        value: field.value,
                       }}
                     />
                   );
@@ -78,7 +78,7 @@ export default function FormSection({
                         fieldName: field.fieldName,
                         row: rowIndex,
                         column: columnIndex,
-                        value: field.value ?? '',
+                        value: field.value,
                       }}
                     />
                   );
@@ -91,7 +91,7 @@ export default function FormSection({
                         fieldName: field.fieldName,
                         row: rowIndex,
                         column: columnIndex,
-                        value: field.value ?? 0, // select empty option by default
+                        value: field.value,
                         options: field.options,
                       }}
                     />
