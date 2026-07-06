@@ -101,7 +101,8 @@ function selectTitlesUntilLimit(titles: FlattenedTitles, maxTitleSize: number) {
       /** @TODO exit early if very close to size limit as optimization */
       // check to see if the title would exceed the limit to stay below limit
       if (
-        calculateLengthFromField(selectedTitles.concat(title)) <= maxTitleSize
+        calculateTextLengthFromTitles(selectedTitles.concat(title)) <=
+        maxTitleSize
       )
         selectedTitles.push(title);
     }
@@ -139,7 +140,7 @@ function getMiddleIndex(arr: unknown[]) {
   return Math.floor(arr.length / 2);
 }
 
-function calculateLengthFromField(titles: TitleWithText[]) {
+function calculateTextLengthFromTitles(titles: TitleWithText[]) {
   const titleTexts: string[] = [];
   titles.forEach((title) => {
     titleTexts.push(title.text);
@@ -156,6 +157,6 @@ export const testExports =
         selectTitlesUntilLimit,
         orderSelectedTitles,
         getMiddleIndex,
-        calculateLengthFromField,
+        calculateTextLengthFromTitles,
       }
     : undefined;
