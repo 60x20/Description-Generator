@@ -21,6 +21,7 @@ export default function TitlePreview({
 
 /** @TODO make maxTitleSize a dynamic user preference */
 const maxTitleSize = 100;
+export type FlattenedTitles = Record<Priorities, TitleWithText[]>;
 function generateTitle(fieldMatrix: FieldMatrix): string {
   const titles = flattenIntoTitles(fieldMatrix);
 
@@ -33,7 +34,7 @@ function generateTitle(fieldMatrix: FieldMatrix): string {
 
 function flattenIntoTitles(fieldMatrix: FieldMatrix) {
   // flatten to make it easy to work with
-  const titles: Record<Priorities, TitleWithText[]> = {
+  const titles: FlattenedTitles = {
     high: [],
     mid: [],
     low: [],
@@ -90,10 +91,7 @@ function flattenIntoTitles(fieldMatrix: FieldMatrix) {
   return titles;
 }
 
-function selectTitlesUntilLimit(
-  titles: Record<Priorities, TitleWithText[]>,
-  maxTitleSize: number,
-) {
+function selectTitlesUntilLimit(titles: FlattenedTitles, maxTitleSize: number) {
   // select due to size limit
   const selectedTitles: TitleWithText[] = [];
   for (const priority of prioritiesHighToLow) {

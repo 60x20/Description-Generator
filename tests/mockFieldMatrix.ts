@@ -2,6 +2,7 @@ import {
   emptyOption,
   type FieldMatrix,
 } from '@/app/dashboard/generate/_components/GeneratorComponents';
+import { FlattenedTitles } from '@/app/dashboard/generate/_sections/TitlePreview';
 
 export const mockFieldMatrix: FieldMatrix = [
   [
@@ -63,5 +64,11 @@ export const mockFieldMatrix: FieldMatrix = [
 ];
 
 export const mockGeneratedTitle = 'LOS ANGELES 100 BALCONY ELECTRIC HEATING';
+export const mockFlattenedTitles: FlattenedTitles = {
+  high: [{ text: 'LOS ANGELES', order: 'left', priority: 'high' }],
+  mid: [{ text: '100', order: 'left', priority: 'mid' }],
+  low: [{ text: 'BALCONY' }, { text: 'ELECTRIC HEATING' }],
+};
+
 export const mockGeneratedDescription =
   'Los Angeles 100\nIt has a balcony.\nIt has electric heating.';
