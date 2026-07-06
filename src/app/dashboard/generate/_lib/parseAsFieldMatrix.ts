@@ -49,7 +49,10 @@ export default function parseAsFieldMatrix({
           ...(dbField.field_type === 'text'
             ? {
                 type: 'text',
-                value: (dbField.default_value as string | null) ?? '',
+                value:
+                  typeof dbField.default_value === 'string'
+                    ? dbField.default_value
+                    : '',
               }
             : {
                 type: 'number',
@@ -97,7 +100,10 @@ export default function parseAsFieldMatrix({
         const selectField: FieldMap[typeof dbField.field_type] = {
           type: 'select',
           fieldName: dbField.field_name,
-          value: (dbField.default_value as number | null) ?? 0, // default to no-select
+          value:
+            typeof dbField.default_value === 'number'
+              ? dbField.default_value
+              : 0, // default to no-select
           options: [emptyOption, ...options],
         };
 
