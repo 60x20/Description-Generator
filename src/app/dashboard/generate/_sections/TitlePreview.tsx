@@ -19,6 +19,7 @@ export default function TitlePreview({
   );
 }
 
+/** @TODO make maxTitleSize a dynamic user preference */
 const maxTitleSize = 100;
 function generateTitle(fieldMatrix: FieldMatrix): string {
   // flatten to make it easy to work with
