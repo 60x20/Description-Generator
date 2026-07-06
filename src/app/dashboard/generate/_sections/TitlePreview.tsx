@@ -55,9 +55,10 @@ function flattenIntoTitles(fieldMatrix: FieldMatrix) {
           if (field.value && field.title?.addToTitle === true) {
             const priority = field.title.priority ?? 'low';
             titles[priority].push({
-              ...field.title,
               /** @TODO pass user-selected language if different languages are supported */
               text: field.value.toLocaleUpperCase(),
+              priority: field.title.priority,
+              order: field.title.order,
             });
           }
           break;
@@ -70,8 +71,9 @@ function flattenIntoTitles(fieldMatrix: FieldMatrix) {
           ) {
             const priority = field.title.priority ?? 'low';
             titles[priority].push({
-              ...field.title,
               text: String(field.value),
+              priority: field.title.priority,
+              order: field.title.order,
             });
           }
           break;
