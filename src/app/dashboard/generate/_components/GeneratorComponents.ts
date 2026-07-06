@@ -27,7 +27,7 @@ interface FreeformTitle extends TitleProperties {
 interface FieldBase {
   fieldName: string;
   type: keyof FieldMap;
-  value?: FieldMap[keyof FieldMap]['value'];
+  value: FieldMap[keyof FieldMap]['value'];
 }
 
 interface CheckboxField extends FieldBase {
@@ -40,7 +40,7 @@ interface CheckboxField extends FieldBase {
 interface TextField extends FieldBase {
   type: 'text';
   /** `''` string for no-input */
-  value?: string;
+  value: string;
   title?: FreeformTitle;
 }
 
@@ -59,14 +59,14 @@ export interface ValidOption {
 interface SelectField extends FieldBase {
   type: 'select';
   /** selected option index */
-  value?: number;
+  value: number;
   options: [EmptyOption, ...ValidOption[]];
 }
 
 interface NumberField extends FieldBase {
   type: 'number';
   /** `''` string for no-input */
-  value?: number | '';
+  value: number | '';
   title?: FreeformTitle;
 }
 
@@ -130,20 +130,20 @@ export type AddFieldBound = ({
   defaultValue,
 }: {
   newField: UiField;
-  defaultValue: UiField['value'];
+  defaultValue?: UiField['value'];
 }) => Promise<void>;
 
 /** All data related to a generator component to render the component */
 export interface GeneratorComponentProps extends FieldCoords {
   fieldName: string;
-  value: NonNullable<UiField['value']>; // ensure non-nullable to avoid uncontrolled inputs
+  value: UiField['value'];
 }
 export interface GeneratorCheckboxProps extends GeneratorComponentProps {
   value: boolean;
   setField: SetCheckboxField;
 }
 export interface GeneratorTextProps extends GeneratorComponentProps {
-  value: NonNullable<TextField['value']>;
+  value: TextField['value'];
   setField: SetTextField;
 }
 export interface GeneratorSelectProps extends GeneratorComponentProps {
@@ -152,6 +152,6 @@ export interface GeneratorSelectProps extends GeneratorComponentProps {
   setField: SetSelectField;
 }
 export interface GeneratorNumberProps extends GeneratorComponentProps {
-  value: NonNullable<NumberField['value']>;
+  value: NumberField['value'];
   setField: SetNumberField;
 }

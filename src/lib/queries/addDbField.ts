@@ -16,7 +16,7 @@ interface AddDbFieldParamsBase<T extends keyof FieldMap> {
   row: number;
   column: number;
   uiFieldData: FieldMap[T];
-  defaultValue: FieldMap[T]['value'];
+  defaultValue?: FieldMap[T]['value'];
 }
 export default async function addDbField({
   row,
