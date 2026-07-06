@@ -4,11 +4,13 @@ import {
   mockFieldMatrix,
   mockFlattenedTitles,
   mockGeneratedTitle,
+  mockSelectedTitles,
 } from '@tests/mockFieldMatrix';
 
 const {
   generateTitle,
   flattenIntoTitles,
+  selectTitlesUntilLimit,
 } = testExports!;
 
 describe('generateTitle()', () => {
@@ -19,5 +21,12 @@ describe('generateTitle()', () => {
 describe('flattenIntoTitles()', () => {
   it('should flatten field matrix correctly', () => {
     expect(flattenIntoTitles(mockFieldMatrix)).toEqual(mockFlattenedTitles);
+  });
+});
+describe('selectTitlesUntilLimit()', () => {
+  it('should limit the titles using the size limit', () => {
+    expect(selectTitlesUntilLimit(mockFlattenedTitles, 25)).toEqual(
+      mockSelectedTitles,
+    );
   });
 });
