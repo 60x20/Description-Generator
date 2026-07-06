@@ -13,6 +13,7 @@ const {
   flattenIntoTitles,
   selectTitlesUntilLimit,
   orderSelectedTitles,
+  getMiddleIndex,
 } = testExports!;
 
 describe('generateTitle()', () => {
@@ -37,5 +38,19 @@ describe('orderSelectedTitles()', () => {
     expect(orderSelectedTitles(mockSelectedTitles)).toEqual(
       mockOrderedSelectedTitles,
     );
+  });
+});
+describe('getMiddleIndex()', () => {
+  it.for([
+    // 0,1,2,3,4,5,6,7,8,9
+    { arr: Array.from({ length: 10 }), middleIndex: 5, desc: 'even' },
+    { arr: Array.from({ length: 9 }), middleIndex: 4, desc: 'odd' },
+    { arr: Array.from({ length: 4 }), middleIndex: 2, desc: 'small even' },
+    { arr: Array.from({ length: 3 }), middleIndex: 1, desc: 'small odd' },
+    { arr: Array.from({ length: 2 }), middleIndex: 1, desc: '2' },
+    { arr: Array.from({ length: 1 }), middleIndex: 0, desc: '1' },
+    { arr: Array.from({ length: 0 }), middleIndex: 0, desc: '0' },
+  ])('should return the middle index for $desc', ({ arr, middleIndex }) => {
+    expect(getMiddleIndex(arr)).toBe(middleIndex);
   });
 });
