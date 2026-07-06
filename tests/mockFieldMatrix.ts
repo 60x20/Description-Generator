@@ -76,6 +76,11 @@ export const mockSelectedTitles: TitleWithText[] = [
   { text: 'BALCONY' },
   // { text: 'ELECTRIC HEATING' }, // should be filtered out with a low limit
 ];
+export const mockOrderedSelectedTitles: string[] = [
+  'LOS ANGELES',
+  '100',
+  'BALCONY',
+];
 
 export const mockGeneratedDescription =
   'Los Angeles 100\nIt has a balcony.\nIt has electric heating.';
