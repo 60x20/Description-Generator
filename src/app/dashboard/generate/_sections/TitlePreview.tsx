@@ -21,8 +21,17 @@ export default function TitlePreview({
 
 /** @TODO make maxTitleSize a dynamic user preference */
 const maxTitleSize = 100;
-/** @internal exported for unit testing */
-export function generateTitle(fieldMatrix: FieldMatrix): string {
+function generateTitle(fieldMatrix: FieldMatrix): string {
+  const titles = flattenIntoTitles(fieldMatrix);
+
+  const selectedTitles = selectTitlesUntilLimit(titles, maxTitleSize);
+
+  const orderedSelectedTitleTexts = orderSelectedTitles(selectedTitles);
+
+  return orderedSelectedTitleTexts.join(' ');
+}
+
+function flattenIntoTitles(fieldMatrix: FieldMatrix) {
   // flatten to make it easy to work with
   const titles: Record<Priorities, TitleWithText[]> = {
     high: [],
@@ -78,7 +87,13 @@ export function generateTitle(fieldMatrix: FieldMatrix): string {
       }
     }
   }
+  return titles;
+}
 
+function selectTitlesUntilLimit(
+  titles: Record<Priorities, TitleWithText[]>,
+  maxTitleSize: number,
+) {
   // select due to size limit
   const selectedTitles: TitleWithText[] = [];
   for (const priority of prioritiesHighToLow) {
@@ -91,7 +106,10 @@ export function generateTitle(fieldMatrix: FieldMatrix): string {
         selectedTitles.push(title);
     }
   }
+  return selectedTitles;
+}
 
+function orderSelectedTitles(selectedTitles: TitleWithText[]) {
   // insert low-priority ones first to ensure high-priority ones ordered correctly
   // selectedTitles is already sorted High => Low
   const orderedSelectedTitleTexts: string[] = [];
@@ -114,18 +132,30 @@ export function generateTitle(fieldMatrix: FieldMatrix): string {
         );
     }
   });
-
-  return orderedSelectedTitleTexts.join(' ');
-
-  function getMiddleIndex(arr: unknown[]) {
-    return Math.floor(arr.length / 2);
-  }
-
-  function calculateLengthFromField(titles: TitleWithText[]) {
-    const titleTexts: string[] = [];
-    titles.forEach((title) => {
-      titleTexts.push(title.text);
-    });
-    return titleTexts.join(' ').length;
-  }
+  return orderedSelectedTitleTexts;
 }
+
+function getMiddleIndex(arr: unknown[]) {
+  return Math.floor(arr.length / 2);
+}
+
+function calculateLengthFromField(titles: TitleWithText[]) {
+  const titleTexts: string[] = [];
+  titles.forEach((title) => {
+    titleTexts.push(title.text);
+  });
+  return titleTexts.join(' ').length;
+}
+
+/** @internal exported for unit testing */
+export const testExports =
+  process.env.NODE_ENV === 'test'
+    ? {
+        generateTitle,
+        flattenIntoTitles,
+        selectTitlesUntilLimit,
+        orderSelectedTitles,
+        getMiddleIndex,
+        calculateLengthFromField,
+      }
+    : undefined;
