@@ -41,7 +41,6 @@ interface TextField extends FieldBase {
   type: 'text';
   /** `''` string for no-input */
   value?: string;
-  defaultValue?: string;
   title?: FreeformTitle;
 }
 
@@ -61,7 +60,6 @@ interface SelectField extends FieldBase {
   type: 'select';
   /** selected option index */
   value?: number;
-  defaultValue?: number;
   options: [EmptyOption, ...ValidOption[]];
 }
 
@@ -69,7 +67,6 @@ interface NumberField extends FieldBase {
   type: 'number';
   /** `''` string for no-input */
   value?: number | '';
-  defaultValue?: number;
   title?: FreeformTitle;
 }
 
