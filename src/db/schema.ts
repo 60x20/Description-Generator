@@ -51,7 +51,7 @@ export const fieldsTable = pgTable(
     title_order: titleOrderEnum(),
   },
   (t) => [
-    unique('place').on(t.row_index, t.column_index),
+    unique('unique_placement').on(t.user_id, t.row_index, t.column_index),
     check('row_non_negative', sql`${t.row_index} >= 0`),
     check('column_non_negative', sql`${t.column_index} >= 0`),
   ],
