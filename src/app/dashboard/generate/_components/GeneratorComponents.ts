@@ -91,22 +91,22 @@ export interface FieldCoords {
 }
 
 interface SetCheckboxFieldParams extends FieldCoords {
-  newValue: NonNullable<CheckboxField['value']>;
+  newValue: CheckboxField['value'];
 }
 export type SetCheckboxField = (params: SetCheckboxFieldParams) => void;
 
 interface SetTextFieldParams extends FieldCoords {
-  newValue: NonNullable<TextField['value']>;
+  newValue: TextField['value'];
 }
 export type SetTextField = (params: SetTextFieldParams) => void;
 
 interface SetSelectFieldParams extends FieldCoords {
-  newValue: NonNullable<SelectField['value']>;
+  newValue: SelectField['value'];
 }
 export type SetSelectField = (params: SetSelectFieldParams) => void;
 
 interface SetNumberFieldParams extends FieldCoords {
-  newValue: NonNullable<NumberField['value']>;
+  newValue: NumberField['value'];
 }
 export type SetNumberField = (params: SetNumberFieldParams) => void;
 
