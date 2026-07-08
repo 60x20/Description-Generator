@@ -8,6 +8,7 @@ export default function GeneratorCheckbox({
   fieldName,
   value,
   setField,
+  removeField,
   row,
   column,
 }: GeneratorCheckboxProps) {
@@ -17,6 +18,9 @@ export default function GeneratorCheckbox({
 
   return (
     <FieldContextMenu
+      removeFieldBound={() => {
+        removeField({ row, column });
+      }}
     >
       <label>
         {fieldName}

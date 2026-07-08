@@ -12,6 +12,7 @@ export default function GeneratorSelect({
   value,
   options,
   setField,
+  removeField,
   row,
   column,
 }: GeneratorSelectProps) {
@@ -21,6 +22,9 @@ export default function GeneratorSelect({
 
   return (
     <FieldContextMenu
+      removeFieldBound={() => {
+        removeField({ row, column });
+      }}
     >
       <label>
         {fieldName}

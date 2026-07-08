@@ -8,6 +8,7 @@ export default function GeneratorNumber({
   fieldName,
   value,
   setField,
+  removeField,
   row,
   column,
 }: GeneratorNumberProps) {
@@ -21,6 +22,9 @@ export default function GeneratorNumber({
 
   return (
     <FieldContextMenu
+      removeFieldBound={() => {
+        removeField({ row, column });
+      }}
     >
       <label>
         {fieldName}

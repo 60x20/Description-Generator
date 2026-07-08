@@ -3,6 +3,7 @@ import GeneratorCheckbox from '../_components/Checkbox';
 import type {
   AddField,
   FieldMatrix,
+  RemoveField,
   SetCheckboxField,
   SetNumberField,
   SetSelectField,
@@ -16,6 +17,7 @@ import { useEditModeContext } from '../_contexts/EditModeProvider';
 interface FormSectionProps {
   fieldMatrix: FieldMatrix;
   addField: AddField;
+  removeField: RemoveField;
   setCheckboxField: SetCheckboxField;
   setTextField: SetTextField;
   setNumberField: SetNumberField;
@@ -24,6 +26,7 @@ interface FormSectionProps {
 export default function FormSection({
   fieldMatrix,
   addField,
+  removeField,
   setCheckboxField,
   setTextField,
   setNumberField,
@@ -49,6 +52,7 @@ export default function FormSection({
                       key={`${String(rowIndex)}-${String(columnIndex)}`}
                       {...{
                         setField: setCheckboxField,
+                        removeField,
                         fieldName: field.fieldName,
                         row: rowIndex,
                         column: columnIndex,
@@ -62,6 +66,7 @@ export default function FormSection({
                       key={`${String(rowIndex)}-${String(columnIndex)}`}
                       {...{
                         setField: setTextField,
+                        removeField,
                         fieldName: field.fieldName,
                         row: rowIndex,
                         column: columnIndex,
@@ -75,6 +80,7 @@ export default function FormSection({
                       key={`${String(rowIndex)}-${String(columnIndex)}`}
                       {...{
                         setField: setNumberField,
+                        removeField,
                         fieldName: field.fieldName,
                         row: rowIndex,
                         column: columnIndex,
@@ -88,6 +94,7 @@ export default function FormSection({
                       key={`${String(rowIndex)}-${String(columnIndex)}`}
                       {...{
                         setField: setSelectField,
+                        removeField,
                         fieldName: field.fieldName,
                         row: rowIndex,
                         column: columnIndex,

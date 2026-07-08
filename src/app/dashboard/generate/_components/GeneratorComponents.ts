@@ -133,10 +133,14 @@ export type AddFieldBound = ({
   defaultValue?: UiField['value'];
 }) => Promise<void>;
 
+export type RemoveField = (params: FieldCoords) => void;
+export type RemoveFieldBound = () => void;
+
 /** All data related to a generator component to render the component */
 export interface GeneratorComponentProps extends FieldCoords {
   fieldName: string;
   value: UiField['value'];
+  removeField: RemoveField;
 }
 export interface GeneratorCheckboxProps extends GeneratorComponentProps {
   value: boolean;

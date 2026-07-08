@@ -8,6 +8,7 @@ export default function GeneratorText({
   fieldName,
   value,
   setField,
+  removeField,
   row,
   column,
 }: GeneratorTextProps) {
@@ -17,6 +18,9 @@ export default function GeneratorText({
 
   return (
     <FieldContextMenu
+      removeFieldBound={() => {
+        removeField({ row, column });
+      }}
     >
       <label>
         {fieldName}
