@@ -1,5 +1,6 @@
 'use client';
 
+import FieldContextMenu from './FieldContextMenu';
 import type { GeneratorSelectProps } from './GeneratorComponents';
 
 /**
@@ -19,10 +20,17 @@ export default function GeneratorSelect({
   }
 
   return (
-    <>
+    <FieldContextMenu
+    >
       <label>
         {fieldName}
-        <select onChange={changeHandler} value={value}>
+        <select
+          onChange={changeHandler}
+          value={value}
+          onContextMenu={(e) => {
+            e.stopPropagation(); // context menu shouldn't trigger on contained fields
+          }}
+        >
           {options.map((option, index) => {
             return (
               <option key={index} value={index}>
@@ -32,6 +40,6 @@ export default function GeneratorSelect({
           })}
         </select>
       </label>
-    </>
+    </FieldContextMenu>
   );
 }

@@ -1,5 +1,6 @@
 'use client';
 
+import FieldContextMenu from './FieldContextMenu';
 import type { GeneratorCheckboxProps } from './GeneratorComponents';
 
 /** Adds the title and the description if checked, removes if unchecked */
@@ -15,11 +16,19 @@ export default function GeneratorCheckbox({
   }
 
   return (
-    <>
+    <FieldContextMenu
+    >
       <label>
         {fieldName}
-        <input type="checkbox" onChange={changeHandler} checked={value} />
+        <input
+          type="checkbox"
+          onChange={changeHandler}
+          onContextMenu={(e) => {
+            e.stopPropagation(); //context menu shouldn't trigger on
+          }}
+          checked={value}
+        />
       </label>
-    </>
+    </FieldContextMenu>
   );
 }

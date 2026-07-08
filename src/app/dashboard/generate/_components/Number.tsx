@@ -1,5 +1,6 @@
 'use client';
 
+import FieldContextMenu from './FieldContextMenu';
 import type { GeneratorNumberProps } from './GeneratorComponents';
 
 /** Adds the input as title and description if inserted, removes if input is empty */
@@ -19,12 +20,20 @@ export default function GeneratorNumber({
   }
 
   return (
-    <>
+    <FieldContextMenu
+    >
       <label>
         {fieldName}
-        <input type="number" onChange={changeHandler} value={value} />
+        <input
+          type="number"
+          onChange={changeHandler}
+          value={value}
+          onContextMenu={(e) => {
+            e.stopPropagation(); // context menu shouldn't trigger on contained fields
+          }}
+        />
       </label>
-    </>
+    </FieldContextMenu>
   );
 }
 

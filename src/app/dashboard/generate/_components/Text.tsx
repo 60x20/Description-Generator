@@ -1,5 +1,6 @@
 'use client';
 
+import FieldContextMenu from './FieldContextMenu';
 import type { GeneratorTextProps } from './GeneratorComponents';
 
 /** Adds the input as title and description if inserted, removes if input is empty */
@@ -15,11 +16,19 @@ export default function GeneratorText({
   }
 
   return (
-    <>
+    <FieldContextMenu
+    >
       <label>
         {fieldName}
-        <input type="Text" onChange={changeHandler} value={value} />
+        <input
+          type="Text"
+          onChange={changeHandler}
+          value={value}
+          onContextMenu={(e) => {
+            e.stopPropagation(); // context menu shouldn't trigger on contained fields
+          }}
+        />
       </label>
-    </>
+    </FieldContextMenu>
   );
 }
