@@ -15,6 +15,7 @@ import {
   type RemoveField,
 } from '../_components/GeneratorComponents';
 import addFieldToDbAction from '@/lib/actions/addFieldToDbAction';
+import removeFieldFromDbAction from '@/lib/actions/removeFieldFromDbAction';
 
 interface GenerateProps {
   /** will be altered on the UI, without saving to DB */
@@ -67,11 +68,14 @@ export default function Generate({ initialFieldMatrix }: GenerateProps) {
     setFieldMatrix(newFieldMatrix);
   };
 
-  const removeField: RemoveField = ({ row, column }) => {
+  const removeField: RemoveField = async ({ row, column }) => {
     const newFieldMatrix = [...fieldMatrix];
     newFieldMatrix[row].splice(column, 1);
     // remove the row if it's emptied
     if (newFieldMatrix[row].length === 0) newFieldMatrix.splice(row, 1);
+
+    await removeFieldFromDbAction({ row, column });
+
     setFieldMatrix(newFieldMatrix);
   };
 

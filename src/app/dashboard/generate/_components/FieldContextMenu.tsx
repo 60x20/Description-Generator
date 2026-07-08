@@ -24,9 +24,9 @@ export default function FieldContextMenu({
         <ContextMenuGroup>
           <ContextMenuItem
             variant="destructive"
-            onClick={() => {
+            onClick={async () => {
               if (confirm('Are you sure you want to delete this field?'))
-                removeFieldBound();
+                await removeFieldBound();
             }}
           >
             Delete

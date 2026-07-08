@@ -18,8 +18,8 @@ export default function GeneratorText({
 
   return (
     <FieldContextMenu
-      removeFieldBound={() => {
-        removeField({ row, column });
+      removeFieldBound={async () => {
+        await removeField({ row, column });
       }}
     >
       <label>

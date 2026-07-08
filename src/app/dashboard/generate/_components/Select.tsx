@@ -22,8 +22,8 @@ export default function GeneratorSelect({
 
   return (
     <FieldContextMenu
-      removeFieldBound={() => {
-        removeField({ row, column });
+      removeFieldBound={async () => {
+        await removeField({ row, column });
       }}
     >
       <label>
