@@ -90,25 +90,12 @@ export interface FieldCoords {
   column: number;
 }
 
-interface SetCheckboxFieldParams extends FieldCoords {
-  newValue: CheckboxField['value'];
+interface SetFieldParams<T extends keyof FieldMap> extends FieldCoords {
+  newValue: FieldMap[T]['value'];
 }
-export type SetCheckboxField = (params: SetCheckboxFieldParams) => void;
-
-interface SetTextFieldParams extends FieldCoords {
-  newValue: TextField['value'];
-}
-export type SetTextField = (params: SetTextFieldParams) => void;
-
-interface SetSelectFieldParams extends FieldCoords {
-  newValue: SelectField['value'];
-}
-export type SetSelectField = (params: SetSelectFieldParams) => void;
-
-interface SetNumberFieldParams extends FieldCoords {
-  newValue: NumberField['value'];
-}
-export type SetNumberField = (params: SetNumberFieldParams) => void;
+export type SetField<T extends keyof FieldMap> = (
+  params: SetFieldParams<T>,
+) => void;
 
 interface AddFieldParams extends FieldCoords {
   newField: UiField;
@@ -144,18 +131,18 @@ export interface GeneratorComponentProps extends FieldCoords {
 }
 export interface GeneratorCheckboxProps extends GeneratorComponentProps {
   value: boolean;
-  setField: SetCheckboxField;
+  setField: SetField<'checkbox'>;
 }
 export interface GeneratorTextProps extends GeneratorComponentProps {
   value: TextField['value'];
-  setField: SetTextField;
+  setField: SetField<'text'>;
 }
 export interface GeneratorSelectProps extends GeneratorComponentProps {
   options: SelectField['options'];
   value: number;
-  setField: SetSelectField;
+  setField: SetField<'select'>;
 }
 export interface GeneratorNumberProps extends GeneratorComponentProps {
   value: NumberField['value'];
-  setField: SetNumberField;
+  setField: SetField<'number'>;
 }
