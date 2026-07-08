@@ -22,7 +22,6 @@ export function generateDescription(fieldMatrix: FieldMatrix) {
   for (const row of fieldMatrix) {
     const descriptionRow: string[] = [];
     for (const field of row) {
-      /** @TODO if value undefined use default value or always initialize to default value after retrieving */
       switch (field.type) {
         case 'checkbox': {
           if (field.value) {
