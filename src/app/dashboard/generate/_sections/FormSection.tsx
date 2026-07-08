@@ -4,10 +4,7 @@ import type {
   AddField,
   FieldMatrix,
   RemoveField,
-  SetCheckboxField,
-  SetNumberField,
-  SetSelectField,
-  SetTextField,
+  SetField,
 } from '../_components/GeneratorComponents';
 import GeneratorNumber from '../_components/Number';
 import GeneratorSelect from '../_components/Select';
@@ -18,19 +15,13 @@ interface FormSectionProps {
   fieldMatrix: FieldMatrix;
   addField: AddField;
   removeField: RemoveField;
-  setCheckboxField: SetCheckboxField;
-  setTextField: SetTextField;
-  setNumberField: SetNumberField;
-  setSelectField: SetSelectField;
+  setField: SetField<'checkbox' | 'text' | 'number' | 'select'>;
 }
 export default function FormSection({
   fieldMatrix,
   addField,
   removeField,
-  setCheckboxField,
-  setTextField,
-  setNumberField,
-  setSelectField,
+  setField,
 }: FormSectionProps) {
   const { editMode } = useEditModeContext();
 
@@ -51,7 +42,7 @@ export default function FormSection({
                       /** @TODO prefer using field-id from the database */
                       key={`${String(rowIndex)}-${String(columnIndex)}`}
                       {...{
-                        setField: setCheckboxField,
+                        setField,
                         removeField,
                         fieldName: field.fieldName,
                         row: rowIndex,
@@ -65,7 +56,7 @@ export default function FormSection({
                     <GeneratorText
                       key={`${String(rowIndex)}-${String(columnIndex)}`}
                       {...{
-                        setField: setTextField,
+                        setField,
                         removeField,
                         fieldName: field.fieldName,
                         row: rowIndex,
@@ -79,7 +70,7 @@ export default function FormSection({
                     <GeneratorNumber
                       key={`${String(rowIndex)}-${String(columnIndex)}`}
                       {...{
-                        setField: setNumberField,
+                        setField,
                         removeField,
                         fieldName: field.fieldName,
                         row: rowIndex,
@@ -93,7 +84,7 @@ export default function FormSection({
                     <GeneratorSelect
                       key={`${String(rowIndex)}-${String(columnIndex)}`}
                       {...{
-                        setField: setSelectField,
+                        setField,
                         removeField,
                         fieldName: field.fieldName,
                         row: rowIndex,

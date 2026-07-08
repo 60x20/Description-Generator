@@ -6,11 +6,8 @@ import DescriptionPreview from './DescriptionPreview';
 import FormSection from './FormSection';
 import TitlePreview from './TitlePreview';
 import {
-  type SetNumberField,
   type FieldMatrix,
-  type SetCheckboxField,
-  type SetSelectField,
-  type SetTextField,
+  type SetField,
   type AddField,
   type RemoveField,
 } from '../_components/GeneratorComponents';
@@ -25,24 +22,12 @@ export default function Generate({ initialFieldMatrix }: GenerateProps) {
   const [fieldMatrix, setFieldMatrix] =
     useState<FieldMatrix>(initialFieldMatrix);
 
-  /** @TODO avoid repetition */
-  const setCheckboxField: SetCheckboxField = ({ row, column, newValue }) => {
+  const setField: SetField<'checkbox' | 'text' | 'number' | 'select'> = ({
+    row,
+    column,
+    newValue,
+  }) => {
     /** @TODO avoid mutating; in a shallow copy, indexes still hold references */
-    const newFieldMatrix = [...fieldMatrix];
-    newFieldMatrix[row][column].value = newValue;
-    setFieldMatrix(newFieldMatrix);
-  };
-  const setTextField: SetTextField = ({ row, column, newValue }) => {
-    const newFieldMatrix = [...fieldMatrix];
-    newFieldMatrix[row][column].value = newValue;
-    setFieldMatrix(newFieldMatrix);
-  };
-  const setNumberField: SetNumberField = ({ row, column, newValue }) => {
-    const newFieldMatrix = [...fieldMatrix];
-    newFieldMatrix[row][column].value = newValue;
-    setFieldMatrix(newFieldMatrix);
-  };
-  const setSelectField: SetSelectField = ({ row, column, newValue }) => {
     const newFieldMatrix = [...fieldMatrix];
     newFieldMatrix[row][column].value = newValue;
     setFieldMatrix(newFieldMatrix);
@@ -86,10 +71,7 @@ export default function Generate({ initialFieldMatrix }: GenerateProps) {
           fieldMatrix,
           addField,
           removeField,
-          setSelectField,
-          setCheckboxField,
-          setTextField,
-          setNumberField,
+          setField,
         }}
       />
       <TitlePreview {...{ fieldMatrix }} />
