@@ -1,9 +1,9 @@
 import {
   emptyOption,
-  TitleWithText,
+  type TitleWithText,
   type FieldMatrix,
 } from '@/app/dashboard/generate/_components/GeneratorComponents';
-import { FlattenedTitles } from '@/app/dashboard/generate/_sections/TitlePreview';
+import type { FlattenedTitles } from '@/app/dashboard/generate/_sections/TitlePreview';
 import type { DbFieldsWithOptions } from '@/lib/queries/getDbFields';
 
 export const mockDbFieldsWithOptions: DbFieldsWithOptions = {

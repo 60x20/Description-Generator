@@ -1,4 +1,4 @@
-import { FieldMatrix } from '@/app/dashboard/generate/_components/GeneratorComponents';
+import type { FieldMatrix } from '@/app/dashboard/generate/_components/GeneratorComponents';
 
 export const mockSparseFieldMatrix: FieldMatrix = [
   [

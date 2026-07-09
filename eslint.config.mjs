@@ -10,7 +10,7 @@ export default defineConfig(
   { ignores: [".next/**", "out/**", "build/**", "next-env.d.ts"] },
   // main app config
   {
-    files: ["./src/**/*.{ts,tsx}"],
+    files: ["**/*.{ts,tsx}", "eslint.config.mjs"],
     extends: [
       js.configs.recommended,
       ...tseslint.configs.strictTypeChecked,
