@@ -11,18 +11,18 @@ import GeneratorSelect from '../_components/Select';
 import GeneratorText from '../_components/Text';
 import { useEditModeContext } from '../_contexts/EditModeProvider';
 
-interface FormSectionProps {
+interface FormBuilderProps {
   fieldMatrix: FieldMatrix;
   addField: AddField;
   removeField: RemoveField;
   setField: SetField<'checkbox' | 'text' | 'number' | 'select'>;
 }
-export default function FormSection({
+export default function FormBuilder({
   fieldMatrix,
   addField,
   removeField,
   setField,
-}: FormSectionProps) {
+}: FormBuilderProps) {
   const { editMode } = useEditModeContext();
 
   return (

@@ -3,7 +3,7 @@
 import { useState } from 'react';
 
 import DescriptionPreview from './DescriptionPreview';
-import FormSection from './FormSection';
+import FormBuilder from './FormBuilder';
 import TitlePreview from './TitlePreview';
 import {
   type FieldMatrix,
@@ -66,7 +66,7 @@ export default function Generate({ initialFieldMatrix }: GenerateProps) {
 
   return (
     <div className="flex flex-col gap-8 p-1">
-      <FormSection
+      <FormBuilder
         {...{
           fieldMatrix,
           addField,
