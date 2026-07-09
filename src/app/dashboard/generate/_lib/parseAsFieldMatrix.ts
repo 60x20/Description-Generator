@@ -114,7 +114,7 @@ export default function parseAsFieldMatrix({
     }
 
     if (fieldMatrix[dbField.row_index]) {
-      fieldMatrix[dbField.row_index][dbField.column_index] = UiField;
+      fieldMatrix[dbField.row_index]![dbField.column_index] = UiField;
     } else {
       const newRow: UiField[] = [];
       newRow[dbField.column_index] = UiField;

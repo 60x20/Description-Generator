@@ -29,7 +29,7 @@ export default function Generate({ initialFieldMatrix }: GenerateProps) {
   }) => {
     /** @TODO avoid mutating; in a shallow copy, indexes still hold references */
     const newFieldMatrix = [...fieldMatrix];
-    newFieldMatrix[row][column].value = newValue;
+    newFieldMatrix[row]![column]!.value = newValue;
     setFieldMatrix(newFieldMatrix);
   };
 
@@ -40,7 +40,7 @@ export default function Generate({ initialFieldMatrix }: GenerateProps) {
       newFieldMatrix[row] = [newField];
     } else {
       const { column } = params;
-      newFieldMatrix[row][column] = newField;
+      newFieldMatrix[row]![column] = newField;
     }
 
     await addFieldToDbAction({
@@ -55,9 +55,9 @@ export default function Generate({ initialFieldMatrix }: GenerateProps) {
 
   const removeField: RemoveField = async ({ row, column }) => {
     const newFieldMatrix = [...fieldMatrix];
-    newFieldMatrix[row].splice(column, 1);
+    newFieldMatrix[row]!.splice(column, 1);
     // remove the row if it's emptied
-    if (newFieldMatrix[row].length === 0) newFieldMatrix.splice(row, 1);
+    if (newFieldMatrix[row]!.length === 0) newFieldMatrix.splice(row, 1);
 
     await removeFieldFromDbAction({ row, column });
 
