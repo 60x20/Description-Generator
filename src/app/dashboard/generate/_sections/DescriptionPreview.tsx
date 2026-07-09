@@ -20,8 +20,12 @@ export function generateDescription(fieldMatrix: FieldMatrix) {
 
   // extract descriptions of selected fields
   for (const row of fieldMatrix) {
+    if (row === undefined) continue; // in case sparse
+
     const descriptionRow: string[] = [];
     for (const field of row) {
+      if (field === undefined) continue; // in case sparse
+
       switch (field.type) {
         case 'checkbox': {
           if (field.value) {
