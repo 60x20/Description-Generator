@@ -40,7 +40,10 @@ function flattenIntoTitles(fieldMatrix: FieldMatrix) {
     low: [],
   };
   for (const row of fieldMatrix) {
+    if (row === undefined) continue; // in case sparse
     for (const field of row) {
+      if (field === undefined) continue; // in case sparse
+
       switch (field.type) {
         case 'checkbox': {
           // make sure to only push selected ones
