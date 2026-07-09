@@ -8,6 +8,7 @@ import {
   ContextMenuTrigger,
 } from '@/components/ui/context-menu';
 import type { RemoveFieldBound } from './GeneratorComponents';
+import { useEditModeContext } from '../_contexts/EditModeProvider';
 
 interface FieldContextMenuProps {
   removeFieldBound: RemoveFieldBound;
@@ -17,7 +18,9 @@ export default function FieldContextMenu({
   children,
   removeFieldBound,
 }: FieldContextMenuProps) {
-  return (
+  const { editMode } = useEditModeContext();
+
+  return editMode ? (
     <ContextMenu>
       <ContextMenuTrigger>{children}</ContextMenuTrigger>
       <ContextMenuContent>
@@ -34,5 +37,7 @@ export default function FieldContextMenu({
         </ContextMenuGroup>
       </ContextMenuContent>
     </ContextMenu>
+  ) : (
+    children
   );
 }
