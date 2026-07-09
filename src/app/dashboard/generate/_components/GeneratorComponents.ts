@@ -1,4 +1,6 @@
-export type FieldMatrix = UiField[][];
+type FieldRow = (UiField | undefined)[];
+/** matrix for placement of UI Fields; empty indexes might exist due to removal */
+export type FieldMatrix = (FieldRow | undefined)[];
 
 export const prioritiesHighToLow = ['high', 'mid', 'low'] as const;
 export type Priorities = (typeof prioritiesHighToLow)[number];
