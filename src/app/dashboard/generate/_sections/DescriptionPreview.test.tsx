@@ -16,15 +16,21 @@ describe('generateDescription()', () => {
   it('should generate description correctly', () => {
     const generatedJSX = generateDescription(mockFieldMatrix);
     const { container } = render(generatedJSX);
-    expect(container.textContent).toBe(
-      mockGeneratedDescription.replaceAll('\n', ''),
-    );
+
+    const innerText = [...container.querySelectorAll('p')]
+      .map((p) => p.textContent)
+      .join('\n');
+
+    expect(innerText).toBe(mockGeneratedDescription);
   });
   it('should handle sparse input correctly', () => {
     const generatedJSX = generateDescription(mockSparseFieldMatrix);
     const { container } = render(generatedJSX);
-    expect(container.textContent).toBe(
-      mockSparseGeneratedDescription.replaceAll('\n', ''),
-    );
+
+    const innerText = [...container.querySelectorAll('p')]
+      .map((p) => p.textContent)
+      .join('\n');
+
+    expect(innerText).toBe(mockSparseGeneratedDescription);
   });
 });
