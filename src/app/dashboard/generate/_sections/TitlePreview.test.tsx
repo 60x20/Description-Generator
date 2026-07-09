@@ -8,6 +8,10 @@ import {
   mockSelectedTitles,
   mockSelectedTitlesLength,
 } from '@tests/mockFieldMatrix';
+import {
+  mockSparseFieldMatrix,
+  mockSparseGeneratedTitle,
+} from '@tests/mockSparseFieldMatrix';
 
 const {
   generateTitle,
@@ -21,6 +25,9 @@ const {
 describe('generateTitle()', () => {
   it('should generate title correctly', () => {
     expect(generateTitle(mockFieldMatrix)).toBe(mockGeneratedTitle);
+  });
+  it('should handle sparse input correctly', () => {
+    expect(generateTitle(mockSparseFieldMatrix)).toBe(mockSparseGeneratedTitle);
   });
 });
 describe('flattenIntoTitles()', () => {
