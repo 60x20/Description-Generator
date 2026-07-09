@@ -29,12 +29,16 @@ export default function FormSection({
     /** @TODO what about a form element for semantic accuracy */
     <section className="flex flex-col gap-4">
       {fieldMatrix.map((row, rowIndex) => {
+        if (row === undefined) return; // in case sparse
+
         return (
           <div
             key={rowIndex}
             className="flex flex-row flex-wrap gap-4 bg-gray-300"
           >
             {row.map((field, columnIndex) => {
+              if (field === undefined) return; // in case sparse
+
               switch (field.type) {
                 case 'checkbox':
                   return (
