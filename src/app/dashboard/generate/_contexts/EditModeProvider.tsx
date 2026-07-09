@@ -25,6 +25,5 @@ export default function EditModeProvider({
 }
 
 export function useEditModeContext() {
-  // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
   return useContext(EditModeContext)!;
 }

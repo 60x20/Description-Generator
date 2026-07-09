@@ -3,7 +3,6 @@ import { getKindeServerSession } from '@kinde-oss/kinde-auth-nextjs/server';
 
 export default async function Dashboard() {
   const { getUser } = getKindeServerSession();
-  // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
   const user = (await getUser())!;
   await addUser(user);
 

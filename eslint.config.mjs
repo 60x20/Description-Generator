@@ -23,6 +23,7 @@ export default defineConfig(
       "@typescript-eslint/consistent-type-exports": "error",
       "@typescript-eslint/switch-exhaustiveness-check": "error",
       /* turn off since too annoying */
+      "@typescript-eslint/no-non-null-assertion": "off",
       "@typescript-eslint/no-misused-promises": [
         "error",
         { checksVoidReturn: false },
