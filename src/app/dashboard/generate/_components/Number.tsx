@@ -41,6 +41,6 @@ export default function GeneratorNumber({
   );
 }
 
-function convertNaNToEmptyString(num: number) {
+export function convertNaNToEmptyString(num: number) {
   return Number.isNaN(num) ? '' : num;
 }

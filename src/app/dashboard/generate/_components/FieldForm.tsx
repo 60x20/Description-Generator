@@ -40,6 +40,7 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { Checkbox } from '@/components/ui/checkbox';
+import { convertNaNToEmptyString } from './Number';
 
 const requiredStringSchema = z.string().min(1).max(255);
 const optionalStringSchema = z.string().max(255);
@@ -57,7 +58,15 @@ const checkboxFormSchema = titleBaseSchema.extend({
 });
 const numberFormSchema = titleBaseSchema.extend({
   fieldName: requiredStringSchema,
-  defaultValue: optionalNumberSchema,
+  defaultValue: z
+    .string() // tell RHF the input is string
+    .or(z.number()) // also allow numbers
+    .transform((val) => {
+      // convert to number since input stores it as string
+      if (typeof val === 'string' && val.trim() === '') return '';
+      return convertNaNToEmptyString(Number(val));
+    })
+    .pipe(optionalNumberSchema),
   addToTitle: z.boolean(),
 });
 const textFormSchema = titleBaseSchema.extend({
