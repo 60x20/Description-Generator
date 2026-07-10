@@ -113,7 +113,9 @@ interface AddFieldToNewRowParams {
 export type AddField = (
   params: AddFieldParams | AddFieldToNewRowParams,
 ) => Promise<void>;
-/** bound to avoid passing data */
+/** bound to avoid passing data
+ * @TODO convert to generic taking field type to ensure inputs are compatible
+ */
 export type AddFieldBound = ({
   newField,
   defaultValue,
