@@ -193,7 +193,9 @@ export default function FieldForm({ addFieldBound }: FieldFormProps) {
             <DialogClose asChild>
               <Button variant="outline">Cancel</Button>
             </DialogClose>
-            <Button type="submit">Save/Add</Button>
+            <Button type="submit" disabled={form.formState.isSubmitting}>
+              Save/Add
+            </Button>
           </DialogFooter>
         </form>
       </DialogContent>
