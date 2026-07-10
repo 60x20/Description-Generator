@@ -54,8 +54,14 @@ const checkboxFormSchema = titleBaseSchema.extend({
   titleText: optionalStringSchema,
   defaultValue: z.boolean(),
 });
+const textFormSchema = titleBaseSchema.extend({
+  fieldName: requiredStringSchema,
+  defaultValue: optionalStringSchema,
+  addToTitle: z.boolean(),
+});
 const formDefaults: {
-  checkbox: z.infer<typeof checkboxFormSchema>;
+  checkbox: CheckboxFormSchema;
+  text: TextFormSchema;
 } = {
   checkbox: {
     description: '',
@@ -65,8 +71,25 @@ const formDefaults: {
     titlePriority: '' as const,
     titleOrder: '' as const,
   },
+  number: {
+    fieldName: '',
+    defaultValue: '',
+    addToTitle: false,
+    titlePriority: '' as const,
+    titleOrder: '' as const,
+  },
+  text: {
+    fieldName: '',
+    defaultValue: '',
+    addToTitle: false,
+    titlePriority: '' as const,
+    titleOrder: '' as const,
+  },
 };
 
+type CheckboxFormSchema = z.infer<typeof checkboxFormSchema>;
+type TextFormSchema = z.infer<typeof textFormSchema>;
+type NumberFormSchema = z.infer<typeof numberFormSchema>;
 interface FieldFormProps {
   addFieldBound: AddFieldBound;
 }
@@ -76,7 +99,7 @@ export function CheckboxFieldForm({ addFieldBound }: FieldFormProps) {
     resolver: zodResolver(checkboxFormSchema),
   });
 
-  async function onSubmit(data: z.infer<typeof checkboxFormSchema>) {
+  async function onSubmit(data: CheckboxFormSchema) {
     const defaultValue = data.defaultValue;
 
     const newCheckboxField: FieldMap['checkbox'] = {
@@ -105,7 +128,7 @@ export function CheckboxFieldForm({ addFieldBound }: FieldFormProps) {
       </DialogTrigger>
       <DialogContent className="sm:max-w-sm">
         <DialogHeader>
-          <DialogTitle>Edit Field Data</DialogTitle>
+          <DialogTitle>Edit Checkbox Field Data</DialogTitle>
         </DialogHeader>
 
         <form onSubmit={form.handleSubmit(onSubmit)}>
@@ -213,6 +236,165 @@ export function CheckboxFieldForm({ addFieldBound }: FieldFormProps) {
   );
 }
 
+interface OnFreeformSubmit {
+  addFieldBound: AddFieldBound;
+  data: TextFormSchema | NumberFormSchema;
+  fieldType: 'text' | 'number';
+}
+async function onFreeformSubmit({
+  addFieldBound,
+  data,
+  fieldType,
+}: OnFreeformSubmit) {
+  const defaultValue = {
+    get text() {
+      return (data as TextFormSchema).defaultValue; // assert since not inferred
+    },
+    get number() {
+      return (data as NumberFormSchema).defaultValue;
+    },
+  };
+
+  const newFreeformField: FieldMap[typeof fieldType] = {
+    fieldName: data.fieldName,
+    title: data.addToTitle
+      ? {
+          addToTitle: true,
+          priority: data.titlePriority || undefined,
+          order: data.titleOrder || undefined,
+        }
+      : undefined,
+    ...(() =>
+      fieldType === 'text'
+        ? {
+            type: 'text',
+            value: defaultValue.text,
+          }
+        : {
+            type: 'number',
+            value: defaultValue.number,
+          })(),
+  };
+
+  await addFieldBound({
+    newField: newFreeformField,
+    defaultValue: defaultValue[fieldType],
+  });
+}
+export function TextFieldForm({ addFieldBound }: FieldFormProps) {
+  const form = useForm({
+    defaultValues: formDefaults['text'],
+    resolver: zodResolver(textFormSchema),
+  });
+
+  async function onSubmit(data: TextFormSchema) {
+    await onFreeformSubmit({ data, addFieldBound, fieldType: 'text' });
+
+    form.reset();
+  }
+
+  return (
+    <Dialog>
+      <DialogTrigger asChild>
+        <Button variant="outline">Add Text Field</Button>
+      </DialogTrigger>
+      <DialogContent className="sm:max-w-sm">
+        <DialogHeader>
+          <DialogTitle>Edit Text Field Data</DialogTitle>
+        </DialogHeader>
+
+        <form onSubmit={form.handleSubmit(onSubmit)}>
+          <FieldGroup className="pb-2">
+            <Controller
+              control={form.control}
+              name="fieldName"
+              render={({ field }) => {
+                return (
+                  <Field>
+                    <Label htmlFor={field.name}>Name</Label>
+                    <Input {...field} id={field.name} required />
+                  </Field>
+                );
+              }}
+            />
+            <Popover>
+              <PopoverTrigger asChild>
+                <Button variant="outline">Include Title</Button>
+              </PopoverTrigger>
+              <PopoverContent className="w-fit">
+                <Controller
+                  control={form.control}
+                  name="addToTitle"
+                  render={({ field }) => {
+                    return (
+                      <Field orientation={'horizontal'}>
+                        <Label htmlFor={field.name}>Add to Title</Label>
+                        <Checkbox
+                          checked={field.value}
+                          onCheckedChange={field.onChange}
+                          id={field.name}
+                        />
+                      </Field>
+                    );
+                  }}
+                />
+                <Controller
+                  control={form.control}
+                  name="titlePriority"
+                  render={({ field }) => {
+                    return (
+                      <SelectWithEmptyOption
+                        {...field}
+                        onValueChange={field.onChange}
+                        label="Title Priority"
+                        optionArray={[...prioritiesHighToLow]}
+                      />
+                    );
+                  }}
+                />
+                <Controller
+                  control={form.control}
+                  name="titleOrder"
+                  render={({ field }) => {
+                    return (
+                      <SelectWithEmptyOption
+                        {...field}
+                        onValueChange={field.onChange}
+                        label="Title Order"
+                        optionArray={[...titleOrders]}
+                      />
+                    );
+                  }}
+                />
+              </PopoverContent>
+            </Popover>
+            <Controller
+              control={form.control}
+              name="defaultValue"
+              render={({ field }) => {
+                return (
+                  <Field>
+                    <Label htmlFor={field.name}>Default Value</Label>
+                    <Input {...field} id={field.name} />
+                  </Field>
+                );
+              }}
+            />
+          </FieldGroup>
+
+          <DialogFooter>
+            <DialogClose asChild>
+              <Button variant="outline">Cancel</Button>
+            </DialogClose>
+            <Button type="submit" disabled={form.formState.isSubmitting}>
+              Save/Add
+            </Button>
+          </DialogFooter>
+        </form>
+      </DialogContent>
+    </Dialog>
+  );
+}
 function SelectWithEmptyOption({
   name,
   label,
