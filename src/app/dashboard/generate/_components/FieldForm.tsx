@@ -5,6 +5,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { Controller, useForm } from 'react-hook-form';
 
 import {
+  type AddFieldBound,
   prioritiesHighToLow,
   titleOrders,
   type FieldMap,
@@ -49,7 +50,10 @@ const checkboxFormSchema = z.object({
   titleOrder: z.union([z.enum(titleOrders), z.literal('')]),
 });
 
-export default function FieldForm() {
+interface FieldFormProps {
+  addFieldBound: AddFieldBound;
+}
+export default function FieldForm({ addFieldBound }: FieldFormProps) {
   const form = useForm({
     defaultValues: {
       description: '',
@@ -62,7 +66,7 @@ export default function FieldForm() {
     resolver: zodResolver(checkboxFormSchema),
   });
 
-  function onSubmit(data: z.infer<typeof checkboxFormSchema>) {
+  async function onSubmit(data: z.infer<typeof checkboxFormSchema>) {
     const defaultValue = data.defaultValue;
 
     const newCheckboxField: FieldMap['checkbox'] = {
@@ -78,6 +82,8 @@ export default function FieldForm() {
         : undefined,
       value: defaultValue,
     };
+
+    await addFieldBound({ newField: newCheckboxField, defaultValue });
 
     form.reset();
   }
