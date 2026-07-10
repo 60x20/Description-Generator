@@ -43,6 +43,7 @@ import { Checkbox } from '@/components/ui/checkbox';
 
 const requiredStringSchema = z.string().min(1).max(255);
 const optionalStringSchema = z.string().max(255);
+const optionalNumberSchema = z.union([z.number(), z.literal('')]);
 const titleBaseSchema = z.object({
   titlePriority: z.union([z.enum(prioritiesHighToLow), z.literal('')]),
   titleOrder: z.union([z.enum(titleOrders), z.literal('')]),
@@ -54,6 +55,11 @@ const checkboxFormSchema = titleBaseSchema.extend({
   titleText: optionalStringSchema,
   defaultValue: z.boolean(),
 });
+const numberFormSchema = titleBaseSchema.extend({
+  fieldName: requiredStringSchema,
+  defaultValue: optionalNumberSchema,
+  addToTitle: z.boolean(),
+});
 const textFormSchema = titleBaseSchema.extend({
   fieldName: requiredStringSchema,
   defaultValue: optionalStringSchema,
@@ -61,6 +67,7 @@ const textFormSchema = titleBaseSchema.extend({
 });
 const formDefaults: {
   checkbox: CheckboxFormSchema;
+  number: NumberFormSchema;
   text: TextFormSchema;
 } = {
   checkbox: {
@@ -90,6 +97,7 @@ const formDefaults: {
 type CheckboxFormSchema = z.infer<typeof checkboxFormSchema>;
 type TextFormSchema = z.infer<typeof textFormSchema>;
 type NumberFormSchema = z.infer<typeof numberFormSchema>;
+
 interface FieldFormProps {
   addFieldBound: AddFieldBound;
 }
@@ -376,6 +384,120 @@ export function TextFieldForm({ addFieldBound }: FieldFormProps) {
                   <Field>
                     <Label htmlFor={field.name}>Default Value</Label>
                     <Input {...field} id={field.name} />
+                  </Field>
+                );
+              }}
+            />
+          </FieldGroup>
+
+          <DialogFooter>
+            <DialogClose asChild>
+              <Button variant="outline">Cancel</Button>
+            </DialogClose>
+            <Button type="submit" disabled={form.formState.isSubmitting}>
+              Save/Add
+            </Button>
+          </DialogFooter>
+        </form>
+      </DialogContent>
+    </Dialog>
+  );
+}
+export function NumberFieldForm({ addFieldBound }: FieldFormProps) {
+  const form = useForm({
+    defaultValues: formDefaults['number'],
+    resolver: zodResolver(numberFormSchema),
+  });
+
+  async function onSubmit(data: NumberFormSchema) {
+    await onFreeformSubmit({ data, addFieldBound, fieldType: 'number' });
+
+    form.reset();
+  }
+
+  return (
+    <Dialog>
+      <DialogTrigger asChild>
+        <Button variant="outline">Add Number Field</Button>
+      </DialogTrigger>
+      <DialogContent className="sm:max-w-sm">
+        <DialogHeader>
+          <DialogTitle>Edit Number Field Data</DialogTitle>
+        </DialogHeader>
+
+        <form onSubmit={form.handleSubmit(onSubmit)}>
+          <FieldGroup className="pb-2">
+            <Controller
+              control={form.control}
+              name="fieldName"
+              render={({ field }) => {
+                return (
+                  <Field>
+                    <Label htmlFor={field.name}>Name</Label>
+                    <Input {...field} id={field.name} required />
+                  </Field>
+                );
+              }}
+            />
+            <Popover>
+              <PopoverTrigger asChild>
+                <Button variant="outline">Include Title</Button>
+              </PopoverTrigger>
+              <PopoverContent className="w-fit">
+                <Controller
+                  control={form.control}
+                  name="addToTitle"
+                  render={({ field }) => {
+                    return (
+                      <Field orientation={'horizontal'}>
+                        <Label htmlFor={field.name}>Add to Title</Label>
+                        <Checkbox
+                          checked={field.value}
+                          onCheckedChange={field.onChange}
+                          id={field.name}
+                        />
+                      </Field>
+                    );
+                  }}
+                />
+                <Controller
+                  control={form.control}
+                  name="titlePriority"
+                  render={({ field }) => {
+                    return (
+                      <SelectWithEmptyOption
+                        {...field}
+                        onValueChange={field.onChange}
+                        label="Title Priority"
+                        optionArray={[...prioritiesHighToLow]}
+                      />
+                    );
+                  }}
+                />
+                <Controller
+                  control={form.control}
+                  name="titleOrder"
+                  render={({ field }) => {
+                    return (
+                      <SelectWithEmptyOption
+                        {...field}
+                        onValueChange={field.onChange}
+                        label="Title Order"
+                        optionArray={[...titleOrders]}
+                      />
+                    );
+                  }}
+                />
+              </PopoverContent>
+            </Popover>
+            <Controller
+              control={form.control}
+              name="defaultValue"
+              render={({ field }) => {
+                return (
+                  <Field>
+                    <Label htmlFor={field.name}>Default Value</Label>
+                    <Input type="number" {...field} id={field.name} />
                   </Field>
                 );
               }}
