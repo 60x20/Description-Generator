@@ -1,5 +1,7 @@
 'use client';
 
+import z from 'zod';
+import { zodResolver } from '@hookform/resolvers/zod';
 import { Controller, useForm } from 'react-hook-form';
 
 import {
@@ -37,9 +39,43 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { Checkbox } from '@/components/ui/checkbox';
+const checkboxFormSchema = z.object({
+  fieldName: z.string().min(1).max(255),
+  description: z.string().min(1).max(255),
+  defaultValue: z.boolean().optional(),
+  titleText: z.string().min(1).max(255).optional(),
+  titlePriority: z.enum(prioritiesHighToLow).optional(),
+  titleOrder: z.enum(titleOrders).optional(),
+});
+
 export default function FieldForm() {
   const form = useForm({
+    defaultValues: {
+      description: '',
+      fieldName: '',
+    },
+    resolver: zodResolver(checkboxFormSchema),
   });
+
+  function onSubmit(data: z.infer<typeof checkboxFormSchema>) {
+    const defaultValue = data.defaultValue;
+
+    const newCheckboxField: FieldMap['checkbox'] = {
+      type: 'checkbox',
+      fieldName: data.fieldName,
+      description: data.description,
+      title: data.titleText
+        ? {
+            text: data.titleText,
+            priority: data.titlePriority || undefined,
+            order: data.titleOrder || undefined,
+          }
+        : undefined,
+      value: defaultValue ?? false,
+    };
+
+    form.reset();
+  }
 
   return (
     <Dialog>
@@ -51,7 +87,7 @@ export default function FieldForm() {
           <DialogTitle>Edit Field Data</DialogTitle>
         </DialogHeader>
 
-        <form>
+        <form onSubmit={form.handleSubmit(onSubmit)}>
           <FieldGroup>
             <Controller
               control={form.control}
