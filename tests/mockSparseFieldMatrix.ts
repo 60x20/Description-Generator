@@ -11,6 +11,7 @@ export const mockSparseFieldMatrix: FieldMatrix = [
     },
   ],
   [undefined],
+  undefined,
   [
     {
       fieldName: 'Vacant',
