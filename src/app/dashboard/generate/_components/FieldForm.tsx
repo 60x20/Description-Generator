@@ -93,7 +93,7 @@ export default function FieldForm() {
         </DialogHeader>
 
         <form onSubmit={form.handleSubmit(onSubmit)}>
-          <FieldGroup>
+          <FieldGroup className="pb-2">
             <Controller
               control={form.control}
               name="fieldName"
