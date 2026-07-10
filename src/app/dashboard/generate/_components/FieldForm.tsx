@@ -43,8 +43,9 @@ import {
 import { Checkbox } from '@/components/ui/checkbox';
 import { convertNaNToEmptyString } from './Number';
 
-const requiredStringSchema = z.string().min(1).max(255);
-const optionalStringSchema = z.string().max(255);
+const requiredStringSchema = z.string().trim().min(1).max(255);
+/** could be an empty string */
+const optionalStringSchema = z.string().trim().max(255);
 const optionalNumberSchema = z.union([z.number(), z.literal('')]);
 const titleBaseSchema = z.object({
   titlePriority: z.union([z.enum(prioritiesHighToLow), z.literal('')]),
