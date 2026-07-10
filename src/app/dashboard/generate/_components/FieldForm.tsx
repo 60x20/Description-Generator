@@ -39,13 +39,14 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { Checkbox } from '@/components/ui/checkbox';
+
 const checkboxFormSchema = z.object({
   fieldName: z.string().min(1).max(255),
   description: z.string().min(1).max(255),
-  defaultValue: z.boolean().optional(),
-  titleText: z.string().min(1).max(255).optional(),
-  titlePriority: z.enum(prioritiesHighToLow).optional(),
-  titleOrder: z.enum(titleOrders).optional(),
+  defaultValue: z.boolean(),
+  titleText: z.string().max(255),
+  titlePriority: z.union([z.enum(prioritiesHighToLow), z.literal('')]),
+  titleOrder: z.union([z.enum(titleOrders), z.literal('')]),
 });
 
 export default function FieldForm() {
@@ -53,6 +54,10 @@ export default function FieldForm() {
     defaultValues: {
       description: '',
       fieldName: '',
+      defaultValue: false,
+      titleText: '',
+      titlePriority: '' as const,
+      titleOrder: '' as const,
     },
     resolver: zodResolver(checkboxFormSchema),
   });
@@ -71,7 +76,7 @@ export default function FieldForm() {
             order: data.titleOrder || undefined,
           }
         : undefined,
-      value: defaultValue ?? false,
+      value: defaultValue,
     };
 
     form.reset();
