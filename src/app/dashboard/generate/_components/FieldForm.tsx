@@ -1,4 +1,13 @@
 'use client';
+
+import { Controller, useForm } from 'react-hook-form';
+
+import {
+  prioritiesHighToLow,
+  titleOrders,
+  type FieldMap,
+} from './GeneratorComponents';
+
 // shadcn
 import { Button } from '@/components/ui/button';
 import {
@@ -29,6 +38,8 @@ import {
 } from '@/components/ui/select';
 import { Checkbox } from '@/components/ui/checkbox';
 export default function FieldForm() {
+  const form = useForm({
+  });
 
   return (
     <Dialog>
@@ -42,6 +53,93 @@ export default function FieldForm() {
 
         <form>
           <FieldGroup>
+            <Controller
+              control={form.control}
+              name="fieldName"
+              render={({ field }) => {
+                return (
+                  <Field>
+                    <Label htmlFor={field.name}>Name</Label>
+                    <Input {...field} id={field.name} required />
+                  </Field>
+                );
+              }}
+            />
+            <Controller
+              control={form.control}
+              name="description"
+              render={({ field }) => {
+                return (
+                  <Field>
+                    <Label htmlFor={field.name}>Description</Label>
+                    <Input {...field} id={field.name} required />
+                  </Field>
+                );
+              }}
+            />
+            <Popover>
+              <PopoverTrigger asChild>
+                <Button variant="outline">Include Title</Button>
+              </PopoverTrigger>
+              <PopoverContent className="w-fit">
+                <Controller
+                  control={form.control}
+                  name="titleText"
+                  render={({ field }) => {
+                    return (
+                      <Field>
+                        <Label htmlFor={field.name}>Title Text</Label>
+                        <Input {...field} id={field.name} />
+                      </Field>
+                    );
+                  }}
+                />
+                <Controller
+                  control={form.control}
+                  name="titlePriority"
+                  render={({ field }) => {
+                    return (
+                      <SelectWithEmptyOption
+                        {...field}
+                        onValueChange={field.onChange}
+                        label="Title Priority"
+                        optionArray={[...prioritiesHighToLow]}
+                      />
+                    );
+                  }}
+                />
+                <Controller
+                  control={form.control}
+                  name="titleOrder"
+                  render={({ field }) => {
+                    return (
+                      <SelectWithEmptyOption
+                        {...field}
+                        onValueChange={field.onChange}
+                        label="Title Order"
+                        optionArray={[...titleOrders]}
+                      />
+                    );
+                  }}
+                />
+              </PopoverContent>
+            </Popover>
+            <Controller
+              control={form.control}
+              name="defaultValue"
+              render={({ field }) => {
+                return (
+                  <Field orientation={'horizontal'}>
+                    <Label htmlFor={field.name}>Default Value</Label>
+                    <Checkbox
+                      checked={field.value}
+                      onCheckedChange={field.onChange}
+                      id={field.name}
+                    />
+                  </Field>
+                );
+              }}
+            />
           </FieldGroup>
 
           <DialogFooter>
@@ -53,5 +151,35 @@ export default function FieldForm() {
         </form>
       </DialogContent>
     </Dialog>
+  );
+}
+
+function SelectWithEmptyOption({
+  name,
+  label,
+  optionArray,
+  ...props
+}: {
+  name: string;
+  label: string;
+  optionArray: string[];
+} & Parameters<typeof Select>[0]) {
+  return (
+    <Select name={name} {...props}>
+      <SelectTrigger className="w-full max-w-48">
+        <SelectValue placeholder={`Select ${label}`} />
+      </SelectTrigger>
+      <SelectContent position="popper">
+        <SelectGroup>
+          <SelectLabel>{label}</SelectLabel>
+          <SelectItem value="">&nbsp;</SelectItem>
+          {optionArray.map((option) => (
+            <SelectItem key={option} value={option}>
+              {option}
+            </SelectItem>
+          ))}
+        </SelectGroup>
+      </SelectContent>
+    </Select>
   );
 }
