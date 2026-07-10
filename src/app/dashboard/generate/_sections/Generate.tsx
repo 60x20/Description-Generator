@@ -54,10 +54,12 @@ export default function Generate({ initialFieldMatrix }: GenerateProps) {
   };
 
   const removeField: RemoveField = async ({ row, column }) => {
+    /** @TODO prefer using IDs and keeping row/column inside the field rather than deriving to avoid shifting problems */
     const newFieldMatrix = [...fieldMatrix];
-    newFieldMatrix[row]!.splice(column, 1);
+    newFieldMatrix[row]![column] = undefined; // avoid shifting by setting to undefined
     // remove the row if it's emptied
-    if (newFieldMatrix[row]!.length === 0) newFieldMatrix.splice(row, 1);
+    if (newFieldMatrix[row]!.every((el) => el === undefined))
+      newFieldMatrix[row] = undefined;
 
     await removeFieldFromDbAction({ row, column });
 
