@@ -124,6 +124,7 @@ type SelectFormSchema = z.infer<typeof selectFormSchema>;
 interface FieldFormProps {
   addFieldBound: AddFieldBound;
 }
+/** @TODO avoid repetition */
 export function CheckboxFieldForm({ addFieldBound }: FieldFormProps) {
   const form = useForm({
     defaultValues: formDefaults['checkbox'],
