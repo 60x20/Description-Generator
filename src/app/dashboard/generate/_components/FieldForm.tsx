@@ -9,6 +9,7 @@ import {
   prioritiesHighToLow,
   titleOrders,
   type FieldMap,
+  emptyOption,
 } from './GeneratorComponents';
 
 // shadcn
@@ -74,10 +75,16 @@ const textFormSchema = titleBaseSchema.extend({
   defaultValue: optionalStringSchema,
   addToTitle: z.boolean(),
 });
+const selectFormSchema = z.object({
+  fieldName: requiredStringSchema,
+  defaultValue: optionalNumberSchema,
+});
+
 const formDefaults: {
   checkbox: CheckboxFormSchema;
   number: NumberFormSchema;
   text: TextFormSchema;
+  select: SelectFormSchema;
 } = {
   checkbox: {
     description: '',
@@ -101,11 +108,18 @@ const formDefaults: {
     titlePriority: '' as const,
     titleOrder: '' as const,
   },
+  select: {
+    fieldName: '',
+    defaultValue: '',
+  },
+};
+
 };
 
 type CheckboxFormSchema = z.infer<typeof checkboxFormSchema>;
 type TextFormSchema = z.infer<typeof textFormSchema>;
 type NumberFormSchema = z.infer<typeof numberFormSchema>;
+type SelectFormSchema = z.infer<typeof selectFormSchema>;
 
 interface FieldFormProps {
   addFieldBound: AddFieldBound;
@@ -526,6 +540,66 @@ export function NumberFieldForm({ addFieldBound }: FieldFormProps) {
     </Dialog>
   );
 }
+export function SelectFieldForm({ addFieldBound }: FieldFormProps) {
+  async function onSubmit(data: SelectFormSchema) {
+    const defaultValue = (() => {
+      if (data.defaultValue === '') return undefined;
+      return data.defaultValue + 1; // add one since 0 is reserved for no-select
+    })();
+
+    const newSelectField: FieldMap['select'] = {
+      type: 'select',
+      fieldName: data.fieldName,
+      /** @TODO make sure at least 1 option exists */
+      options: [emptyOption, ...options],
+      value: defaultValue ?? 0, // default to no-select
+    };
+
+    await addFieldBound({ newField: newSelectField, defaultValue });
+
+    form.reset();
+  }
+
+  return (
+    <Dialog>
+      <DialogTrigger asChild>
+        <Button variant="outline">Add Select Field</Button>
+      </DialogTrigger>
+      <DialogContent className="sm:max-w-sm">
+        <DialogHeader>
+          <DialogTitle>Edit Select Field Data</DialogTitle>
+        </DialogHeader>
+
+        <form onSubmit={form.handleSubmit(onSubmit)}>
+          <FieldGroup className="pb-2">
+            <Controller
+              control={form.control}
+              name="fieldName"
+              render={({ field }) => {
+                return (
+                  <Field>
+                    <Label htmlFor={field.name}>Name</Label>
+                    <Input {...field} id={field.name} required />
+                  </Field>
+                );
+              }}
+            />
+          </FieldGroup>
+
+          <DialogFooter>
+            <DialogClose asChild>
+              <Button variant="outline">Cancel</Button>
+            </DialogClose>
+            <Button type="submit" disabled={form.formState.isSubmitting}>
+              Save/Add
+            </Button>
+          </DialogFooter>
+        </form>
+      </DialogContent>
+    </Dialog>
+  );
+}
+
 function SelectWithEmptyOption({
   name,
   label,
