@@ -41,28 +41,38 @@ import {
 } from '@/components/ui/select';
 import { Checkbox } from '@/components/ui/checkbox';
 
-const checkboxFormSchema = z.object({
-  fieldName: z.string().min(1).max(255),
-  description: z.string().min(1).max(255),
-  defaultValue: z.boolean(),
-  titleText: z.string().max(255),
+const requiredStringSchema = z.string().min(1).max(255);
+const optionalStringSchema = z.string().max(255);
+const titleBaseSchema = z.object({
   titlePriority: z.union([z.enum(prioritiesHighToLow), z.literal('')]),
   titleOrder: z.union([z.enum(titleOrders), z.literal('')]),
 });
 
+const checkboxFormSchema = titleBaseSchema.extend({
+  fieldName: requiredStringSchema,
+  description: requiredStringSchema,
+  titleText: optionalStringSchema,
+  defaultValue: z.boolean(),
+});
+const formDefaults: {
+  checkbox: z.infer<typeof checkboxFormSchema>;
+} = {
+  checkbox: {
+    description: '',
+    fieldName: '',
+    defaultValue: false,
+    titleText: '',
+    titlePriority: '' as const,
+    titleOrder: '' as const,
+  },
+};
+
 interface FieldFormProps {
   addFieldBound: AddFieldBound;
 }
-export default function FieldForm({ addFieldBound }: FieldFormProps) {
+export function CheckboxFieldForm({ addFieldBound }: FieldFormProps) {
   const form = useForm({
-    defaultValues: {
-      description: '',
-      fieldName: '',
-      defaultValue: false,
-      titleText: '',
-      titlePriority: '' as const,
-      titleOrder: '' as const,
-    },
+    defaultValues: formDefaults['checkbox'],
     resolver: zodResolver(checkboxFormSchema),
   });
 
@@ -91,7 +101,7 @@ export default function FieldForm({ addFieldBound }: FieldFormProps) {
   return (
     <Dialog>
       <DialogTrigger asChild>
-        <Button variant="outline">Add Field</Button>
+        <Button variant="outline">Add Checkbox Field</Button>
       </DialogTrigger>
       <DialogContent className="sm:max-w-sm">
         <DialogHeader>
