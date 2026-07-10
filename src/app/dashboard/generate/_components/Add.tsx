@@ -184,11 +184,9 @@ function AddFreeformField({
         return (formData.get('default-value') as string | null) ?? undefined;
       },
       get number() {
-        return (() => {
-          const defaultValue = formData.get('default-value');
-          if (defaultValue === null) return undefined;
-          return Number(defaultValue);
-        })();
+        const defaultValue = formData.get('default-value');
+        if (defaultValue === null) return undefined;
+        return Number(defaultValue);
       },
     };
 
