@@ -102,32 +102,41 @@ const formDefaults: {
   text: TextFormSchema;
   select: SelectFormSchema;
 } = {
-  checkbox: {
-    description: '',
-    fieldName: '',
-    defaultValue: false,
-    titleText: '',
-    titlePriority: '' as const,
-    titleOrder: '' as const,
+  // use getters to avoid sharing a polluted reference
+  get checkbox() {
+    return {
+      description: '',
+      fieldName: '',
+      defaultValue: false,
+      titleText: '',
+      titlePriority: '',
+      titleOrder: '',
+    };
   },
-  number: {
-    fieldName: '',
-    defaultValue: '',
-    addToTitle: false,
-    titlePriority: '' as const,
-    titleOrder: '' as const,
+  get number() {
+    return {
+      fieldName: '',
+      defaultValue: '',
+      addToTitle: false,
+      titlePriority: '',
+      titleOrder: '',
+    };
   },
-  text: {
-    fieldName: '',
-    defaultValue: '',
-    addToTitle: false,
-    titlePriority: '' as const,
-    titleOrder: '' as const,
+  get text() {
+    return {
+      fieldName: '',
+      defaultValue: '',
+      addToTitle: false,
+      titlePriority: '',
+      titleOrder: '',
+    };
   },
-  select: {
-    fieldName: '',
-    defaultValue: '',
-    options: [],
+  get select() {
+    return {
+      fieldName: '',
+      defaultValue: '',
+      options: [],
+    };
   },
 };
 
