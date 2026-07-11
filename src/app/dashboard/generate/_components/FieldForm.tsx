@@ -2,7 +2,7 @@
 
 import z from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Controller, useForm } from 'react-hook-form';
+import { Controller, useFieldArray, useForm } from 'react-hook-form';
 
 import {
   type AddFieldBound,
@@ -23,7 +23,11 @@ import {
   DialogTitle,
   DialogTrigger,
 } from '@/components/ui/dialog';
-import { Field, FieldGroup } from '@/components/ui/field';
+import {
+  Field,
+  FieldGroup,
+  FieldSeparator,
+} from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import {
@@ -42,6 +46,8 @@ import {
 } from '@/components/ui/select';
 import { Checkbox } from '@/components/ui/checkbox';
 import { convertNaNToEmptyString } from './Number';
+import { useState } from 'react';
+import { Plus, Trash2 } from 'lucide-react';
 
 const requiredStringSchema = z.string().trim().min(1).max(255);
 /** could be an empty string */
@@ -79,6 +85,13 @@ const textFormSchema = titleBaseSchema.extend({
 const selectFormSchema = z.object({
   fieldName: requiredStringSchema,
   defaultValue: optionalNumberSchema,
+  options: z.array(
+    titleBaseSchema.extend({
+      optionName: requiredStringSchema,
+      description: requiredStringSchema,
+      titleText: optionalStringSchema,
+    }),
+  ),
 });
 
 const formDefaults: {
@@ -112,6 +125,7 @@ const formDefaults: {
   select: {
     fieldName: '',
     defaultValue: '',
+    options: [],
   },
 };
 
@@ -543,6 +557,20 @@ export function NumberFieldForm({ addFieldBound }: FieldFormProps) {
   );
 }
 export function SelectFieldForm({ addFieldBound }: FieldFormProps) {
+  const form = useForm({
+    defaultValues: formDefaults['select'],
+    resolver: zodResolver(selectFormSchema),
+  });
+
+  const {
+    fields: options,
+    append,
+    remove,
+  } = useFieldArray({
+    control: form.control,
+    name: 'options',
+  });
+
   async function onSubmit(data: SelectFormSchema) {
     const defaultValue = (() => {
       if (data.defaultValue === '') return undefined;
@@ -586,6 +614,125 @@ export function SelectFieldForm({ addFieldBound }: FieldFormProps) {
                 );
               }}
             />
+
+            <FieldSeparator />
+
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={() => {
+                append({
+                  optionName: '',
+                  description: '',
+                  titleText: '',
+                  titleOrder: '',
+                  titlePriority: '',
+                });
+              }}
+            >
+              <Plus />
+              Add Option
+            </Button>
+
+            <div className="max-h-[50vh] overflow-y-auto">
+              {options.map((option, index) => {
+                return (
+                  <div
+                    key={option.id}
+                    className="my-2 flex flex-col items-center gap-2 rounded border-4 border-black p-2"
+                  >
+                    <Controller
+                      control={form.control}
+                      name={`options.${index}.optionName`}
+                      render={({ field }) => {
+                        return (
+                          <Field className="grid grid-cols-[auto_1fr]">
+                            <Label htmlFor={field.name}>Option Name</Label>
+                            <Input {...field} id={field.name} required />
+                          </Field>
+                        );
+                      }}
+                    />
+                    <Controller
+                      control={form.control}
+                      name={`options.${index}.description`}
+                      render={({ field }) => {
+                        return (
+                          <Field className="grid grid-cols-[auto_1fr]">
+                            <Label htmlFor={field.name}>
+                              Option Description
+                            </Label>
+                            <Input {...field} id={field.name} required />
+                          </Field>
+                        );
+                      }}
+                    />
+                    <div className="flex w-full flex-row justify-between">
+                      <Popover>
+                        <PopoverTrigger asChild>
+                          <Button variant="outline">Include Title</Button>
+                        </PopoverTrigger>
+                        <PopoverContent className="w-fit" align="start">
+                          <Controller
+                            control={form.control}
+                            name={`options.${index}.titleText`}
+                            render={({ field }) => {
+                              return (
+                                <Field>
+                                  <Label htmlFor={field.name}>Title Text</Label>
+                                  <Input {...field} id={field.name} />
+                                </Field>
+                              );
+                            }}
+                          />
+                          <Controller
+                            control={form.control}
+                            name={`options.${index}.titlePriority`}
+                            render={({ field }) => {
+                              return (
+                                <SelectWithEmptyOption
+                                  {...field}
+                                  onValueChange={field.onChange}
+                                  label="Title Priority"
+                                  optionArray={[...prioritiesHighToLow]}
+                                />
+                              );
+                            }}
+                          />
+                          <Controller
+                            control={form.control}
+                            name={`options.${index}.titleOrder`}
+                            render={({ field }) => {
+                              return (
+                                <SelectWithEmptyOption
+                                  {...field}
+                                  onValueChange={field.onChange}
+                                  label="Title Order"
+                                  optionArray={[...titleOrders]}
+                                />
+                              );
+                            }}
+                          />
+                        </PopoverContent>
+                      </Popover>
+
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        size="icon"
+                        onClick={() => {
+                          remove(index);
+                        }}
+                        className="text-destructive hover:bg-destructive/10"
+                      >
+                        <Trash2 />
+                      </Button>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
           </FieldGroup>
 
           <DialogFooter>
