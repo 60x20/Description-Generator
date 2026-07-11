@@ -100,6 +100,7 @@ const formDefaults: {
   number: NumberFormSchema;
   text: TextFormSchema;
   select: SelectFormSchema;
+  option: OptionSchema;
 } = {
   // use getters to avoid sharing a polluted reference
   get checkbox() {
@@ -134,16 +135,17 @@ const formDefaults: {
     return {
       fieldName: '',
       defaultValue: '',
-      options: [
-        {
-          optionName: '',
-          description: '',
-          titleText: '',
-          titleOrder: '',
-          titlePriority: '',
-        },
-      ],
+      options: [formDefaults.option],
     } satisfies SelectFormSchema;
+  },
+  get option() {
+    return {
+      optionName: '',
+      description: '',
+      titleText: '',
+      titleOrder: '',
+      titlePriority: '',
+    } satisfies OptionSchema;
   },
 };
 
@@ -153,6 +155,7 @@ type CheckboxFormSchema = z.infer<typeof checkboxFormSchema>;
 type TextFormSchema = z.infer<typeof textFormSchema>;
 type NumberFormSchema = z.infer<typeof numberFormSchema>;
 type SelectFormSchema = z.infer<typeof selectFormSchema>;
+type OptionSchema = z.infer<typeof optionSchema>;
 
 interface FieldFormProps {
   addFieldBound: AddFieldBound;
@@ -650,13 +653,7 @@ export function SelectFieldForm({ addFieldBound }: FieldFormProps) {
               variant="outline"
               size="sm"
               onClick={() => {
-                append({
-                  optionName: '',
-                  description: '',
-                  titleText: '',
-                  titleOrder: '',
-                  titlePriority: '',
-                });
+                append(formDefaults.option);
               }}
             >
               <Plus />
