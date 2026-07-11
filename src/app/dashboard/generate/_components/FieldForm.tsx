@@ -84,16 +84,15 @@ const textFormSchema = titleBaseSchema.extend({
   defaultValue: optionalStringSchema,
   addToTitle: z.boolean(),
 });
+const optionSchema = titleBaseSchema.extend({
+  optionName: requiredStringSchema,
+  description: requiredStringSchema,
+  titleText: optionalStringSchema,
+});
 const selectFormSchema = z.object({
   fieldName: requiredStringSchema,
   defaultValue: optionalNumberFromStringInputSchema,
-  options: z.array(
-    titleBaseSchema.extend({
-      optionName: requiredStringSchema,
-      description: requiredStringSchema,
-      titleText: optionalStringSchema,
-    }),
-  ),
+  options: z.tuple([optionSchema], optionSchema),
 });
 
 const formDefaults: {
@@ -135,7 +134,15 @@ const formDefaults: {
     return {
       fieldName: '',
       defaultValue: '',
-      options: [],
+      options: [
+        {
+          optionName: '',
+          description: '',
+          titleText: '',
+          titleOrder: '',
+          titlePriority: '',
+        },
+      ],
     } satisfies SelectFormSchema;
   },
 };
@@ -585,7 +592,7 @@ export function SelectFieldForm({ addFieldBound }: FieldFormProps) {
     })();
 
     // parse option fields
-    const validOptions: ValidOption[] = data.options.map((optionField) => {
+    const validOptions = data.options.map((optionField) => {
       return {
         description: optionField.description,
         optionName: optionField.optionName,
@@ -597,12 +604,11 @@ export function SelectFieldForm({ addFieldBound }: FieldFormProps) {
             }
           : undefined,
       };
-    });
+    }) satisfies ValidOption[] as [ValidOption, ...ValidOption[]]; // assert since zod ensures at least 1 element exists
 
     const newSelectField: FieldMap['select'] = {
       type: 'select',
       fieldName: data.fieldName,
-      /** @TODO make sure at least 1 option exists */
       options: [emptyOption, ...validOptions],
       value: defaultValue ?? 0, // default to no-select
     };
