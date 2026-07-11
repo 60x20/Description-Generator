@@ -690,77 +690,83 @@ export function SelectFieldForm({ addFieldBound }: FieldFormProps) {
                           }}
                         />
                         <div className="flex w-full flex-row justify-between">
-                          <Popover>
-                            <PopoverTrigger asChild>
-                              <Button variant="outline">Include Title</Button>
-                            </PopoverTrigger>
-                            <PopoverContent className="w-fit" align="start">
-                              <Controller
-                                control={form.control}
-                                name={`options.${index}.titleText`}
-                                render={({ field }) => {
-                                  return (
-                                    <Field>
-                                      <Label htmlFor={field.name}>
-                                        Title Text
-                                      </Label>
-                                      <Input {...field} id={field.name} />
-                                    </Field>
-                                  );
-                                }}
+                          {/* left-side */}
+                          <div>
+                            <Popover>
+                              <PopoverTrigger asChild>
+                                <Button variant="outline">Include Title</Button>
+                              </PopoverTrigger>
+                              <PopoverContent className="w-fit" align="start">
+                                <Controller
+                                  control={form.control}
+                                  name={`options.${index}.titleText`}
+                                  render={({ field }) => {
+                                    return (
+                                      <Field>
+                                        <Label htmlFor={field.name}>
+                                          Title Text
+                                        </Label>
+                                        <Input {...field} id={field.name} />
+                                      </Field>
+                                    );
+                                  }}
+                                />
+                                <Controller
+                                  control={form.control}
+                                  name={`options.${index}.titlePriority`}
+                                  render={({ field }) => {
+                                    return (
+                                      <SelectWithEmptyOption
+                                        {...field}
+                                        onValueChange={field.onChange}
+                                        label="Title Priority"
+                                        optionArray={[...prioritiesHighToLow]}
+                                      />
+                                    );
+                                  }}
+                                />
+                                <Controller
+                                  control={form.control}
+                                  name={`options.${index}.titleOrder`}
+                                  render={({ field }) => {
+                                    return (
+                                      <SelectWithEmptyOption
+                                        {...field}
+                                        onValueChange={field.onChange}
+                                        label="Title Order"
+                                        optionArray={[...titleOrders]}
+                                      />
+                                    );
+                                  }}
+                                />
+                              </PopoverContent>
+                            </Popover>
+                          </div>
+                          {/* right-side */}
+                          <div className="flex flex-row gap-2">
+                            <Field orientation={'horizontal'}>
+                              <Label htmlFor={`radio-${option.id}`}>
+                                Default
+                              </Label>
+                              <RadioGroupItem
+                                id={`radio-${option.id}`}
+                                /** @TODO when using indexes, removal could trigger leakage */
+                                value={String(index)}
                               />
-                              <Controller
-                                control={form.control}
-                                name={`options.${index}.titlePriority`}
-                                render={({ field }) => {
-                                  return (
-                                    <SelectWithEmptyOption
-                                      {...field}
-                                      onValueChange={field.onChange}
-                                      label="Title Priority"
-                                      optionArray={[...prioritiesHighToLow]}
-                                    />
-                                  );
-                                }}
-                              />
-                              <Controller
-                                control={form.control}
-                                name={`options.${index}.titleOrder`}
-                                render={({ field }) => {
-                                  return (
-                                    <SelectWithEmptyOption
-                                      {...field}
-                                      onValueChange={field.onChange}
-                                      label="Title Order"
-                                      optionArray={[...titleOrders]}
-                                    />
-                                  );
-                                }}
-                              />
-                            </PopoverContent>
-                          </Popover>
-                          <Field orientation={'horizontal'}>
-                            <Label htmlFor={`radio-${option.id}`}>
-                              Default
-                            </Label>
-                            <RadioGroupItem
-                              id={`radio-${option.id}`}
-                              /** @TODO when using indexes, removal could trigger leakage */
-                              value={String(index)}
-                            />
-                          </Field>
+                            </Field>
 
-                          <Button
-                            type="button"
-                            variant="ghost"
-                            size="icon"
-                            onClick={() => {
-                              remove(index);
-                            }}
-                            className="text-destructive hover:bg-destructive/10"
-                          >
-                            <Trash2 />
-                          </Button>
+                            <Button
+                              type="button"
+                              variant="ghost"
+                              size="icon"
+                              onClick={() => {
+                                remove(index);
+                              }}
+                              className="text-destructive hover:bg-destructive/10"
+                            >
+                              <Trash2 />
+                            </Button>
+                          </div>
                         </div>
                       </div>
                     );
