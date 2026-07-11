@@ -10,6 +10,7 @@ import {
   titleOrders,
   type FieldMap,
   emptyOption,
+  type ValidOption,
 } from './GeneratorComponents';
 
 // shadcn
@@ -46,7 +47,6 @@ import {
 } from '@/components/ui/select';
 import { Checkbox } from '@/components/ui/checkbox';
 import { convertNaNToEmptyString } from './Number';
-import { useState } from 'react';
 import { Plus, Trash2 } from 'lucide-react';
 
 const requiredStringSchema = z.string().trim().min(1).max(255);
@@ -562,11 +562,7 @@ export function SelectFieldForm({ addFieldBound }: FieldFormProps) {
     resolver: zodResolver(selectFormSchema),
   });
 
-  const {
-    fields: options,
-    append,
-    remove,
-  } = useFieldArray({
+  const { fields, append, remove } = useFieldArray({
     control: form.control,
     name: 'options',
   });
@@ -578,7 +574,7 @@ export function SelectFieldForm({ addFieldBound }: FieldFormProps) {
     })();
 
     // parse option fields
-    const validOptions: ValidOption[] = options.map((optionField) => {
+    const validOptions: ValidOption[] = data.options.map((optionField) => {
       return {
         description: optionField.description,
         optionName: optionField.optionName,
@@ -651,7 +647,7 @@ export function SelectFieldForm({ addFieldBound }: FieldFormProps) {
             </Button>
 
             <div className="max-h-[50vh] overflow-y-auto">
-              {options.map((option, index) => {
+              {fields.map((option, index) => {
                 return (
                   <div
                     key={option.id}
