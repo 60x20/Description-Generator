@@ -11,6 +11,7 @@ import {
   type FieldMap,
   emptyOption,
   type ValidOption,
+  fieldTypes,
 } from './GeneratorComponents';
 
 // shadcn
@@ -95,6 +96,12 @@ const selectFormSchema = z.object({
   options: z.tuple([optionSchema], optionSchema),
 });
 
+type CheckboxFormSchema = z.infer<typeof checkboxFormSchema>;
+type TextFormSchema = z.infer<typeof textFormSchema>;
+type NumberFormSchema = z.infer<typeof numberFormSchema>;
+type SelectFormSchema = z.infer<typeof selectFormSchema>;
+type OptionSchema = z.infer<typeof optionSchema>;
+
 const formDefaults: {
   checkbox: CheckboxFormSchema;
   number: NumberFormSchema;
@@ -149,13 +156,28 @@ const formDefaults: {
   },
 };
 
+const fieldForms = {
+  checkbox: CheckboxFieldForm,
+  number: NumberFieldForm,
+  text: TextFieldForm,
+  select: SelectFieldForm,
 };
 
-type CheckboxFormSchema = z.infer<typeof checkboxFormSchema>;
-type TextFormSchema = z.infer<typeof textFormSchema>;
-type NumberFormSchema = z.infer<typeof numberFormSchema>;
-type SelectFormSchema = z.infer<typeof selectFormSchema>;
-type OptionSchema = z.infer<typeof optionSchema>;
+export function AddFieldPopover({ addFieldBound }: FieldFormProps) {
+  return (
+    <Popover>
+      <PopoverTrigger asChild>
+        <Button>Add Field</Button>
+      </PopoverTrigger>
+      <PopoverContent>
+        {fieldTypes.map((fieldType) => {
+          const FieldForm = fieldForms[fieldType];
+          return <FieldForm key={fieldType} {...{ addFieldBound }} />;
+        })}
+      </PopoverContent>
+    </Popover>
+  );
+}
 
 interface FieldFormProps {
   addFieldBound: AddFieldBound;
