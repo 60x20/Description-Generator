@@ -7,7 +7,15 @@ import reactHooks from "eslint-plugin-react-hooks";
 
 export default defineConfig(
   // global ignores
-  { ignores: [".next/**", "out/**", "build/**", "next-env.d.ts"] },
+  {
+    ignores: [
+      ".next/**",
+      "out/**",
+      "build/**",
+      "next-env.d.ts",
+      "src/components/ui/**",
+    ],
+  },
   // main app config
   {
     files: ["**/*.{ts,tsx}", "eslint.config.mjs"],
