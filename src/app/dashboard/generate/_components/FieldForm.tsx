@@ -53,6 +53,15 @@ const requiredStringSchema = z.string().trim().min(1).max(255);
 /** could be an empty string */
 const optionalStringSchema = z.string().trim().max(255);
 const optionalNumberSchema = z.union([z.number(), z.literal('')]);
+const optionalNumberFromStringInputSchema = z
+  .string() // tell RHF the input is string
+  .or(z.number()) // also allow numbers
+  .transform((val) => {
+    // convert to number since input stores it as string
+    if (typeof val === 'string' && val.trim() === '') return '';
+    return convertNaNToEmptyString(Number(val));
+  })
+  .pipe(optionalNumberSchema);
 const titleBaseSchema = z.object({
   titlePriority: z.union([z.enum(prioritiesHighToLow), z.literal('')]),
   titleOrder: z.union([z.enum(titleOrders), z.literal('')]),
@@ -66,15 +75,7 @@ const checkboxFormSchema = titleBaseSchema.extend({
 });
 const numberFormSchema = titleBaseSchema.extend({
   fieldName: requiredStringSchema,
-  defaultValue: z
-    .string() // tell RHF the input is string
-    .or(z.number()) // also allow numbers
-    .transform((val) => {
-      // convert to number since input stores it as string
-      if (typeof val === 'string' && val.trim() === '') return '';
-      return convertNaNToEmptyString(Number(val));
-    })
-    .pipe(optionalNumberSchema),
+  defaultValue: optionalNumberFromStringInputSchema,
   addToTitle: z.boolean(),
 });
 const textFormSchema = titleBaseSchema.extend({
@@ -84,7 +85,7 @@ const textFormSchema = titleBaseSchema.extend({
 });
 const selectFormSchema = z.object({
   fieldName: requiredStringSchema,
-  defaultValue: optionalNumberSchema,
+  defaultValue: optionalNumberFromStringInputSchema,
   options: z.array(
     titleBaseSchema.extend({
       optionName: requiredStringSchema,
