@@ -111,7 +111,7 @@ const formDefaults: {
       titleText: '',
       titlePriority: '',
       titleOrder: '',
-    };
+    } satisfies CheckboxFormSchema;
   },
   get number() {
     return {
@@ -120,7 +120,7 @@ const formDefaults: {
       addToTitle: false,
       titlePriority: '',
       titleOrder: '',
-    };
+    } satisfies NumberFormSchema;
   },
   get text() {
     return {
@@ -129,14 +129,14 @@ const formDefaults: {
       addToTitle: false,
       titlePriority: '',
       titleOrder: '',
-    };
+    } satisfies TextFormSchema;
   },
   get select() {
     return {
       fieldName: '',
       defaultValue: '',
       options: [],
-    };
+    } satisfies SelectFormSchema;
   },
 };
 
