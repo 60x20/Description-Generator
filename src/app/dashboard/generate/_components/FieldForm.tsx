@@ -48,6 +48,7 @@ import {
 import { Checkbox } from '@/components/ui/checkbox';
 import { convertNaNToEmptyString } from './Number';
 import { Plus, Trash2 } from 'lucide-react';
+import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 
 const requiredStringSchema = z.string().trim().min(1).max(255);
 /** could be an empty string */
@@ -647,104 +648,126 @@ export function SelectFieldForm({ addFieldBound }: FieldFormProps) {
               Add Option
             </Button>
 
-            <div className="max-h-[50vh] overflow-y-auto">
-              {fields.map((option, index) => {
-                return (
-                  <div
-                    key={option.id}
-                    className="my-2 flex flex-col items-center gap-2 rounded border-4 border-black p-2"
-                  >
-                    <Controller
-                      control={form.control}
-                      name={`options.${index}.optionName`}
-                      render={({ field }) => {
-                        return (
-                          <Field className="grid grid-cols-[auto_1fr]">
-                            <Label htmlFor={field.name}>Option Name</Label>
-                            <Input {...field} id={field.name} required />
-                          </Field>
-                        );
-                      }}
-                    />
-                    <Controller
-                      control={form.control}
-                      name={`options.${index}.description`}
-                      render={({ field }) => {
-                        return (
-                          <Field className="grid grid-cols-[auto_1fr]">
-                            <Label htmlFor={field.name}>
-                              Option Description
-                            </Label>
-                            <Input {...field} id={field.name} required />
-                          </Field>
-                        );
-                      }}
-                    />
-                    <div className="flex w-full flex-row justify-between">
-                      <Popover>
-                        <PopoverTrigger asChild>
-                          <Button variant="outline">Include Title</Button>
-                        </PopoverTrigger>
-                        <PopoverContent className="w-fit" align="start">
-                          <Controller
-                            control={form.control}
-                            name={`options.${index}.titleText`}
-                            render={({ field }) => {
-                              return (
-                                <Field>
-                                  <Label htmlFor={field.name}>Title Text</Label>
-                                  <Input {...field} id={field.name} />
-                                </Field>
-                              );
-                            }}
-                          />
-                          <Controller
-                            control={form.control}
-                            name={`options.${index}.titlePriority`}
-                            render={({ field }) => {
-                              return (
-                                <SelectWithEmptyOption
-                                  {...field}
-                                  onValueChange={field.onChange}
-                                  label="Title Priority"
-                                  optionArray={[...prioritiesHighToLow]}
-                                />
-                              );
-                            }}
-                          />
-                          <Controller
-                            control={form.control}
-                            name={`options.${index}.titleOrder`}
-                            render={({ field }) => {
-                              return (
-                                <SelectWithEmptyOption
-                                  {...field}
-                                  onValueChange={field.onChange}
-                                  label="Title Order"
-                                  optionArray={[...titleOrders]}
-                                />
-                              );
-                            }}
-                          />
-                        </PopoverContent>
-                      </Popover>
-
-                      <Button
-                        type="button"
-                        variant="ghost"
-                        size="icon"
-                        onClick={() => {
-                          remove(index);
-                        }}
-                        className="text-destructive hover:bg-destructive/10"
+            <Controller
+              control={form.control}
+              name="defaultValue"
+              render={({ field }) => (
+                <RadioGroup
+                  className="max-h-[50vh] overflow-y-auto"
+                  onValueChange={field.onChange}
+                  defaultValue={String(field.value)}
+                >
+                  {fields.map((option, index) => {
+                    return (
+                      <div
+                        key={option.id}
+                        className="my-2 flex flex-col items-center gap-2 rounded border-4 border-black p-2"
                       >
-                        <Trash2 />
-                      </Button>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
+                        <Controller
+                          control={form.control}
+                          name={`options.${index}.optionName`}
+                          render={({ field }) => {
+                            return (
+                              <Field className="grid grid-cols-[auto_1fr]">
+                                <Label htmlFor={field.name}>Option Name</Label>
+                                <Input {...field} id={field.name} required />
+                              </Field>
+                            );
+                          }}
+                        />
+                        <Controller
+                          control={form.control}
+                          name={`options.${index}.description`}
+                          render={({ field }) => {
+                            return (
+                              <Field className="grid grid-cols-[auto_1fr]">
+                                <Label htmlFor={field.name}>
+                                  Option Description
+                                </Label>
+                                <Input {...field} id={field.name} required />
+                              </Field>
+                            );
+                          }}
+                        />
+                        <div className="flex w-full flex-row justify-between">
+                          <Popover>
+                            <PopoverTrigger asChild>
+                              <Button variant="outline">Include Title</Button>
+                            </PopoverTrigger>
+                            <PopoverContent className="w-fit" align="start">
+                              <Controller
+                                control={form.control}
+                                name={`options.${index}.titleText`}
+                                render={({ field }) => {
+                                  return (
+                                    <Field>
+                                      <Label htmlFor={field.name}>
+                                        Title Text
+                                      </Label>
+                                      <Input {...field} id={field.name} />
+                                    </Field>
+                                  );
+                                }}
+                              />
+                              <Controller
+                                control={form.control}
+                                name={`options.${index}.titlePriority`}
+                                render={({ field }) => {
+                                  return (
+                                    <SelectWithEmptyOption
+                                      {...field}
+                                      onValueChange={field.onChange}
+                                      label="Title Priority"
+                                      optionArray={[...prioritiesHighToLow]}
+                                    />
+                                  );
+                                }}
+                              />
+                              <Controller
+                                control={form.control}
+                                name={`options.${index}.titleOrder`}
+                                render={({ field }) => {
+                                  return (
+                                    <SelectWithEmptyOption
+                                      {...field}
+                                      onValueChange={field.onChange}
+                                      label="Title Order"
+                                      optionArray={[...titleOrders]}
+                                    />
+                                  );
+                                }}
+                              />
+                            </PopoverContent>
+                          </Popover>
+                          <Field orientation={'horizontal'}>
+                            <Label htmlFor={`radio-${option.id}`}>
+                              Default
+                            </Label>
+                            <RadioGroupItem
+                              id={`radio-${option.id}`}
+                              /** @TODO when using indexes, removal could trigger leakage */
+                              value={String(index)}
+                            />
+                          </Field>
+
+                          <Button
+                            type="button"
+                            variant="ghost"
+                            size="icon"
+                            onClick={() => {
+                              remove(index);
+                            }}
+                            className="text-destructive hover:bg-destructive/10"
+                          >
+                            <Trash2 />
+                          </Button>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </RadioGroup>
+              )}
+            />
           </FieldGroup>
 
           <DialogFooter>
