@@ -577,11 +577,26 @@ export function SelectFieldForm({ addFieldBound }: FieldFormProps) {
       return data.defaultValue + 1; // add one since 0 is reserved for no-select
     })();
 
+    // parse option fields
+    const validOptions: ValidOption[] = options.map((optionField) => {
+      return {
+        description: optionField.description,
+        optionName: optionField.optionName,
+        title: optionField.titleText
+          ? {
+              text: optionField.titleText,
+              priority: optionField.titlePriority || undefined,
+              order: optionField.titleOrder || undefined,
+            }
+          : undefined,
+      };
+    });
+
     const newSelectField: FieldMap['select'] = {
       type: 'select',
       fieldName: data.fieldName,
       /** @TODO make sure at least 1 option exists */
-      options: [emptyOption, ...options],
+      options: [emptyOption, ...validOptions],
       value: defaultValue ?? 0, // default to no-select
     };
 
