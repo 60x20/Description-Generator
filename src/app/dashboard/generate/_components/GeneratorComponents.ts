@@ -62,7 +62,7 @@ interface SelectField extends FieldBase {
   type: 'select';
   /** selected option index */
   value: number;
-  options: [EmptyOption, ...ValidOption[]];
+  options: [EmptyOption, ValidOption, ...ValidOption[]];
 }
 
 interface NumberField extends FieldBase {

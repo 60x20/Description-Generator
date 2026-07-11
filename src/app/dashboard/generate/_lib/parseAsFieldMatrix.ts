@@ -104,7 +104,11 @@ export default function parseAsFieldMatrix({
             typeof dbField.default_value === 'number'
               ? dbField.default_value
               : 0, // default to no-select
-          options: [emptyOption, ...options],
+          options: [
+            emptyOption,
+            // assert since selects without options are filtered out after retrieval from DB
+            ...(options as [ValidOption, ...ValidOption[]]),
+          ],
         };
 
         UiField = selectField;
