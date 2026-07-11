@@ -24,7 +24,6 @@ export default async function getDbFieldsWithOptions(
     )
     .where(eq(fieldsTable.user_id, userId));
 
-
   // clean up for convenience; make sure fields are unique
   const dbFieldsWithOptions: DbFieldsWithOptions = {
     fields: [],
@@ -33,7 +32,9 @@ export default async function getDbFieldsWithOptions(
   fields.forEach((fieldWithOptions) => {
     const dbField: DbField = fieldWithOptions.fields;
     if (dbField.field_type === 'select') {
-      const selectOption: DbSelectOption = fieldWithOptions.select_options!;
+      const selectOption: DbSelectOption | null =
+        fieldWithOptions.select_options;
+      if (selectOption === null) return; // skip the select field if it doesn't have any options at all
       if (selectOption.select_id in dbFieldsWithOptions.selectOptions) {
         // since already initialized; avoid pushing the field
         dbFieldsWithOptions.selectOptions[selectOption.select_id].push(
