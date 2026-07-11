@@ -1,4 +1,3 @@
-import AddGenerator from '../_components/Add';
 import GeneratorCheckbox from '../_components/Checkbox';
 import type {
   AddField,
@@ -10,6 +9,7 @@ import GeneratorNumber from '../_components/Number';
 import GeneratorSelect from '../_components/Select';
 import GeneratorText from '../_components/Text';
 import { useEditModeContext } from '../_contexts/EditModeProvider';
+import { AddFieldPopover } from '../_components/FieldForm';
 
 interface FormBuilderProps {
   fieldMatrix: FieldMatrix;
@@ -102,7 +102,7 @@ export default function FormBuilder({
             })}
             {/* add a column */}
             {editMode && (
-              <AddGenerator
+              <AddFieldPopover
                 // keep current column as key to ensure it remounts after addition
                 key={row.length}
                 {...{
@@ -124,7 +124,7 @@ export default function FormBuilder({
       <div className="flex flex-row flex-wrap gap-4 bg-gray-300">
         {/* add a row */}
         {editMode && (
-          <AddGenerator
+          <AddFieldPopover
             // keep current row as key to ensure it remounts after addition
             key={fieldMatrix.length}
             {...{
