@@ -34,6 +34,7 @@ export default async function getDbFieldsWithOptions(
     if (dbField.field_type === 'select') {
       const selectOption: DbSelectOption | null =
         fieldWithOptions.select_options;
+      /** @TODO this should never happen; skipping could cause adding to fail, since the empty entry is still in DB */
       if (selectOption === null) return; // skip the select field if it doesn't have any options at all
       if (selectOption.select_id in dbFieldsWithOptions.selectOptions) {
         // since already initialized; avoid pushing the field
