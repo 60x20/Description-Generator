@@ -103,13 +103,15 @@ type NumberFormSchema = z.infer<typeof numberFormSchema>;
 type SelectFormSchema = z.infer<typeof selectFormSchema>;
 type OptionSchema = z.infer<typeof optionSchema>;
 
-const formDefaults: {
+interface SchemaMap {
   checkbox: CheckboxFormSchema;
   number: NumberFormSchema;
   text: TextFormSchema;
   select: SelectFormSchema;
   option: OptionSchema;
-} = {
+}
+
+const formDefaults: SchemaMap = {
   // use getters to avoid sharing a polluted reference
   get checkbox() {
     return {
@@ -156,6 +158,45 @@ const formDefaults: {
     } satisfies OptionSchema;
   },
 };
+
+function parseFieldIntoFormDefault<T extends keyof FieldMap>(
+  field: FieldMap[T],
+): SchemaMap[T] {
+  switch (field.type) {
+    case 'checkbox':
+      return {
+        description: field.description,
+        fieldName: field.fieldName,
+        titleText: field.title?.text ?? '',
+        titleOrder: field.title?.order ?? '',
+        titlePriority: field.title?.priority ?? '',
+        /** @TODO defaultValue is not stored on UiField */
+        defaultValue: false,
+      } satisfies SchemaMap['checkbox'] as SchemaMap[T]; // assert since TS fails to narrow T
+    case 'number':
+    case 'text':
+      return {
+        fieldName: field.fieldName,
+        addToTitle: field.title?.addToTitle ?? false,
+        titleOrder: field.title?.order ?? '',
+        titlePriority: field.title?.priority ?? '',
+        defaultValue: '',
+      } satisfies SchemaMap['text' | 'number'] as SchemaMap[T];
+    case 'select':
+      return {
+        fieldName: field.fieldName,
+        // skip the empty option
+        options: (field.options.slice(1) as ValidOption[]).map((option) => ({
+          optionName: option.optionName,
+          description: option.description,
+          titleText: option.title?.text ?? '',
+          titleOrder: option.title?.order ?? '',
+          titlePriority: option.title?.priority ?? '',
+        })) satisfies OptionSchema[] as [OptionSchema, ...OptionSchema[]],
+        defaultValue: 0,
+      } satisfies SchemaMap['select'] as SchemaMap[T];
+  }
+}
 
 export const fieldForms = {
   checkbox: CheckboxFieldForm,
