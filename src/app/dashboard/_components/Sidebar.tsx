@@ -24,7 +24,9 @@ export default function Sidebar() {
 
   const navItems = [
     { name: 'Generate', href: '/dashboard/generate' },
-    { name: 'Presets', href: '/dashboard/presets' },
+    /** @TODO
+     * { name: 'Presets', href: '/dashboard/presets' },
+     */
   ];
 
   /** @TODO add icons to items */
