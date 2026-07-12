@@ -41,7 +41,7 @@ export default function GeneratorNumber({
         });
       }}
     >
-      <Field orientation="horizontal">
+      <Field orientation="horizontal" className="w-fit">
         <Label htmlFor={`number-${row}-${column}`}>{fieldName}</Label>
         <Input
           type="number"

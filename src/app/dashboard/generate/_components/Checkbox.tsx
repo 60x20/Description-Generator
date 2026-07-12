@@ -37,7 +37,7 @@ export default function GeneratorCheckbox({
         });
       }}
     >
-      <Field orientation={'horizontal'}>
+      <Field orientation={'horizontal'} className="w-fit">
         <Label htmlFor={`checkbox-${row}-${column}`}>{fieldName}</Label>
         <Checkbox
           checked={value}
