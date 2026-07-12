@@ -12,6 +12,7 @@ import GeneratorSelect from '../_components/Select';
 import GeneratorText from '../_components/Text';
 import { useEditModeContext } from '../_contexts/EditModeProvider';
 import { AddFieldPopover } from '../_components/FieldForm';
+import { FieldGroup } from '@/components/ui/field';
 import { Separator } from '@/components/ui/separator';
 
 interface FormBuilderProps {
@@ -37,7 +38,7 @@ export default function FormBuilder({
         if (row === undefined) return; // in case sparse
 
         return (
-          <div
+          <FieldGroup
             key={rowIndex}
             className="flex flex-row flex-wrap items-center gap-4"
           >
@@ -131,8 +132,8 @@ export default function FormBuilder({
                 }}
               />
             )}
-          </div>
             <Separator />
+          </FieldGroup>
         );
       })}
       <div>
