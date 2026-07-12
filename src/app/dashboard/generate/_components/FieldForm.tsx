@@ -283,9 +283,14 @@ function CheckboxFieldForm(
       value: defaultValue,
     };
 
-    await props.addFieldBound({ newField: newCheckboxField, defaultValue });
-
-    form.reset();
+    if (props.mode === 'ADD') {
+      await props.addFieldBound({ newField: newCheckboxField, defaultValue });
+      form.reset();
+    } else {
+      await props.editFieldBound({ newField: newCheckboxField, defaultValue });
+      props.setIsDialogOpen(false);
+      form.reset(parseFieldIntoFormDefault(newCheckboxField)); // reset to new values
+    }
   }
 
   return (
@@ -422,16 +427,26 @@ function CheckboxFieldForm(
   );
 }
 
-interface OnFreeformSubmit {
-  addFieldBound: AddFieldBound;
-  data: TextFormSchema | NumberFormSchema;
-  fieldType: 'text' | 'number';
+interface FieldData<T extends keyof FieldMap> {
+  field: FieldMap[T];
+  defaultValue: FieldMap[T]['value'];
 }
-async function onFreeformSubmit({
-  addFieldBound,
+
+function extractFreeformFieldData(params: {
+  data: SchemaMap['text'];
+  fieldType: 'text';
+}): FieldData<'text'>;
+function extractFreeformFieldData(params: {
+  data: SchemaMap['number'];
+  fieldType: 'number';
+}): FieldData<'number'>;
+function extractFreeformFieldData({
   data,
   fieldType,
-}: OnFreeformSubmit) {
+}: {
+  data: SchemaMap['number' | 'text'];
+  fieldType: 'text' | 'number';
+}) {
   const defaultValue = {
     get text() {
       return (data as TextFormSchema).defaultValue; // assert since not inferred
@@ -462,10 +477,10 @@ async function onFreeformSubmit({
           })(),
   };
 
-  await addFieldBound({
-    newField: newFreeformField,
+  return {
+    field: newFreeformField,
     defaultValue: defaultValue[fieldType],
-  });
+  };
 }
 function TextFieldForm(props: AddFieldFormProps | EditFieldFormProps<'text'>) {
   const form = useForm({
@@ -477,13 +492,25 @@ function TextFieldForm(props: AddFieldFormProps | EditFieldFormProps<'text'>) {
   });
 
   async function onSubmit(data: TextFormSchema) {
-    await onFreeformSubmit({
+    const fieldData = extractFreeformFieldData({
       data,
-      addFieldBound: props.addFieldBound,
       fieldType: 'text',
     });
 
-    form.reset();
+    if (props.mode === 'ADD') {
+      await props.addFieldBound({
+        newField: fieldData.field,
+        defaultValue: fieldData.defaultValue,
+      });
+      form.reset();
+    } else {
+      await props.editFieldBound({
+        newField: fieldData.field,
+        defaultValue: fieldData.defaultValue,
+      });
+      props.setIsDialogOpen(false);
+      form.reset(parseFieldIntoFormDefault(fieldData.field)); // reset to new values
+    }
   }
 
   return (
@@ -619,13 +646,25 @@ function NumberFieldForm(
   });
 
   async function onSubmit(data: NumberFormSchema) {
-    await onFreeformSubmit({
+    const fieldData = extractFreeformFieldData({
       data,
-      addFieldBound: props.addFieldBound,
       fieldType: 'number',
     });
 
-    form.reset();
+    if (props.mode === 'ADD') {
+      await props.addFieldBound({
+        newField: fieldData.field,
+        defaultValue: fieldData.defaultValue,
+      });
+      form.reset();
+    } else {
+      await props.editFieldBound({
+        newField: fieldData.field,
+        defaultValue: fieldData.defaultValue,
+      });
+      props.setIsDialogOpen(false);
+      form.reset(parseFieldIntoFormDefault(fieldData.field)); // reset to new values
+    }
   }
 
   return (
@@ -793,9 +832,14 @@ function SelectFieldForm(
       value: defaultValue ?? 0, // default to no-select
     };
 
-    await props.addFieldBound({ newField: newSelectField, defaultValue });
-
-    form.reset();
+    if (props.mode === 'ADD') {
+      await props.addFieldBound({ newField: newSelectField, defaultValue });
+      form.reset();
+    } else {
+      await props.editFieldBound({ newField: newSelectField, defaultValue });
+      props.setIsDialogOpen(false);
+      form.reset(parseFieldIntoFormDefault(newSelectField)); // reset to new values
+    }
   }
 
   return (
