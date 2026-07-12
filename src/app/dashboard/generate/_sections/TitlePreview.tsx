@@ -13,7 +13,7 @@ export default function TitlePreview({
   const title = generateTitle(fieldMatrix);
 
   return (
-    <section className="bg-gray-300 p-1">
+    <section className="p-1">
       <p>{title}</p>
     </section>
   );

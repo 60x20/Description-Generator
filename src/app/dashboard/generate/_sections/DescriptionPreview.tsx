@@ -7,11 +7,7 @@ export default function DescriptionPreview({
 }) {
   const description = generateDescription(fieldMatrix);
 
-  return (
-    <section className="flex flex-col gap-4 bg-gray-300 p-1">
-      {description}
-    </section>
-  );
+  return <section className="flex flex-col gap-4 p-1">{description}</section>;
 }
 
 /** @internal exported for unit testing */

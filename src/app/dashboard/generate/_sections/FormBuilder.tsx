@@ -39,7 +39,7 @@ export default function FormBuilder({
         return (
           <div
             key={rowIndex}
-            className="flex flex-row flex-wrap gap-4 bg-gray-300"
+            className="flex flex-row flex-wrap items-center gap-4"
           >
             {row.map((field, columnIndex) => {
               if (field === undefined) return; // in case sparse
@@ -135,7 +135,7 @@ export default function FormBuilder({
             <Separator />
         );
       })}
-      <div className="flex flex-row flex-wrap gap-4 bg-gray-300">
+      <div>
         {/* add a row */}
         {editMode && (
           <AddFieldPopover
