@@ -13,6 +13,7 @@ import {
   type ValidOption,
   fieldTypes,
   type EditFieldBound,
+  type UiField,
 } from './GeneratorComponents';
 
 // shadcn
@@ -159,12 +160,21 @@ const formDefaults: SchemaMap = {
   },
 };
 
-function parseFieldIntoFormDefault<T extends keyof FieldMap>(
-  field: FieldMap[T],
-): SchemaMap[T] {
+// prefer overload over generic since TS fails to narrow otherwise
+function parseFieldIntoFormDefault(
+  field: FieldMap['checkbox'],
+): SchemaMap['checkbox'];
+function parseFieldIntoFormDefault(
+  field: FieldMap['number'],
+): SchemaMap['number'];
+function parseFieldIntoFormDefault(field: FieldMap['text']): SchemaMap['text'];
+function parseFieldIntoFormDefault(
+  field: FieldMap['select'],
+): SchemaMap['select'];
+function parseFieldIntoFormDefault(field: UiField) {
   switch (field.type) {
-    case 'checkbox':
-      return {
+    case 'checkbox': {
+      const checkboxDefault: SchemaMap['checkbox'] = {
         description: field.description,
         fieldName: field.fieldName,
         titleText: field.title?.text ?? '',
@@ -172,18 +182,22 @@ function parseFieldIntoFormDefault<T extends keyof FieldMap>(
         titlePriority: field.title?.priority ?? '',
         /** @TODO defaultValue is not stored on UiField */
         defaultValue: false,
-      } satisfies SchemaMap['checkbox'] as SchemaMap[T]; // assert since TS fails to narrow T
+      };
+      return checkboxDefault;
+    }
     case 'number':
-    case 'text':
-      return {
+    case 'text': {
+      const freeformDefault: SchemaMap['text' | 'number'] = {
         fieldName: field.fieldName,
         addToTitle: field.title?.addToTitle ?? false,
         titleOrder: field.title?.order ?? '',
         titlePriority: field.title?.priority ?? '',
         defaultValue: '',
-      } satisfies SchemaMap['text' | 'number'] as SchemaMap[T];
-    case 'select':
-      return {
+      };
+      return freeformDefault;
+    }
+    case 'select': {
+      const selectDefault: SchemaMap['select'] = {
         fieldName: field.fieldName,
         // skip the empty option
         options: (field.options.slice(1) as ValidOption[]).map((option) => ({
@@ -195,7 +209,9 @@ function parseFieldIntoFormDefault<T extends keyof FieldMap>(
         })) satisfies OptionSchema[] as [OptionSchema, ...OptionSchema[]],
         /** @TODO make sure to subtract 1 if read from field since empty option isn't shown */
         defaultValue: '',
-      } satisfies SchemaMap['select'] as SchemaMap[T];
+      };
+      return selectDefault;
+    }
   }
 }
 
