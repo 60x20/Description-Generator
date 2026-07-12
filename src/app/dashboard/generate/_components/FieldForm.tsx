@@ -12,6 +12,7 @@ import {
   emptyOption,
   type ValidOption,
   fieldTypes,
+  type EditFieldBound,
 } from './GeneratorComponents';
 
 // shadcn
@@ -163,7 +164,9 @@ const fieldForms = {
   select: SelectFieldForm,
 };
 
-export function AddFieldPopover({ addFieldBound }: FieldFormProps) {
+export function AddFieldPopover({
+  addFieldBound,
+}: Omit<AddFieldFormProps, 'mode'>) {
   return (
     <Popover>
       <PopoverTrigger asChild>
@@ -172,18 +175,28 @@ export function AddFieldPopover({ addFieldBound }: FieldFormProps) {
       <PopoverContent>
         {fieldTypes.map((fieldType) => {
           const FieldForm = fieldForms[fieldType];
-          return <FieldForm key={fieldType} {...{ addFieldBound }} />;
+          return (
+            <FieldForm key={fieldType} {...{ addFieldBound, mode: 'ADD' }} />
+          );
         })}
       </PopoverContent>
     </Popover>
   );
 }
 
-interface FieldFormProps {
+interface AddFieldFormProps {
   addFieldBound: AddFieldBound;
+  mode: 'ADD';
 }
+interface EditFieldFormProps<T extends keyof FieldMap> {
+  editFieldBound: EditFieldBound<T>;
+  mode: 'EDIT';
+}
+
 /** @TODO avoid repetition */
-export function CheckboxFieldForm({ addFieldBound }: FieldFormProps) {
+export function CheckboxFieldForm(
+  props: AddFieldFormProps | EditFieldFormProps<'checkbox'>,
+) {
   const form = useForm({
     defaultValues: formDefaults['checkbox'],
     resolver: zodResolver(checkboxFormSchema),
@@ -206,7 +219,7 @@ export function CheckboxFieldForm({ addFieldBound }: FieldFormProps) {
       value: defaultValue,
     };
 
-    await addFieldBound({ newField: newCheckboxField, defaultValue });
+    await props.addFieldBound({ newField: newCheckboxField, defaultValue });
 
     form.reset();
   }
@@ -371,14 +384,20 @@ async function onFreeformSubmit({
     defaultValue: defaultValue[fieldType],
   });
 }
-export function TextFieldForm({ addFieldBound }: FieldFormProps) {
+export function TextFieldForm(
+  props: AddFieldFormProps | EditFieldFormProps<'text'>,
+) {
   const form = useForm({
     defaultValues: formDefaults['text'],
     resolver: zodResolver(textFormSchema),
   });
 
   async function onSubmit(data: TextFormSchema) {
-    await onFreeformSubmit({ data, addFieldBound, fieldType: 'text' });
+    await onFreeformSubmit({
+      data,
+      addFieldBound: props.addFieldBound,
+      fieldType: 'text',
+    });
 
     form.reset();
   }
@@ -485,14 +504,20 @@ export function TextFieldForm({ addFieldBound }: FieldFormProps) {
     </Dialog>
   );
 }
-export function NumberFieldForm({ addFieldBound }: FieldFormProps) {
+export function NumberFieldForm(
+  props: AddFieldFormProps | EditFieldFormProps<'number'>,
+) {
   const form = useForm({
     defaultValues: formDefaults['number'],
     resolver: zodResolver(numberFormSchema),
   });
 
   async function onSubmit(data: NumberFormSchema) {
-    await onFreeformSubmit({ data, addFieldBound, fieldType: 'number' });
+    await onFreeformSubmit({
+      data,
+      addFieldBound: props.addFieldBound,
+      fieldType: 'number',
+    });
 
     form.reset();
   }
@@ -599,7 +624,9 @@ export function NumberFieldForm({ addFieldBound }: FieldFormProps) {
     </Dialog>
   );
 }
-export function SelectFieldForm({ addFieldBound }: FieldFormProps) {
+export function SelectFieldForm(
+  props: AddFieldFormProps | EditFieldFormProps<'select'>,
+) {
   const form = useForm({
     defaultValues: formDefaults['select'],
     resolver: zodResolver(selectFormSchema),
@@ -638,7 +665,7 @@ export function SelectFieldForm({ addFieldBound }: FieldFormProps) {
       value: defaultValue ?? 0, // default to no-select
     };
 
-    await addFieldBound({ newField: newSelectField, defaultValue });
+    await props.addFieldBound({ newField: newSelectField, defaultValue });
 
     form.reset();
   }
