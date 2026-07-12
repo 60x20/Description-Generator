@@ -196,7 +196,7 @@ interface EditFieldFormProps<T extends keyof FieldMap> {
 }
 
 /** @TODO avoid repetition */
-export function CheckboxFieldForm(
+function CheckboxFieldForm(
   props: AddFieldFormProps | EditFieldFormProps<'checkbox'>,
 ) {
   const form = useForm({
@@ -393,9 +393,7 @@ async function onFreeformSubmit({
     defaultValue: defaultValue[fieldType],
   });
 }
-export function TextFieldForm(
-  props: AddFieldFormProps | EditFieldFormProps<'text'>,
-) {
+function TextFieldForm(props: AddFieldFormProps | EditFieldFormProps<'text'>) {
   const form = useForm({
     defaultValues: formDefaults['text'],
     resolver: zodResolver(textFormSchema),
@@ -520,7 +518,7 @@ export function TextFieldForm(
     </Dialog>
   );
 }
-export function NumberFieldForm(
+function NumberFieldForm(
   props: AddFieldFormProps | EditFieldFormProps<'number'>,
 ) {
   const form = useForm({
@@ -647,7 +645,7 @@ export function NumberFieldForm(
     </Dialog>
   );
 }
-export function SelectFieldForm(
+function SelectFieldForm(
   props: AddFieldFormProps | EditFieldFormProps<'select'>,
 ) {
   const form = useForm({
