@@ -193,7 +193,8 @@ function parseFieldIntoFormDefault<T extends keyof FieldMap>(
           titleOrder: option.title?.order ?? '',
           titlePriority: option.title?.priority ?? '',
         })) satisfies OptionSchema[] as [OptionSchema, ...OptionSchema[]],
-        defaultValue: 0,
+        /** @TODO make sure to subtract 1 if read from field since empty option isn't shown */
+        defaultValue: '',
       } satisfies SchemaMap['select'] as SchemaMap[T];
   }
 }
