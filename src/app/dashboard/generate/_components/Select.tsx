@@ -3,6 +3,16 @@
 import FieldContextMenu from './FieldContextMenu';
 import type { GeneratorSelectProps } from './GeneratorComponents';
 
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectLabel,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
+
 /**
  * Adds the title and the description attached the to selected option,
  * with the first option always being no-select,
@@ -18,8 +28,8 @@ export default function GeneratorSelect({
   row,
   column,
 }: GeneratorSelectProps) {
-  function changeHandler(e: React.ChangeEvent<HTMLSelectElement>) {
-    setField({ row, column, newValue: Number(e.target.value) });
+  function changeHandler(val: string) {
+    setField({ row, column, newValue: Number(val) });
   }
 
   return (
@@ -38,24 +48,31 @@ export default function GeneratorSelect({
         });
       }}
     >
-      <label>
-        {fieldName}
-        <select
-          onChange={changeHandler}
-          value={value}
-          onContextMenu={(e) => {
-            e.stopPropagation(); // context menu shouldn't trigger on contained fields
-          }}
-        >
-          {options.map((option, index) => {
-            return (
-              <option key={index} value={index}>
-                {option.optionName}
-              </option>
-            );
-          })}
-        </select>
-      </label>
+      <Select
+        name={fieldName}
+        onValueChange={changeHandler}
+        value={String(value)}
+      >
+        <SelectTrigger className="w-48">
+          <SelectValue />
+        </SelectTrigger>
+        <SelectContent position="popper">
+          <SelectGroup>
+            <SelectLabel>{fieldName}</SelectLabel>
+            {options.map((option, index) =>
+              option.optionName === null ? (
+                <SelectItem key={'0'} value={'0'}>
+                  &nbsp;
+                </SelectItem>
+              ) : (
+                <SelectItem key={index} value={String(index)}>
+                  {option.optionName}
+                </SelectItem>
+              ),
+            )}
+          </SelectGroup>
+        </SelectContent>
+      </Select>
     </FieldContextMenu>
   );
 }
