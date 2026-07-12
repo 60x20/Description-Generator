@@ -7,6 +7,7 @@ import type { GeneratorNumberProps } from './GeneratorComponents';
 export default function GeneratorNumber({
   fieldName,
   value,
+  field,
   setField,
   editField,
   removeField,
@@ -26,6 +27,7 @@ export default function GeneratorNumber({
       removeFieldBound={async () => {
         await removeField({ row, column });
       }}
+      field={field}
       fieldType="number"
       editFieldBound={async ({ newField, defaultValue }) => {
         await editField({

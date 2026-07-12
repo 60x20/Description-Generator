@@ -18,12 +18,14 @@ import { useState } from 'react';
 import { fieldForms } from './FieldForm';
 
 interface FieldContextMenuProps<T extends keyof FieldMap> {
+  field: FieldMap[T];
   fieldType: T;
   editFieldBound: EditFieldBound<T>;
   removeFieldBound: RemoveFieldBound;
   children: React.ReactNode;
 }
 export default function FieldContextMenu({
+  field,
   fieldType,
   editFieldBound,
   removeFieldBound,
@@ -78,6 +80,7 @@ export default function FieldContextMenu({
                   editFieldBound,
                   isDialogOpen,
                   setIsDialogOpen,
+                  uiField: field,
                 }}
               />
             );
@@ -91,6 +94,7 @@ export default function FieldContextMenu({
                   editFieldBound,
                   isDialogOpen,
                   setIsDialogOpen,
+                  uiField: field,
                 }}
               />
             );
@@ -104,6 +108,7 @@ export default function FieldContextMenu({
                   editFieldBound,
                   isDialogOpen,
                   setIsDialogOpen,
+                  uiField: field,
                 }}
               />
             );

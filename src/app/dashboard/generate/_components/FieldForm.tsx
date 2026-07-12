@@ -231,6 +231,7 @@ interface AddFieldFormProps {
 }
 interface EditFieldFormProps<T extends keyof FieldMap> {
   editFieldBound: EditFieldBound<T>;
+  uiField: FieldMap[T];
   mode: 'EDIT';
   isDialogOpen: boolean;
   setIsDialogOpen: React.Dispatch<React.SetStateAction<boolean>>;
@@ -241,7 +242,10 @@ function CheckboxFieldForm(
   props: AddFieldFormProps | EditFieldFormProps<'checkbox'>,
 ) {
   const form = useForm({
-    defaultValues: formDefaults['checkbox'],
+    defaultValues:
+      props.mode === 'ADD'
+        ? formDefaults['checkbox']
+        : parseFieldIntoFormDefault(props.uiField),
     resolver: zodResolver(checkboxFormSchema),
   });
 
@@ -436,7 +440,10 @@ async function onFreeformSubmit({
 }
 function TextFieldForm(props: AddFieldFormProps | EditFieldFormProps<'text'>) {
   const form = useForm({
-    defaultValues: formDefaults['text'],
+    defaultValues:
+      props.mode === 'ADD'
+        ? formDefaults['text']
+        : parseFieldIntoFormDefault(props.uiField),
     resolver: zodResolver(textFormSchema),
   });
 
@@ -563,7 +570,10 @@ function NumberFieldForm(
   props: AddFieldFormProps | EditFieldFormProps<'number'>,
 ) {
   const form = useForm({
-    defaultValues: formDefaults['number'],
+    defaultValues:
+      props.mode === 'ADD'
+        ? formDefaults['number']
+        : parseFieldIntoFormDefault(props.uiField),
     resolver: zodResolver(numberFormSchema),
   });
 
@@ -690,7 +700,10 @@ function SelectFieldForm(
   props: AddFieldFormProps | EditFieldFormProps<'select'>,
 ) {
   const form = useForm({
-    defaultValues: formDefaults['select'],
+    defaultValues:
+      props.mode === 'ADD'
+        ? formDefaults['select']
+        : parseFieldIntoFormDefault(props.uiField),
     resolver: zodResolver(selectFormSchema),
   });
 

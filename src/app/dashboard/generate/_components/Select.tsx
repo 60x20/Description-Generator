@@ -10,6 +10,7 @@ import type { GeneratorSelectProps } from './GeneratorComponents';
 export default function GeneratorSelect({
   fieldName,
   value,
+  field,
   options,
   setField,
   editField,
@@ -26,6 +27,7 @@ export default function GeneratorSelect({
       removeFieldBound={async () => {
         await removeField({ row, column });
       }}
+      field={field}
       fieldType="select"
       editFieldBound={async ({ newField, defaultValue }) => {
         await editField({

@@ -146,22 +146,26 @@ export interface GeneratorComponentProps extends FieldCoords {
 }
 export interface GeneratorCheckboxProps extends GeneratorComponentProps {
   value: boolean;
+  field: FieldMap['checkbox'];
   setField: SetField<'checkbox'>;
   editField: EditField<'checkbox'>;
 }
 export interface GeneratorTextProps extends GeneratorComponentProps {
   value: TextField['value'];
+  field: FieldMap['text'];
   setField: SetField<'text'>;
   editField: EditField<'text'>;
 }
 export interface GeneratorSelectProps extends GeneratorComponentProps {
   options: SelectField['options'];
   value: number;
+  field: FieldMap['select'];
   setField: SetField<'select'>;
   editField: EditField<'select'>;
 }
 export interface GeneratorNumberProps extends GeneratorComponentProps {
   value: NumberField['value'];
+  field: FieldMap['number'];
   setField: SetField<'number'>;
   editField: EditField<'number'>;
 }

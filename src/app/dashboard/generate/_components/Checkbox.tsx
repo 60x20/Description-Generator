@@ -7,6 +7,7 @@ import type { GeneratorCheckboxProps } from './GeneratorComponents';
 export default function GeneratorCheckbox({
   fieldName,
   value,
+  field,
   setField,
   editField,
   removeField,
@@ -22,6 +23,7 @@ export default function GeneratorCheckbox({
       removeFieldBound={async () => {
         await removeField({ row, column });
       }}
+      field={field}
       fieldType="checkbox"
       editFieldBound={async ({ newField, defaultValue }) => {
         await editField({

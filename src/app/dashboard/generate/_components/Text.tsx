@@ -7,6 +7,7 @@ import type { GeneratorTextProps } from './GeneratorComponents';
 export default function GeneratorText({
   fieldName,
   value,
+  field,
   setField,
   editField,
   removeField,
