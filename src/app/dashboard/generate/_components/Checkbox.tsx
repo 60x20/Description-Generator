@@ -1,7 +1,10 @@
 'use client';
 
+import { Label } from '@/components/ui/label';
 import FieldContextMenu from './FieldContextMenu';
 import type { GeneratorCheckboxProps } from './GeneratorComponents';
+import { Field } from '@/components/ui/field';
+import { Checkbox } from '@/components/ui/checkbox';
 
 /** Adds the title and the description if checked, removes if unchecked */
 export default function GeneratorCheckbox({
@@ -34,17 +37,17 @@ export default function GeneratorCheckbox({
         });
       }}
     >
-      <label>
-        {fieldName}
-        <input
-          type="checkbox"
-          onChange={changeHandler}
+      <Field orientation={'horizontal'}>
+        <Label htmlFor={`checkbox-${row}-${column}`}>{fieldName}</Label>
+        <Checkbox
+          checked={value}
+          onCheckedChange={changeHandler}
+          id={`checkbox-${row}-${column}`}
           onContextMenu={(e) => {
             e.stopPropagation(); //context menu shouldn't trigger on
           }}
-          checked={value}
         />
-      </label>
+      </Field>
     </FieldContextMenu>
   );
 }
