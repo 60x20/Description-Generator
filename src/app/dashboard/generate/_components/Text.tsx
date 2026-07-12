@@ -23,6 +23,7 @@ export default function GeneratorText({
       removeFieldBound={async () => {
         await removeField({ row, column });
       }}
+      field={field}
       fieldType="text"
       editFieldBound={async ({ newField, defaultValue }) => {
         await editField({

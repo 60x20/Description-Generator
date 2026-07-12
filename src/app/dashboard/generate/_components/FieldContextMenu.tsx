@@ -122,6 +122,7 @@ export default function FieldContextMenu({
                   editFieldBound,
                   isDialogOpen,
                   setIsDialogOpen,
+                  uiField: field,
                 }}
               />
             );
