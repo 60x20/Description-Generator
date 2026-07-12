@@ -400,9 +400,21 @@ function CheckboxFieldForm(
             <DialogClose asChild>
               <Button variant="outline">Cancel</Button>
             </DialogClose>
-            <Button type="submit" disabled={form.formState.isSubmitting}>
-              Save/Add
-            </Button>
+            {props.mode === 'ADD' ? (
+              <Button type="submit" disabled={form.formState.isSubmitting}>
+                Add
+              </Button>
+            ) : (
+              <Button
+                type="submit"
+                // disable if not modified
+                disabled={
+                  !form.formState.isDirty || form.formState.isSubmitting
+                }
+              >
+                Save
+              </Button>
+            )}
           </DialogFooter>
         </form>
       </DialogContent>
@@ -574,9 +586,21 @@ function TextFieldForm(props: AddFieldFormProps | EditFieldFormProps<'text'>) {
             <DialogClose asChild>
               <Button variant="outline">Cancel</Button>
             </DialogClose>
-            <Button type="submit" disabled={form.formState.isSubmitting}>
-              Save/Add
-            </Button>
+            {props.mode === 'ADD' ? (
+              <Button type="submit" disabled={form.formState.isSubmitting}>
+                Add
+              </Button>
+            ) : (
+              <Button
+                type="submit"
+                // disable if not modified
+                disabled={
+                  !form.formState.isDirty || form.formState.isSubmitting
+                }
+              >
+                Save
+              </Button>
+            )}
           </DialogFooter>
         </form>
       </DialogContent>
@@ -704,9 +728,21 @@ function NumberFieldForm(
             <DialogClose asChild>
               <Button variant="outline">Cancel</Button>
             </DialogClose>
-            <Button type="submit" disabled={form.formState.isSubmitting}>
-              Save/Add
-            </Button>
+            {props.mode === 'ADD' ? (
+              <Button type="submit" disabled={form.formState.isSubmitting}>
+                Add
+              </Button>
+            ) : (
+              <Button
+                type="submit"
+                // disable if not modified
+                disabled={
+                  !form.formState.isDirty || form.formState.isSubmitting
+                }
+              >
+                Save
+              </Button>
+            )}
           </DialogFooter>
         </form>
       </DialogContent>
@@ -940,9 +976,21 @@ function SelectFieldForm(
             <DialogClose asChild>
               <Button variant="outline">Cancel</Button>
             </DialogClose>
-            <Button type="submit" disabled={form.formState.isSubmitting}>
-              Save/Add
-            </Button>
+            {props.mode === 'ADD' ? (
+              <Button type="submit" disabled={form.formState.isSubmitting}>
+                Add
+              </Button>
+            ) : (
+              <Button
+                type="submit"
+                // disable if not modified
+                disabled={
+                  !form.formState.isDirty || form.formState.isSubmitting
+                }
+              >
+                Save
+              </Button>
+            )}
           </DialogFooter>
         </form>
       </DialogContent>
