@@ -18,6 +18,7 @@ import {
 import addFieldToDbAction from '@/lib/actions/addFieldToDbAction';
 import removeFieldFromDbAction from '@/lib/actions/removeFieldFromDbAction';
 import editFieldInDbAction from '@/lib/actions/editFieldInDbAction';
+import { Separator } from '@/components/ui/separator';
 
 interface GenerateProps {
   /** will be altered on the UI, without saving to DB */
@@ -101,7 +102,9 @@ export default function Generate({ initialFieldMatrix }: GenerateProps) {
           setField,
         }}
       />
+      <Separator />
       <TitlePreview {...{ fieldMatrix }} />
+      <Separator />
       <DescriptionPreview {...{ fieldMatrix }} />
     </div>
   );

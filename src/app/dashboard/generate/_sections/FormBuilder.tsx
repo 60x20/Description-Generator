@@ -12,6 +12,7 @@ import GeneratorSelect from '../_components/Select';
 import GeneratorText from '../_components/Text';
 import { useEditModeContext } from '../_contexts/EditModeProvider';
 import { AddFieldPopover } from '../_components/FieldForm';
+import { Separator } from '@/components/ui/separator';
 
 interface FormBuilderProps {
   fieldMatrix: FieldMatrix;
@@ -131,6 +132,7 @@ export default function FormBuilder({
               />
             )}
           </div>
+            <Separator />
         );
       })}
       <div className="flex flex-row flex-wrap gap-4 bg-gray-300">
