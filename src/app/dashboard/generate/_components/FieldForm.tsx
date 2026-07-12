@@ -227,10 +227,17 @@ export function CheckboxFieldForm(
   }
 
   return (
-    <Dialog>
-      <DialogTrigger asChild>
-        <Button variant="outline">Add Checkbox Field</Button>
-      </DialogTrigger>
+    <Dialog
+      {...(props.mode === 'EDIT'
+        ? { open: props.isDialogOpen, onOpenChange: props.setIsDialogOpen }
+        : {})}
+    >
+      {/* only show in ADD mode since edit dialog triggered from elsewhere */}
+      {props.mode === 'ADD' && (
+        <DialogTrigger asChild>
+          <Button variant="outline">Add Checkbox Field</Button>
+        </DialogTrigger>
+      )}
       <DialogContent className="sm:max-w-sm">
         <DialogHeader>
           <DialogTitle>Edit Checkbox Field Data</DialogTitle>
@@ -405,10 +412,17 @@ export function TextFieldForm(
   }
 
   return (
-    <Dialog>
-      <DialogTrigger asChild>
-        <Button variant="outline">Add Text Field</Button>
-      </DialogTrigger>
+    <Dialog
+      {...(props.mode === 'EDIT'
+        ? { open: props.isDialogOpen, onOpenChange: props.setIsDialogOpen }
+        : {})}
+    >
+      {/* only show in ADD mode since edit dialog triggered from elsewhere */}
+      {props.mode === 'ADD' && (
+        <DialogTrigger asChild>
+          <Button variant="outline">Add Text Field</Button>
+        </DialogTrigger>
+      )}
       <DialogContent className="sm:max-w-sm">
         <DialogHeader>
           <DialogTitle>Edit Text Field Data</DialogTitle>
@@ -525,10 +539,17 @@ export function NumberFieldForm(
   }
 
   return (
-    <Dialog>
-      <DialogTrigger asChild>
-        <Button variant="outline">Add Number Field</Button>
-      </DialogTrigger>
+    <Dialog
+      {...(props.mode === 'EDIT'
+        ? { open: props.isDialogOpen, onOpenChange: props.setIsDialogOpen }
+        : {})}
+    >
+      {/* only show in ADD mode since edit dialog triggered from elsewhere */}
+      {props.mode === 'ADD' && (
+        <DialogTrigger asChild>
+          <Button variant="outline">Add Number Field</Button>
+        </DialogTrigger>
+      )}
       <DialogContent className="sm:max-w-sm">
         <DialogHeader>
           <DialogTitle>Edit Number Field Data</DialogTitle>
@@ -673,10 +694,17 @@ export function SelectFieldForm(
   }
 
   return (
-    <Dialog>
-      <DialogTrigger asChild>
-        <Button variant="outline">Add Select Field</Button>
-      </DialogTrigger>
+    <Dialog
+      {...(props.mode === 'EDIT'
+        ? { open: props.isDialogOpen, onOpenChange: props.setIsDialogOpen }
+        : {})}
+    >
+      {/* only show in ADD mode since edit dialog triggered from elsewhere */}
+      {props.mode === 'ADD' && (
+        <DialogTrigger asChild>
+          <Button variant="outline">Add Select Field</Button>
+        </DialogTrigger>
+      )}
       <DialogContent className="sm:max-w-sm">
         <DialogHeader>
           <DialogTitle>Edit Select Field Data</DialogTitle>
