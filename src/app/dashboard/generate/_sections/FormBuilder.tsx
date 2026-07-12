@@ -1,6 +1,8 @@
 import GeneratorCheckbox from '../_components/Checkbox';
 import type {
   AddField,
+  EditField,
+  FieldMap,
   FieldMatrix,
   RemoveField,
   SetField,
@@ -15,12 +17,14 @@ interface FormBuilderProps {
   fieldMatrix: FieldMatrix;
   addField: AddField;
   removeField: RemoveField;
+  editField: EditField<keyof FieldMap>;
   setField: SetField<'checkbox' | 'text' | 'number' | 'select'>;
 }
 export default function FormBuilder({
   fieldMatrix,
   addField,
   removeField,
+  editField,
   setField,
 }: FormBuilderProps) {
   const { editMode } = useEditModeContext();
@@ -47,6 +51,7 @@ export default function FormBuilder({
                       key={`${String(rowIndex)}-${String(columnIndex)}`}
                       {...{
                         setField,
+                        editField,
                         removeField,
                         fieldName: field.fieldName,
                         row: rowIndex,
@@ -61,6 +66,7 @@ export default function FormBuilder({
                       key={`${String(rowIndex)}-${String(columnIndex)}`}
                       {...{
                         setField,
+                        editField,
                         removeField,
                         fieldName: field.fieldName,
                         row: rowIndex,
@@ -75,6 +81,7 @@ export default function FormBuilder({
                       key={`${String(rowIndex)}-${String(columnIndex)}`}
                       {...{
                         setField,
+                        editField,
                         removeField,
                         fieldName: field.fieldName,
                         row: rowIndex,
@@ -89,6 +96,7 @@ export default function FormBuilder({
                       key={`${String(rowIndex)}-${String(columnIndex)}`}
                       {...{
                         setField,
+                        editField,
                         removeField,
                         fieldName: field.fieldName,
                         row: rowIndex,

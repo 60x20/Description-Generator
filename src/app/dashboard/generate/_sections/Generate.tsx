@@ -10,6 +10,8 @@ import {
   type SetField,
   type AddField,
   type RemoveField,
+  type EditField,
+  type FieldMap,
 } from '../_components/GeneratorComponents';
 import addFieldToDbAction from '@/lib/actions/addFieldToDbAction';
 import removeFieldFromDbAction from '@/lib/actions/removeFieldFromDbAction';
@@ -66,6 +68,16 @@ export default function Generate({ initialFieldMatrix }: GenerateProps) {
     setFieldMatrix(newFieldMatrix);
   };
 
+  const editField: EditField<keyof FieldMap> = async ({
+    row,
+    column,
+    newField,
+  }) => {
+    const newFieldMatrix = [...fieldMatrix];
+    newFieldMatrix[row]![column] = newField;
+    setFieldMatrix(newFieldMatrix);
+  };
+
   return (
     <div className="flex flex-col gap-8 p-1">
       <FormBuilder
@@ -73,6 +85,7 @@ export default function Generate({ initialFieldMatrix }: GenerateProps) {
           fieldMatrix,
           addField,
           removeField,
+          editField,
           setField,
         }}
       />

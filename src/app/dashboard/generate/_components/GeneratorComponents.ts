@@ -127,6 +127,17 @@ export type AddFieldBound = ({
 export type RemoveField = (params: FieldCoords) => Promise<void>;
 export type RemoveFieldBound = () => Promise<void>;
 
+interface EditFieldParams<T extends keyof FieldMap> extends FieldCoords {
+  newField: FieldMap[T];
+  defaultValue?: FieldMap[T]['value'];
+}
+export type EditField<T extends keyof FieldMap> = (
+  params: EditFieldParams<T>,
+) => Promise<void>;
+export type EditFieldBound<T extends keyof FieldMap> = (
+  params: Pick<EditFieldParams<T>, 'newField' | 'defaultValue'>,
+) => Promise<void>;
+
 /** All data related to a generator component to render the component */
 export interface GeneratorComponentProps extends FieldCoords {
   fieldName: string;
@@ -136,17 +147,21 @@ export interface GeneratorComponentProps extends FieldCoords {
 export interface GeneratorCheckboxProps extends GeneratorComponentProps {
   value: boolean;
   setField: SetField<'checkbox'>;
+  editField: EditField<'checkbox'>;
 }
 export interface GeneratorTextProps extends GeneratorComponentProps {
   value: TextField['value'];
   setField: SetField<'text'>;
+  editField: EditField<'text'>;
 }
 export interface GeneratorSelectProps extends GeneratorComponentProps {
   options: SelectField['options'];
   value: number;
   setField: SetField<'select'>;
+  editField: EditField<'select'>;
 }
 export interface GeneratorNumberProps extends GeneratorComponentProps {
   value: NumberField['value'];
   setField: SetField<'number'>;
+  editField: EditField<'number'>;
 }
