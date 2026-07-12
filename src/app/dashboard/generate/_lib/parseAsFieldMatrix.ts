@@ -52,7 +52,10 @@ export default function parseAsFieldMatrix({
                 value:
                   typeof dbField.default_value === 'string'
                     ? dbField.default_value
-                    : '',
+                    : /** @TODO since typed as JSONB, DB might store the string as number ("1" => 1) */
+                      typeof dbField.default_value === 'number'
+                      ? String(dbField.default_value || 0)
+                      : '',
               }
             : {
                 type: 'number',
