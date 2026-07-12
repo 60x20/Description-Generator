@@ -13,8 +13,11 @@ import {
   type EditField,
   type FieldMap,
 } from '../_components/GeneratorComponents';
+
+// actions
 import addFieldToDbAction from '@/lib/actions/addFieldToDbAction';
 import removeFieldFromDbAction from '@/lib/actions/removeFieldFromDbAction';
+import editFieldInDbAction from '@/lib/actions/editFieldInDbAction';
 
 interface GenerateProps {
   /** will be altered on the UI, without saving to DB */
@@ -72,9 +75,18 @@ export default function Generate({ initialFieldMatrix }: GenerateProps) {
     row,
     column,
     newField,
+    defaultValue,
   }) => {
     const newFieldMatrix = [...fieldMatrix];
     newFieldMatrix[row]![column] = newField;
+
+    await editFieldInDbAction({
+      row,
+      column,
+      uiFieldData: newField,
+      defaultValue,
+    });
+
     setFieldMatrix(newFieldMatrix);
   };
 
