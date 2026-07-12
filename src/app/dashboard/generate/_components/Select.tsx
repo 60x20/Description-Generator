@@ -12,6 +12,7 @@ export default function GeneratorSelect({
   value,
   options,
   setField,
+  editField,
   removeField,
   row,
   column,
@@ -24,6 +25,15 @@ export default function GeneratorSelect({
     <FieldContextMenu
       removeFieldBound={async () => {
         await removeField({ row, column });
+      }}
+      fieldType="select"
+      editFieldBound={async ({ newField, defaultValue }) => {
+        await editField({
+          row,
+          column,
+          newField,
+          defaultValue,
+        });
       }}
     >
       <label>

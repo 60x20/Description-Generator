@@ -157,7 +157,7 @@ const formDefaults: {
   },
 };
 
-const fieldForms = {
+export const fieldForms = {
   checkbox: CheckboxFieldForm,
   number: NumberFieldForm,
   text: TextFieldForm,
@@ -191,6 +191,8 @@ interface AddFieldFormProps {
 interface EditFieldFormProps<T extends keyof FieldMap> {
   editFieldBound: EditFieldBound<T>;
   mode: 'EDIT';
+  isDialogOpen: boolean;
+  setIsDialogOpen: React.Dispatch<React.SetStateAction<boolean>>;
 }
 
 /** @TODO avoid repetition */

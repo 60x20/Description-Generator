@@ -8,6 +8,7 @@ export default function GeneratorText({
   fieldName,
   value,
   setField,
+  editField,
   removeField,
   row,
   column,
@@ -20,6 +21,15 @@ export default function GeneratorText({
     <FieldContextMenu
       removeFieldBound={async () => {
         await removeField({ row, column });
+      }}
+      fieldType="text"
+      editFieldBound={async ({ newField, defaultValue }) => {
+        await editField({
+          row,
+          column,
+          newField,
+          defaultValue,
+        });
       }}
     >
       <label>

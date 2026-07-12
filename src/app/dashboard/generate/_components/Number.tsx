@@ -8,6 +8,7 @@ export default function GeneratorNumber({
   fieldName,
   value,
   setField,
+  editField,
   removeField,
   row,
   column,
@@ -24,6 +25,15 @@ export default function GeneratorNumber({
     <FieldContextMenu
       removeFieldBound={async () => {
         await removeField({ row, column });
+      }}
+      fieldType="number"
+      editFieldBound={async ({ newField, defaultValue }) => {
+        await editField({
+          row,
+          column,
+          newField,
+          defaultValue,
+        });
       }}
     >
       <label>
