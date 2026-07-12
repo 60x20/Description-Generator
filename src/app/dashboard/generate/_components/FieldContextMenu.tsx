@@ -23,18 +23,20 @@ interface FieldContextMenuProps<T extends keyof FieldMap> {
   removeFieldBound: RemoveFieldBound;
   children: React.ReactNode;
 }
-export default function FieldContextMenu<T extends keyof FieldMap>({
+export default function FieldContextMenu({
   fieldType,
   editFieldBound,
   removeFieldBound,
   children,
-}: FieldContextMenuProps<T>) {
+}:
+  | FieldContextMenuProps<'checkbox'>
+  | FieldContextMenuProps<'number'>
+  | FieldContextMenuProps<'text'>
+  | FieldContextMenuProps<'select'>) {
   const { editMode } = useEditModeContext();
 
   // dialog placed separately to avoid accessibility problems of nesting
   const [isDialogOpen, setIsDialogOpen] = useState(false);
-
-  const FieldForm = fieldForms[fieldType];
 
   return editMode ? (
     <>
@@ -64,15 +66,63 @@ export default function FieldContextMenu<T extends keyof FieldMap>({
       </ContextMenu>
 
       {/* Edit Dialog */}
-      {/* @ts-expect-error -- TS fails to infer Generic compatibility (fieldType/editFieldBound) */}
-      <FieldForm
-        {...{
-          mode: 'EDIT',
-          editFieldBound,
-          isDialogOpen,
-          setIsDialogOpen,
-        }}
-      />
+      {(() => {
+        // explicitly roll since TS fails to narrow types otherwise
+        switch (fieldType) {
+          case 'number': {
+            const FieldForm = fieldForms[fieldType];
+            return (
+              <FieldForm
+                {...{
+                  mode: 'EDIT',
+                  editFieldBound,
+                  isDialogOpen,
+                  setIsDialogOpen,
+                }}
+              />
+            );
+          }
+          case 'checkbox': {
+            const FieldForm = fieldForms[fieldType];
+            return (
+              <FieldForm
+                {...{
+                  mode: 'EDIT',
+                  editFieldBound,
+                  isDialogOpen,
+                  setIsDialogOpen,
+                }}
+              />
+            );
+          }
+          case 'text': {
+            const FieldForm = fieldForms[fieldType];
+            return (
+              <FieldForm
+                {...{
+                  mode: 'EDIT',
+                  editFieldBound,
+                  isDialogOpen,
+                  setIsDialogOpen,
+                }}
+              />
+            );
+          }
+          case 'select': {
+            const FieldForm = fieldForms[fieldType];
+            return (
+              <FieldForm
+                {...{
+                  mode: 'EDIT',
+                  editFieldBound,
+                  isDialogOpen,
+                  setIsDialogOpen,
+                }}
+              />
+            );
+          }
+        }
+      })()}
     </>
   ) : (
     children
