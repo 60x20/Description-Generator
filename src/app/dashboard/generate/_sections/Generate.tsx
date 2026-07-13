@@ -92,7 +92,7 @@ export default function Generate({ initialFieldMatrix }: GenerateProps) {
   };
 
   return (
-    <div className="flex flex-col gap-8 p-1">
+    <div className="flex flex-col gap-4 p-1">
       <FormBuilder
         {...{
           fieldMatrix,
