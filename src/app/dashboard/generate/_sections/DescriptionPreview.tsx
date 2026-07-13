@@ -1,13 +1,24 @@
+import CopyButton from '@/components/CopyButton';
 import type { FieldMatrix } from '../_components/GeneratorComponents';
+import { useRef } from 'react';
 
 export default function DescriptionPreview({
   fieldMatrix,
 }: {
   fieldMatrix: FieldMatrix;
 }) {
+  const ref = useRef<HTMLDivElement>(null);
+
   const description = generateDescription(fieldMatrix);
 
-  return <section className="flex flex-col gap-4 p-1">{description}</section>;
+  return (
+    <section className="relative p-1">
+      <div className="flex flex-col gap-4" ref={ref}>
+        {description}
+      </div>
+      <CopyButton elementRef={ref} className="absolute -top-4 right-1" />
+    </section>
+  );
 }
 
 /** @internal exported for unit testing */
