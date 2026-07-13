@@ -1,6 +1,6 @@
 import { type RefObject, useState } from 'react';
 import { Copy, Check } from 'lucide-react';
-import { cn } from '@/lib/utils';
+import { Button } from './ui/button';
 
 export default function CopyButton({
   className,
@@ -27,12 +27,9 @@ export default function CopyButton({
   }
 
   return (
-    <button
-      onClick={handleCopy}
-      className={cn('flex items-center gap-2 rounded border p-2', className)}
-    >
+    <Button variant="outline" onClick={handleCopy} className={className}>
       {isCopied ? <Check size={16} /> : <Copy size={16} />}
       {isCopied ? 'Copied!' : 'Copy'}
-    </button>
+    </Button>
   );
 }
