@@ -228,7 +228,7 @@ export function AddFieldPopover({
   return (
     <Popover>
       <PopoverTrigger asChild>
-        <Button>Add Field</Button>
+        <Button variant={'outline'}>Add Field</Button>
       </PopoverTrigger>
       <PopoverContent>
         {fieldTypes.map((fieldType) => {
