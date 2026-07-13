@@ -4,6 +4,7 @@ import {
   type Priorities,
   type TitleWithText,
 } from '../_components/GeneratorComponents';
+import CopyButton from '@/components/CopyButton';
 
 export default function TitlePreview({
   fieldMatrix,
@@ -14,7 +15,10 @@ export default function TitlePreview({
 
   return (
     <section className="p-1">
-      <p>{title}</p>
+      <p className="relative border-b-2 border-black">
+        <span>{title}</span>
+        <CopyButton textToCopy={title} className="absolute right-1 bottom-1" />
+      </p>
     </section>
   );
 }
