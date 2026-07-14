@@ -16,7 +16,7 @@ export default function DescriptionPreview({
       <div className="flex flex-col gap-4" ref={ref}>
         {description}
       </div>
-      <CopyButton elementRef={ref} className="absolute -top-4 right-1" />
+      <CopyButton elementRef={ref} className="absolute top-0 right-1" />
     </section>
   );
 }
