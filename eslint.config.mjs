@@ -32,6 +32,10 @@ export default defineConfig(
       "@typescript-eslint/switch-exhaustiveness-check": "error",
       /* turn off since too annoying */
       "@typescript-eslint/no-non-null-assertion": "off",
+      "@typescript-eslint/restrict-template-expressions": [
+        "error",
+        { allowNumber: true },
+      ],
       "@typescript-eslint/no-misused-promises": [
         "error",
         { checksVoidReturn: false },

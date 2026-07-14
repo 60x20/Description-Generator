@@ -50,7 +50,7 @@ export default function FormBuilder({
                   return (
                     <GeneratorCheckbox
                       /** @TODO prefer using field-id from the database */
-                      key={`${String(rowIndex)}-${String(columnIndex)}`}
+                      key={`${rowIndex}-${columnIndex}`}
                       {...{
                         setField,
                         editField,
@@ -66,7 +66,7 @@ export default function FormBuilder({
                 case 'text':
                   return (
                     <GeneratorText
-                      key={`${String(rowIndex)}-${String(columnIndex)}`}
+                      key={`${rowIndex}-${columnIndex}`}
                       {...{
                         setField,
                         editField,
@@ -82,7 +82,7 @@ export default function FormBuilder({
                 case 'number':
                   return (
                     <GeneratorNumber
-                      key={`${String(rowIndex)}-${String(columnIndex)}`}
+                      key={`${rowIndex}-${columnIndex}`}
                       {...{
                         setField,
                         editField,
@@ -98,7 +98,7 @@ export default function FormBuilder({
                 case 'select':
                   return (
                     <GeneratorSelect
-                      key={`${String(rowIndex)}-${String(columnIndex)}`}
+                      key={`${rowIndex}-${columnIndex}`}
                       {...{
                         setField,
                         editField,
