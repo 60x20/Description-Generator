@@ -36,6 +36,7 @@ export default defineConfig(
         "error",
         { allowNumber: true },
       ],
+      "@typescript-eslint/no-unused-vars": "warn",
       "@typescript-eslint/no-misused-promises": [
         "error",
         { checksVoidReturn: false },
