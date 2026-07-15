@@ -26,7 +26,7 @@ export default async function addDbField({
   userId,
 }: AddDbFieldParams) {
   const {
-    0: { fieldId },
+    0: { id: fieldId },
   } = await db
     .insert(fieldsTable)
     .values({
@@ -51,9 +51,7 @@ export default async function addDbField({
         ? { description: uiFieldData.description }
         : {}),
     })
-    .returning({
-      fieldId: fieldsTable.id,
-    });
+    .returning();
 
   if (uiFieldData.type === 'select') {
     const validOptions: ValidOption[] = uiFieldData.options.slice(
