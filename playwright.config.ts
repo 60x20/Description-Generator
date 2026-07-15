@@ -30,8 +30,17 @@ export default defineConfig({
   /* Configure projects for major browsers */
   projects: [
     {
-      name: 'chromium',
+      name: 'auth-setup',
+      testMatch: /auth\.setup\.ts/,
       use: { ...devices['Desktop Chrome'] },
+    },
+    {
+      name: 'chromium-e2e',
+      use: {
+        storageState: 'playwright/.auth/user.json',
+        ...devices['Desktop Chrome'],
+      },
+      dependencies: ['auth-setup'],
     },
   ],
 
