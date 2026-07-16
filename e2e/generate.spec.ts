@@ -128,6 +128,16 @@ test.describe('/dashboard', () => {
           await dialog.accept();
         });
         await page.getByRole('menuitem', { name: 'Delete' }).click();
+
+        await expect(
+          page.getByRole('checkbox', { name: mockCheckboxFieldData.fieldName }),
+        ).not.toBeVisible();
+      });
+
+      test('deletion should persist after reload', async ({ page }) => {
+        await expect(
+          page.getByRole('checkbox', { name: mockCheckboxFieldData.fieldName }),
+        ).not.toBeVisible();
       });
   });
 });
