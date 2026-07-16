@@ -1,5 +1,7 @@
 import { test, expect } from '@playwright/test';
 
+import type { SchemaMap } from '@/app/dashboard/generate/_components/FieldForm';
+
 test.describe('Landing', () => {
   test('has title', async ({ page }) => {
     await page.goto('');
@@ -7,6 +9,15 @@ test.describe('Landing', () => {
     await expect(page).toHaveTitle('Description Generator');
   });
 });
+
+const mockCheckboxFieldData: SchemaMap['checkbox'] = {
+  fieldName: 'For Sale',
+  description: "It's for sale.",
+  defaultValue: false,
+  titleText: 'For Sale',
+  titlePriority: 'high',
+  titleOrder: 'left',
+};
 
 test.describe('/dashboard', () => {
   test.describe('index', () => {
@@ -30,7 +41,47 @@ test.describe('/dashboard', () => {
         page.getByRole('button', { name: 'Add Field' }).first(),
       ).toBeVisible();
     });
+
+    test.describe.serial('CRUD flow', () => {
+      test('should add a new field', async ({ page }) => {
+        // open creation form
+        await page.getByRole('button', { name: 'Add Field' }).first().click();
+        await page.getByRole('button', { name: 'Add Checkbox Field' }).click();
+
+        // fill top-level
+        await page.getByLabel('Name').fill(mockCheckboxFieldData.fieldName);
+        await page
+          .getByLabel('Description')
+          .fill(mockCheckboxFieldData.description);
+
+        // fill title
+        await page.getByRole('button', { name: 'Include Title' }).click();
+        await page
+          .getByLabel('Title Text')
+          .fill(mockCheckboxFieldData.titleText);
+        // fill title priority
+        await page
+          .getByRole('combobox')
+          .filter({ hasText: 'Select Title Priority' })
+          .click();
+        await page
+          .getByRole('option', { name: mockCheckboxFieldData.titlePriority })
+          .click();
+        // fill title order
+        await page
+          .getByRole('combobox')
+          .filter({ hasText: 'Select Title Order' })
+          .click();
+        await page
+          .getByRole('option', { name: mockCheckboxFieldData.titleOrder })
+          .click();
+
+        // trigger create
+        await page.getByRole('button', { name: 'Add' }).click();
+
+        // make sure created
+        await expect(
+          page.getByRole('checkbox', { name: mockCheckboxFieldData.fieldName }),
+        ).toBeVisible();
   });
-
 });
-
