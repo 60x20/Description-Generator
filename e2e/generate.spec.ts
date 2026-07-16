@@ -92,16 +92,30 @@ test.describe('/dashboard', () => {
         ).toBeVisible();
       });
 
-      test('selecting should trigger text generation', async ({ page }) => {
+      test('selecting should trigger text generation and unselecting clear', async ({
+        page,
+      }) => {
+        // select
         await page
           .getByRole('checkbox', { name: mockCheckboxFieldData.fieldName })
           .check();
-
         await expect(page.getByTestId('generated-title')).toHaveText(
           mockCheckboxFieldData.titleText,
         );
         await expect(page.getByTestId('generated-description')).toHaveText(
           mockCheckboxFieldData.description,
         );
+
+        // unselect
+        await page
+          .getByRole('checkbox', { name: mockCheckboxFieldData.fieldName })
+          .uncheck();
+        await expect(page.getByTestId('generated-title')).not.toHaveText(
+          mockCheckboxFieldData.titleText,
+        );
+        await expect(page.getByTestId('generated-description')).not.toHaveText(
+          mockCheckboxFieldData.description,
+        );
+      });
   });
 });
