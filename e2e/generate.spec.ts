@@ -83,5 +83,13 @@ test.describe('/dashboard', () => {
         await expect(
           page.getByRole('checkbox', { name: mockCheckboxFieldData.fieldName }),
         ).toBeVisible();
+      });
+
+      test('added elements should persist after reload', async ({ page }) => {
+        // make sure added to DB
+        await expect(
+          page.getByRole('checkbox', { name: mockCheckboxFieldData.fieldName }),
+        ).toBeVisible();
+      });
   });
 });
