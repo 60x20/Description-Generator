@@ -14,7 +14,7 @@ const mockCheckboxFieldData: SchemaMap['checkbox'] = {
   fieldName: 'For Sale',
   description: "It's for sale.",
   defaultValue: false,
-  titleText: 'For Sale',
+  titleText: 'For Sale', // make sure title exists since it's tested
   titlePriority: 'high',
   titleOrder: 'left',
 };
@@ -91,5 +91,17 @@ test.describe('/dashboard', () => {
           page.getByRole('checkbox', { name: mockCheckboxFieldData.fieldName }),
         ).toBeVisible();
       });
+
+      test('selecting should trigger text generation', async ({ page }) => {
+        await page
+          .getByRole('checkbox', { name: mockCheckboxFieldData.fieldName })
+          .check();
+
+        await expect(page.getByTestId('generated-title')).toHaveText(
+          mockCheckboxFieldData.titleText,
+        );
+        await expect(page.getByTestId('generated-description')).toHaveText(
+          mockCheckboxFieldData.description,
+        );
   });
 });

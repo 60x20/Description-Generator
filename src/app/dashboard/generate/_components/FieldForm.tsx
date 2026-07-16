@@ -27,11 +27,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from '@/components/ui/dialog';
-import {
-  Field,
-  FieldGroup,
-  FieldSeparator,
-} from '@/components/ui/field';
+import { Field, FieldGroup, FieldSeparator } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import {
@@ -104,7 +100,7 @@ type NumberFormSchema = z.infer<typeof numberFormSchema>;
 type SelectFormSchema = z.infer<typeof selectFormSchema>;
 type OptionSchema = z.infer<typeof optionSchema>;
 
-interface SchemaMap {
+export interface SchemaMap {
   checkbox: CheckboxFormSchema;
   number: NumberFormSchema;
   text: TextFormSchema;
