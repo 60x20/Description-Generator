@@ -26,7 +26,8 @@ test.describe('/dashboard', () => {
 
     test('should display add button', async ({ page }) => {
       await expect(
-        page.getByRole('button', { name: 'Add Field' }),
+        // since there could be multiple, make sure at least 1 exists
+        page.getByRole('button', { name: 'Add Field' }).first(),
       ).toBeVisible();
     });
   });
