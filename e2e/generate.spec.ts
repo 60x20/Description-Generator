@@ -117,5 +117,17 @@ test.describe('/dashboard', () => {
           mockCheckboxFieldData.description,
         );
       });
+
+      test('should delete the field', async ({ page }) => {
+        // open context menu
+        await page
+          .getByText(mockCheckboxFieldData.fieldName)
+          .click({ button: 'right' });
+
+        page.on('dialog', async (dialog) => {
+          await dialog.accept();
+        });
+        await page.getByRole('menuitem', { name: 'Delete' }).click();
+      });
   });
 });
