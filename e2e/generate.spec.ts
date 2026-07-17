@@ -13,7 +13,7 @@ test.describe('Landing', () => {
 const mockCheckboxFieldData: SchemaMap['checkbox'] = {
   fieldName: 'For Sale',
   description: "It's for sale.",
-  defaultValue: false,
+  defaultValue: true, // make sure checked since it's tested
   titleText: 'For Sale', // make sure title exists since it's tested
   titlePriority: 'high',
   titleOrder: 'left',
@@ -53,6 +53,9 @@ test.describe('/dashboard', () => {
         await page
           .getByLabel('Description')
           .fill(mockCheckboxFieldData.description);
+        await page
+          .getByLabel('Default Value')
+          .setChecked(mockCheckboxFieldData.defaultValue);
 
         // fill title
         await page.getByRole('button', { name: 'Include Title' }).click();
@@ -137,6 +140,9 @@ test.describe('/dashboard', () => {
         await expect(page.getByLabel('Description')).toHaveValue(
           mockCheckboxFieldData.description,
         );
+        await expect(page.getByLabel('Default Value')).toBeChecked({
+          checked: mockCheckboxFieldData.defaultValue,
+        });
         // title text
         await page.getByRole('button', { name: 'Include Title' }).click();
         await expect(page.getByLabel('Title Text')).toHaveValue(
