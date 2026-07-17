@@ -124,7 +124,7 @@ test.describe('/dashboard', () => {
       test('should edit field data', async ({ page }) => {
         // open context menu
         await page
-          .getByText(mockCheckboxFieldData.fieldName)
+          .locator('label', { hasText: mockCheckboxFieldData.fieldName })
           .click({ button: 'right' });
 
         await page.getByRole('menuitem', { name: 'Edit' }).click();
@@ -165,7 +165,7 @@ test.describe('/dashboard', () => {
       test('should delete the field', async ({ page }) => {
         // open context menu
         await page
-          .getByText(mockCheckboxFieldData.fieldName)
+          .locator('label', { hasText: mockCheckboxFieldData.fieldName })
           .click({ button: 'right' });
 
         page.on('dialog', async (dialog) => {
