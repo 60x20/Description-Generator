@@ -36,6 +36,7 @@ test.describe('/dashboard', () => {
     });
 
     test('should display add button', async ({ page }) => {
+      /** @TODO check edit mode too */
       await expect(
         // since there could be multiple, make sure at least 1 exists
         page.getByRole('button', { name: 'Add Field' }).first(),
