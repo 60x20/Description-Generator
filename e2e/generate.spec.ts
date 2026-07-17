@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 
 import type { SchemaMap } from '@/app/dashboard/generate/_components/FieldForm';
+import GeneratePage from './page-objects/GeneratePage';
 import DashboardPage from './page-objects/DashboardPage';
 
 test.describe('Landing', () => {
@@ -33,14 +34,14 @@ test.describe('/dashboard', () => {
 
   test.describe('/generate', () => {
     test.beforeEach(async ({ page }) => {
-      await page.goto('/dashboard/generate');
+      await new GeneratePage(page).goto();
     });
 
     test('should display add button', async ({ page }) => {
       /** @TODO check edit mode too */
       await expect(
         // since there could be multiple, make sure at least 1 exists
-        page.getByRole('button', { name: 'Add Field' }).first(),
+        new GeneratePage(page).firstAddFieldButton,
       ).toBeVisible();
     });
 
