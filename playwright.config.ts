@@ -1,7 +1,7 @@
 import { defineConfig, devices } from '@playwright/test';
-import nextEnv from '@next/env';
+import path from 'path';
 
-nextEnv.loadEnvConfig(process.cwd());
+process.loadEnvFile(path.resolve(process.cwd(), '.env.test.local')); // ensure always test variables are used
 
 /**
  * See https://playwright.dev/docs/test-configuration.
@@ -46,7 +46,7 @@ export default defineConfig({
 
   /* Run your local dev server before starting the tests */
   webServer: {
-    command: 'npm run start',
+    command: 'npm run start:test', // makes sure Next reads test variables
     url: 'http://localhost:3000',
     reuseExistingServer: !process.env.CI,
   },
