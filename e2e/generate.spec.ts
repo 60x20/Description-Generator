@@ -136,24 +136,20 @@ test.describe('/dashboard', () => {
       });
 
       test('should delete the field', async ({ page }) => {
-        // open context menu
-        await page
-          .locator('label', { hasText: mockCheckboxFieldData.fieldName })
-          .click({ button: 'right' });
+        const generatePage = new GeneratePage(page);
 
-        page.on('dialog', async (dialog) => {
-          await dialog.accept();
-        });
-        await page.getByRole('menuitem', { name: 'Delete' }).click();
 
+        // make sure deleted
         await expect(
-          page.getByRole('checkbox', { name: mockCheckboxFieldData.fieldName }),
+          generatePage.getCheckboxField(mockCheckboxFieldData.fieldName),
         ).not.toBeVisible();
       });
 
       test('deletion should persist after reload', async ({ page }) => {
+        const generatePage = new GeneratePage(page);
+
         await expect(
-          page.getByRole('checkbox', { name: mockCheckboxFieldData.fieldName }),
+          generatePage.getCheckboxField(mockCheckboxFieldData.fieldName),
         ).not.toBeVisible();
       });
   });

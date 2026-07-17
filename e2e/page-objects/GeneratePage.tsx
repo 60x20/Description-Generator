@@ -32,6 +32,14 @@ export default class GeneratePage {
 
     return new CheckboxFieldForm(this.page);
   }
+  async deleteField(fieldName: string) {
+    await this.openFieldContextMenu(fieldName);
+
+    this.page.on('dialog', async (dialog) => {
+      await dialog.accept();
+    });
+    await this.page.getByRole('menuitem', { name: 'Delete' }).click();
+  }
   async openAddCheckboxFieldForm() {
     await this.firstAddFieldButton.click();
     await this.page.getByRole('button', { name: 'Add Checkbox Field' }).click();
