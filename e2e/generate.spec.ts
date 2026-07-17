@@ -47,54 +47,24 @@ test.describe('/dashboard', () => {
 
     test.describe.serial('CRUD flow', () => {
       test('should add a new field', async ({ page }) => {
+        const generatePage = new GeneratePage(page);
         // open creation form
-        await page.getByRole('button', { name: 'Add Field' }).first().click();
-        await page.getByRole('button', { name: 'Add Checkbox Field' }).click();
+        const checkboxFieldForm = await generatePage.openAddCheckboxFieldForm();
 
-        // fill top-level
-        await page.getByLabel('Name').fill(mockCheckboxFieldData.fieldName);
-        await page
-          .getByLabel('Description')
-          .fill(mockCheckboxFieldData.description);
-        await page
-          .getByLabel('Default Value')
-          .setChecked(mockCheckboxFieldData.defaultValue);
-
-        // fill title
-        await page.getByRole('button', { name: 'Include Title' }).click();
-        await page
-          .getByLabel('Title Text')
-          .fill(mockCheckboxFieldData.titleText);
-        // fill title priority
-        await page
-          .getByRole('combobox')
-          .filter({ hasText: 'Select Title Priority' })
-          .click();
-        await page
-          .getByRole('option', { name: mockCheckboxFieldData.titlePriority })
-          .click();
-        // fill title order
-        await page
-          .getByRole('combobox')
-          .filter({ hasText: 'Select Title Order' })
-          .click();
-        await page
-          .getByRole('option', { name: mockCheckboxFieldData.titleOrder })
-          .click();
-
-        // trigger create
-        await page.getByRole('button', { name: 'Add' }).click();
+        await checkboxFieldForm.fillFieldForm(mockCheckboxFieldData);
+        await checkboxFieldForm.addButton.click();
 
         // make sure created
         await expect(
-          page.getByRole('checkbox', { name: mockCheckboxFieldData.fieldName }),
+          generatePage.getCheckboxField(mockCheckboxFieldData.fieldName),
         ).toBeVisible();
       });
 
       test('added elements should persist after reload', async ({ page }) => {
+        const generatePage = new GeneratePage(page);
         // make sure added to DB
         await expect(
-          page.getByRole('checkbox', { name: mockCheckboxFieldData.fieldName }),
+          generatePage.getCheckboxField(mockCheckboxFieldData.fieldName),
         ).toBeVisible();
       });
 

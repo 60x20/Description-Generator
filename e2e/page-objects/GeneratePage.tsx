@@ -1,4 +1,5 @@
 import type { Locator, Page } from '@playwright/test';
+import CheckboxFieldForm from './CheckboxFieldForm';
 
 export default class GeneratePage {
   readonly page: Page;
@@ -9,6 +10,16 @@ export default class GeneratePage {
     this.firstAddFieldButton = page
       .getByRole('button', { name: 'Add Field' })
       .first();
+  }
+
+  getCheckboxField(fieldName: string) {
+    return this.page.getByRole('checkbox', { name: fieldName });
+  }
+  async openAddCheckboxFieldForm() {
+    await this.firstAddFieldButton.click();
+    await this.page.getByRole('button', { name: 'Add Checkbox Field' }).click();
+
+    return new CheckboxFieldForm(this.page);
   }
 
   async goto() {
