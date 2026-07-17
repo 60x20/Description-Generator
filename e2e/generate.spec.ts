@@ -130,12 +130,30 @@ test.describe('/dashboard', () => {
         await expect(page.getByRole('button', { name: 'Save' })).toBeDisabled();
 
         // edit inputs should be prepopulated
+        // top-level
         await expect(page.getByLabel('Name')).toHaveValue(
           mockCheckboxFieldData.fieldName,
         );
         await expect(page.getByLabel('Description')).toHaveValue(
           mockCheckboxFieldData.description,
         );
+        // title text
+        await page.getByRole('button', { name: 'Include Title' }).click();
+        await expect(page.getByLabel('Title Text')).toHaveValue(
+          mockCheckboxFieldData.titleText,
+        );
+        // title priority
+        await expect(
+          page
+            .getByRole('combobox')
+            .filter({ hasText: mockCheckboxFieldData.titlePriority }),
+        ).toBeVisible();
+        // title order
+        await expect(
+          page
+            .getByRole('combobox')
+            .filter({ hasText: mockCheckboxFieldData.titleOrder }),
+        ).toBeVisible();
       });
 
       test('should delete the field', async ({ page }) => {
