@@ -121,7 +121,7 @@ test.describe('/dashboard', () => {
         );
       });
 
-      test('should edit field data', async ({ page }) => {
+      test('should handle edit', async ({ page }) => {
         // open context menu
         await page
           .locator('label', { hasText: mockCheckboxFieldData.fieldName })
