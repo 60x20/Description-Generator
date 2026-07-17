@@ -71,25 +71,27 @@ test.describe('/dashboard', () => {
       test('selecting should trigger text generation and unselecting clear', async ({
         page,
       }) => {
+        const generatePage = new GeneratePage(page);
+
         // select
-        await page
-          .getByRole('checkbox', { name: mockCheckboxFieldData.fieldName })
+        await generatePage
+          .getCheckboxField(mockCheckboxFieldData.fieldName)
           .check();
-        await expect(page.getByTestId('generated-title')).toHaveText(
+        await expect(generatePage.generatedTitle).toHaveText(
           mockCheckboxFieldData.titleText,
         );
-        await expect(page.getByTestId('generated-description')).toHaveText(
+        await expect(generatePage.generatedDescription).toHaveText(
           mockCheckboxFieldData.description,
         );
 
         // unselect
-        await page
-          .getByRole('checkbox', { name: mockCheckboxFieldData.fieldName })
+        await generatePage
+          .getCheckboxField(mockCheckboxFieldData.fieldName)
           .uncheck();
-        await expect(page.getByTestId('generated-title')).not.toHaveText(
+        await expect(generatePage.generatedTitle).not.toHaveText(
           mockCheckboxFieldData.titleText,
         );
-        await expect(page.getByTestId('generated-description')).not.toHaveText(
+        await expect(generatePage.generatedDescription).not.toHaveText(
           mockCheckboxFieldData.description,
         );
       });

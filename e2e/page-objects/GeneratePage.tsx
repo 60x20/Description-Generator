@@ -4,12 +4,17 @@ import CheckboxFieldForm from './CheckboxFieldForm';
 export default class GeneratePage {
   readonly page: Page;
   readonly firstAddFieldButton: Locator;
+  readonly generatedTitle: Locator;
+  readonly generatedDescription: Locator;
 
   constructor(page: Page) {
     this.page = page;
     this.firstAddFieldButton = page
       .getByRole('button', { name: 'Add Field' })
       .first();
+
+    this.generatedTitle = page.getByTestId('generated-title');
+    this.generatedDescription = page.getByTestId('generated-description');
   }
 
   getCheckboxField(fieldName: string) {
