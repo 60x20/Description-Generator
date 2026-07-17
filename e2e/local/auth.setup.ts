@@ -20,5 +20,7 @@ setup('authenticate', async ({ page }) => {
   await page.waitForURL('/dashboard');
   await expect(page).toHaveURL('/dashboard');
 
+  await page.waitForLoadState('networkidle');
+
   await page.context().storageState({ path: authFile });
 });
