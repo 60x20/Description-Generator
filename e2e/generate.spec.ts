@@ -97,46 +97,42 @@ test.describe('/dashboard', () => {
       });
 
       test('should handle edit', async ({ page }) => {
-        // open context menu
-        await page
-          .locator('label', { hasText: mockCheckboxFieldData.fieldName })
-          .click({ button: 'right' });
+        const generatePage = new GeneratePage(page);
 
-        await page.getByRole('menuitem', { name: 'Edit' }).click();
+        // open edit form
+        const checkboxFieldForm = await generatePage.openEditFieldForm(
+          mockCheckboxFieldData.fieldName,
+        );
 
         // edit button should be disabled if there are no changes
-        await expect(page.getByRole('button', { name: 'Save' })).toBeDisabled();
+        await expect(checkboxFieldForm.saveButton).toBeDisabled();
 
         // edit inputs should be prepopulated
         // top-level
-        await expect(page.getByLabel('Name')).toHaveValue(
+        await expect(checkboxFieldForm.nameInput).toHaveValue(
           mockCheckboxFieldData.fieldName,
         );
-        await expect(page.getByLabel('Description')).toHaveValue(
+        await expect(checkboxFieldForm.descriptionInput).toHaveValue(
           mockCheckboxFieldData.description,
         );
         /** @TODO fix default value not being pre-populated */
         test.info().fixme(true, 'default value is not being pre-populated');
-        await expect(page.getByLabel('Default Value')).toBeChecked({
+        await expect(checkboxFieldForm.defaultValueInput).toBeChecked({
           checked: mockCheckboxFieldData.defaultValue,
         });
         // title text
-        await page.getByRole('button', { name: 'Include Title' }).click();
-        await expect(page.getByLabel('Title Text')).toHaveValue(
+        await checkboxFieldForm.includeTitleButton.click();
+        await expect(checkboxFieldForm.titleTextInput).toHaveValue(
           mockCheckboxFieldData.titleText,
         );
         // title priority
-        await expect(
-          page
-            .getByRole('combobox')
-            .filter({ hasText: mockCheckboxFieldData.titlePriority }),
-        ).toBeVisible();
+        await expect(checkboxFieldForm.titlePrioritySelect).toHaveText(
+          mockCheckboxFieldData.titlePriority,
+        );
         // title order
-        await expect(
-          page
-            .getByRole('combobox')
-            .filter({ hasText: mockCheckboxFieldData.titleOrder }),
-        ).toBeVisible();
+        await expect(checkboxFieldForm.titleOrderSelect).toHaveText(
+          mockCheckboxFieldData.titleOrder,
+        );
       });
 
       test('should delete the field', async ({ page }) => {

@@ -5,6 +5,7 @@ export default class CheckboxFieldForm {
   readonly page: Page;
 
   readonly addButton: Locator;
+  readonly saveButton: Locator;
   // top-level
   readonly nameInput: Locator;
   readonly descriptionInput: Locator;
@@ -19,6 +20,7 @@ export default class CheckboxFieldForm {
     this.page = page;
 
     this.addButton = page.getByRole('button', { name: 'Add' });
+    this.saveButton = page.getByRole('button', { name: 'Save' });
 
     this.nameInput = page.getByLabel('Name');
     this.descriptionInput = page.getByLabel('Description');

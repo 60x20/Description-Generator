@@ -20,6 +20,18 @@ export default class GeneratePage {
   getCheckboxField(fieldName: string) {
     return this.page.getByRole('checkbox', { name: fieldName });
   }
+  async openFieldContextMenu(fieldName: string) {
+    await this.page
+      .locator('label', { hasText: fieldName })
+      .click({ button: 'right' });
+  }
+  async openEditFieldForm(fieldName: string) {
+    await this.openFieldContextMenu(fieldName);
+
+    await this.page.getByRole('menuitem', { name: 'Edit' }).click();
+
+    return new CheckboxFieldForm(this.page);
+  }
   async openAddCheckboxFieldForm() {
     await this.firstAddFieldButton.click();
     await this.page.getByRole('button', { name: 'Add Checkbox Field' }).click();
