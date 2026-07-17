@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 
 import type { SchemaMap } from '@/app/dashboard/generate/_components/FieldForm';
+import DashboardPage from './page-objects/DashboardPage';
 
 test.describe('Landing', () => {
   test('has title', async ({ page }) => {
@@ -22,11 +23,11 @@ const mockCheckboxFieldData: SchemaMap['checkbox'] = {
 test.describe('/dashboard', () => {
   test.describe('index', () => {
     test.beforeEach(async ({ page }) => {
-      await page.goto('/dashboard');
+      await new DashboardPage(page).goto();
     });
 
     test('should load dashboard', async ({ page }) => {
-      await expect(page.getByRole('link', { name: 'Log out' })).toBeVisible();
+      await expect(new DashboardPage(page).logOutButton).toBeVisible();
     });
   });
 
