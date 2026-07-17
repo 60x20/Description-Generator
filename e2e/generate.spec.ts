@@ -118,6 +118,26 @@ test.describe('/dashboard', () => {
         );
       });
 
+      test('should edit field data', async ({ page }) => {
+        // open context menu
+        await page
+          .getByText(mockCheckboxFieldData.fieldName)
+          .click({ button: 'right' });
+
+        await page.getByRole('menuitem', { name: 'Edit' }).click();
+
+        // edit button should be disabled if there are no changes
+        await expect(page.getByRole('button', { name: 'Save' })).toBeDisabled();
+
+        // edit inputs should be prepopulated
+        await expect(page.getByLabel('Name')).toHaveValue(
+          mockCheckboxFieldData.fieldName,
+        );
+        await expect(page.getByLabel('Description')).toHaveValue(
+          mockCheckboxFieldData.description,
+        );
+      });
+
       test('should delete the field', async ({ page }) => {
         // open context menu
         await page
