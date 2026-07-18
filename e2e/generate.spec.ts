@@ -162,5 +162,12 @@ test.describe('/dashboard', () => {
           generatePage.getCheckboxField(mockUpdatedCheckboxFieldData.fieldName),
         ).not.toBeVisible();
       });
+
+      test('add button should be visible after deletion', async ({
+        generatePage,
+      }) => {
+        await expect(generatePage.firstAddFieldButton).toBeVisible();
+      });
+    });
   });
 });
