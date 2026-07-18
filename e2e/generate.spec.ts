@@ -18,6 +18,14 @@ const mockCheckboxFieldData: SchemaMap['checkbox'] = {
   titlePriority: 'high',
   titleOrder: 'left',
 };
+const mockUpdatedCheckboxFieldData: SchemaMap['checkbox'] = {
+  fieldName: 'Vacant',
+  description: "It's Vacant.",
+  defaultValue: true,
+  titleText: 'Vacant',
+  titlePriority: 'mid',
+  titleOrder: 'right',
+};
 
 test.describe('/dashboard', () => {
   test.describe('index', () => {
@@ -120,21 +128,38 @@ test.describe('/dashboard', () => {
         await expect(checkboxFieldForm.titleOrderSelect).toHaveText(
           mockCheckboxFieldData.titleOrder,
         );
-      });
 
-      test('should delete the field', async ({ generatePage }) => {
-        await generatePage.deleteField(mockCheckboxFieldData.fieldName);
+        // edit field data
+        await checkboxFieldForm.fillFieldForm(mockUpdatedCheckboxFieldData);
+        await checkboxFieldForm.saveButton.click();
 
-        // make sure deleted
+        // should have applied changes
         await expect(
           generatePage.getCheckboxField(mockCheckboxFieldData.fieldName),
         ).not.toBeVisible();
+        await expect(
+          generatePage.getCheckboxField(mockUpdatedCheckboxFieldData.fieldName),
+        ).toBeVisible();
 
+        // should persist after reload
+        await generatePage.page.reload();
+        await expect(
+          generatePage.getCheckboxField(mockUpdatedCheckboxFieldData.fieldName),
+        ).toBeVisible();
+      });
+
+      test('should delete the field', async ({ generatePage }) => {
+        await generatePage.deleteField(mockUpdatedCheckboxFieldData.fieldName);
+
+        // make sure deleted
+        await expect(
+          generatePage.getCheckboxField(mockUpdatedCheckboxFieldData.fieldName),
+        ).not.toBeVisible();
       });
 
       test('deletion should persist after reload', async ({ generatePage }) => {
         await expect(
-          generatePage.getCheckboxField(mockCheckboxFieldData.fieldName),
+          generatePage.getCheckboxField(mockUpdatedCheckboxFieldData.fieldName),
         ).not.toBeVisible();
       });
   });
