@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures';
 
 import type { SchemaMap } from '@/app/dashboard/generate/_components/FieldForm';
 import GeneratePage from './page-objects/GeneratePage';
@@ -23,31 +23,30 @@ const mockCheckboxFieldData: SchemaMap['checkbox'] = {
 
 test.describe('/dashboard', () => {
   test.describe('index', () => {
-    test.beforeEach(async ({ page }) => {
-      await new DashboardPage(page).goto();
+    test.beforeEach(async ({ dashboardPage }) => {
+      await dashboardPage.goto();
     });
 
-    test('should load dashboard', async ({ page }) => {
-      await expect(new DashboardPage(page).logOutButton).toBeVisible();
+    test('should load dashboard', async ({ dashboardPage }) => {
+      await expect(dashboardPage.logOutButton).toBeVisible();
     });
   });
 
   test.describe('/generate', () => {
-    test.beforeEach(async ({ page }) => {
-      await new GeneratePage(page).goto();
+    test.beforeEach(async ({ generatePage }) => {
+      await generatePage.goto();
     });
 
-    test('should display add button', async ({ page }) => {
+    test('should display add button', async ({ generatePage }) => {
       /** @TODO check edit mode too */
       await expect(
         // since there could be multiple, make sure at least 1 exists
-        new GeneratePage(page).firstAddFieldButton,
+        generatePage.firstAddFieldButton,
       ).toBeVisible();
     });
 
     test.describe.serial('CRUD flow', () => {
-      test('should add a new field', async ({ page }) => {
-        const generatePage = new GeneratePage(page);
+      test('should add a new field', async ({ generatePage }) => {
         // open creation form
         const checkboxFieldForm = await generatePage.openAddCheckboxFieldForm();
 
@@ -60,8 +59,9 @@ test.describe('/dashboard', () => {
         ).toBeVisible();
       });
 
-      test('added elements should persist after reload', async ({ page }) => {
-        const generatePage = new GeneratePage(page);
+      test('added elements should persist after reload', async ({
+        generatePage,
+      }) => {
         // make sure added to DB
         await expect(
           generatePage.getCheckboxField(mockCheckboxFieldData.fieldName),
@@ -69,10 +69,8 @@ test.describe('/dashboard', () => {
       });
 
       test('selecting should trigger text generation and unselecting clear', async ({
-        page,
+        generatePage,
       }) => {
-        const generatePage = new GeneratePage(page);
-
         // select
         await generatePage
           .getCheckboxField(mockCheckboxFieldData.fieldName)
@@ -96,9 +94,7 @@ test.describe('/dashboard', () => {
         );
       });
 
-      test('should handle edit', async ({ page }) => {
-        const generatePage = new GeneratePage(page);
-
+      test('should handle edit', async ({ generatePage }) => {
         // open edit form
         const checkboxFieldForm = await generatePage.openEditFieldForm(
           mockCheckboxFieldData.fieldName,
@@ -135,19 +131,17 @@ test.describe('/dashboard', () => {
         );
       });
 
-      test('should delete the field', async ({ page }) => {
-        const generatePage = new GeneratePage(page);
-
+      test('should delete the field', async ({ generatePage }) => {
+        await generatePage.deleteField(mockCheckboxFieldData.fieldName);
 
         // make sure deleted
         await expect(
           generatePage.getCheckboxField(mockCheckboxFieldData.fieldName),
         ).not.toBeVisible();
+
       });
 
-      test('deletion should persist after reload', async ({ page }) => {
-        const generatePage = new GeneratePage(page);
-
+      test('deletion should persist after reload', async ({ generatePage }) => {
         await expect(
           generatePage.getCheckboxField(mockCheckboxFieldData.fieldName),
         ).not.toBeVisible();
