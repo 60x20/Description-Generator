@@ -1,6 +1,8 @@
 import { defineConfig, devices } from '@playwright/test';
 import path from 'path';
 
+// @ts-expect-error -- not readonly since Next isn't used
+process.env.NODE_ENV = 'test'; // explicitly set to ensure other files read test variables
 process.loadEnvFile(path.resolve(process.cwd(), '.env.test.local')); // ensure always test variables are used
 
 /**
@@ -30,6 +32,11 @@ export default defineConfig({
   /* Configure projects for major browsers */
   projects: [
     {
+      name: 'db-setup',
+      testMatch: /db\.setup\.ts/,
+      use: { ...devices['Desktop Chrome'] },
+    },
+    {
       name: 'auth-setup',
       testMatch: /auth\.setup\.ts/,
       use: { ...devices['Desktop Chrome'] },
@@ -40,7 +47,7 @@ export default defineConfig({
         storageState: 'playwright/.auth/user.json',
         ...devices['Desktop Chrome'],
       },
-      dependencies: ['auth-setup'],
+      dependencies: ['db-setup', 'auth-setup'],
     },
   ],
 
