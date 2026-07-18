@@ -36,6 +36,7 @@ test.describe('/dashboard', () => {
     });
 
     test.describe.serial('CRUD flow', () => {
+      /** @TODO add tests for other fields */
       test('should add a new field', async ({ generatePage }) => {
         // open creation form
         const checkboxFieldForm = await generatePage.openAddCheckboxFieldForm();
