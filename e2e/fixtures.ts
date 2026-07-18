@@ -9,10 +9,16 @@ export const test = base.extend<{
 }>({
   async dashboardPage({ page }, use) {
     const dashboardPage = new DashboardPage(page);
+
+    await dashboardPage.goto();
+
     await use(dashboardPage);
   },
   async generatePage({ page }, use) {
     const generatePage = new GeneratePage(page);
+
+    await generatePage.goto();
+
     await use(generatePage);
   },
 });

@@ -1,8 +1,6 @@
 import { test, expect } from './fixtures';
 
 import type { SchemaMap } from '@/app/dashboard/generate/_components/FieldForm';
-import GeneratePage from './page-objects/GeneratePage';
-import DashboardPage from './page-objects/DashboardPage';
 
 test.describe('Landing', () => {
   test('has title', async ({ page }) => {
@@ -23,20 +21,12 @@ const mockCheckboxFieldData: SchemaMap['checkbox'] = {
 
 test.describe('/dashboard', () => {
   test.describe('index', () => {
-    test.beforeEach(async ({ dashboardPage }) => {
-      await dashboardPage.goto();
-    });
-
     test('should load dashboard', async ({ dashboardPage }) => {
       await expect(dashboardPage.logOutButton).toBeVisible();
     });
   });
 
   test.describe('/generate', () => {
-    test.beforeEach(async ({ generatePage }) => {
-      await generatePage.goto();
-    });
-
     test('should display add button', async ({ generatePage }) => {
       /** @TODO check edit mode too */
       await expect(
