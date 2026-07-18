@@ -3,6 +3,7 @@ import type { Page, Locator } from '@playwright/test';
 
 export default class CheckboxFieldForm {
   readonly page: Page;
+  readonly dialogContainer: Locator;
 
   readonly addButton: Locator;
   readonly saveButton: Locator;
@@ -18,16 +19,21 @@ export default class CheckboxFieldForm {
 
   constructor(page: Page) {
     this.page = page;
+    this.dialogContainer = page.getByRole('dialog', {
+      name: 'Edit Checkbox Field Data',
+    });
 
-    this.addButton = page.getByRole('button', { name: 'Add' });
-    this.saveButton = page.getByRole('button', { name: 'Save' });
+    this.addButton = this.dialogContainer.getByRole('button', { name: 'Add' });
+    this.saveButton = this.dialogContainer.getByRole('button', {
+      name: 'Save',
+    });
 
-    this.nameInput = page.getByLabel('Name');
-    this.descriptionInput = page.getByLabel('Description');
-    this.defaultValueInput = page.getByLabel('Default Value');
+    this.nameInput = this.dialogContainer.getByLabel('Name');
+    this.descriptionInput = this.dialogContainer.getByLabel('Description');
+    this.defaultValueInput = this.dialogContainer.getByLabel('Default Value');
 
     // title
-    this.includeTitleButton = page.getByRole('button', {
+    this.includeTitleButton = this.dialogContainer.getByRole('button', {
       name: 'Include Title',
     });
     this.titleTextInput = page.getByLabel('Title Text');
