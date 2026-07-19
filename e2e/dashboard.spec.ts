@@ -165,17 +165,11 @@ test.describe('/dashboard', () => {
           await selectFieldForm.addButton.click();
 
           // make sure created
-          await expect(
-            generatePage.page.getByRole('combobox').filter({
-              hasText:
-                mockSelectFieldData.defaultValue !== '' &&
-                mockSelectFieldData.defaultValue !== 0
-                  ? mockSelectFieldData.options[
-                      mockSelectFieldData.defaultValue - 1 // remove 1 since empty option isn't included
-                    ].optionName
-                  : '',
-            }),
-          ).toBeVisible();
+          const createdSelectField = generatePage.getSelectField(
+            mockSelectFieldData.defaultValue,
+            mockSelectFieldData.options,
+          );
+          await expect(createdSelectField).toBeVisible();
         });
 
       });
