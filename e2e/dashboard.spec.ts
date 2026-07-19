@@ -156,25 +156,28 @@ test.describe('/dashboard', () => {
       });
 
       // Select Field
-      test('should add a new select field', async ({ generatePage }) => {
-        // open creation form
-        const selectFieldForm = await generatePage.openAddSelectFieldForm();
+      test.describe.serial('Select field CRUD flow', () => {
+        test('should add a new select field', async ({ generatePage }) => {
+          // open creation form
+          const selectFieldForm = await generatePage.openAddSelectFieldForm();
 
-        await selectFieldForm.fillFieldForm(mockSelectFieldData);
-        await selectFieldForm.addButton.click();
+          await selectFieldForm.fillFieldForm(mockSelectFieldData);
+          await selectFieldForm.addButton.click();
 
-        // make sure created
-        await expect(
-          generatePage.page.getByRole('combobox').filter({
-            hasText:
-              mockSelectFieldData.defaultValue !== '' &&
-              mockSelectFieldData.defaultValue !== 0
-                ? mockSelectFieldData.options[
-                    mockSelectFieldData.defaultValue - 1 // remove 1 since empty option isn't included
-                  ].optionName
-                : '',
-          }),
-        ).toBeVisible();
+          // make sure created
+          await expect(
+            generatePage.page.getByRole('combobox').filter({
+              hasText:
+                mockSelectFieldData.defaultValue !== '' &&
+                mockSelectFieldData.defaultValue !== 0
+                  ? mockSelectFieldData.options[
+                      mockSelectFieldData.defaultValue - 1 // remove 1 since empty option isn't included
+                    ].optionName
+                  : '',
+            }),
+          ).toBeVisible();
+        });
+
       });
     });
   });
