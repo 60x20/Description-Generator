@@ -97,8 +97,6 @@ test.describe('/dashboard', () => {
         await expect(checkboxFieldForm.descriptionInput).toHaveValue(
           mockCheckboxFieldData.description,
         );
-        /** @TODO fix default value not being pre-populated */
-        test.info().fixme(true, 'default value is not being pre-populated');
         await expect(checkboxFieldForm.defaultValueInput).toBeChecked({
           checked: mockCheckboxFieldData.defaultValue,
         });

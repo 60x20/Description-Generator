@@ -176,19 +176,20 @@ function parseFieldIntoFormDefault(field: UiField) {
         titleText: field.title?.text ?? '',
         titleOrder: field.title?.order ?? '',
         titlePriority: field.title?.priority ?? '',
-        /** @TODO defaultValue is not stored on UiField */
-        defaultValue: false,
+        defaultValue: field.defaultValue ?? false,
       };
       return checkboxDefault;
     }
     case 'number':
     case 'text': {
-      const freeformDefault: SchemaMap['text' | 'number'] = {
+      const freeformDefault: SchemaMap[typeof field.type] = {
         fieldName: field.fieldName,
         addToTitle: field.title?.addToTitle ?? false,
         titleOrder: field.title?.order ?? '',
         titlePriority: field.title?.priority ?? '',
-        defaultValue: '',
+        ...(field.type === 'text'
+          ? { defaultValue: field.defaultValue || '' }
+          : { defaultValue: field.defaultValue || '' }),
       };
       return freeformDefault;
     }
@@ -203,8 +204,10 @@ function parseFieldIntoFormDefault(field: UiField) {
           titleOrder: option.title?.order ?? '',
           titlePriority: option.title?.priority ?? '',
         })) satisfies OptionSchema[] as [OptionSchema, ...OptionSchema[]],
-        /** @TODO make sure to subtract 1 if read from field since empty option isn't shown */
-        defaultValue: '',
+        defaultValue:
+          field.defaultValue === 0 || field.defaultValue === undefined
+            ? ''
+            : field.defaultValue - 1, // subtract 1 since empty option isn't shown
       };
       return selectDefault;
     }
