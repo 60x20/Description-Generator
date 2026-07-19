@@ -30,11 +30,13 @@ interface FieldBase {
   fieldName: string;
   type: keyof FieldMap;
   value: FieldMap[keyof FieldMap]['value'];
+  defaultValue?: FieldMap[keyof FieldMap]['defaultValue'];
 }
 
 interface CheckboxField extends FieldBase {
   type: 'checkbox';
   value: boolean;
+  defaultValue?: CheckboxField['value'];
   description: string;
   title?: TitleWithText;
 }
@@ -43,6 +45,7 @@ interface TextField extends FieldBase {
   type: 'text';
   /** `''` string for no-input */
   value: string;
+  defaultValue?: TextField['value'];
   title?: FreeformTitle;
 }
 
@@ -62,6 +65,7 @@ interface SelectField extends FieldBase {
   type: 'select';
   /** selected option index */
   value: number;
+  defaultValue?: SelectField['value'];
   options: [EmptyOption, ValidOption, ...ValidOption[]];
 }
 
@@ -69,6 +73,7 @@ interface NumberField extends FieldBase {
   type: 'number';
   /** `''` string for no-input */
   value: number | '';
+  defaultValue?: NumberField['value'];
   title?: FreeformTitle;
 }
 
