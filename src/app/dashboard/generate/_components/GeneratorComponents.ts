@@ -106,12 +106,10 @@ export type SetField<T extends keyof FieldMap> = (
 
 interface AddFieldParams extends FieldCoords {
   newField: UiField;
-  defaultValue?: UiField['value'];
   addNewRow: false;
 }
 interface AddFieldToNewRowParams {
   newField: UiField;
-  defaultValue?: UiField['value'];
   row: number;
   addNewRow: true;
 }
@@ -123,10 +121,8 @@ export type AddField = (
  */
 export type AddFieldBound = ({
   newField,
-  defaultValue,
 }: {
   newField: UiField;
-  defaultValue?: UiField['value'];
 }) => Promise<void>;
 
 export type RemoveField = (params: FieldCoords) => Promise<void>;
@@ -134,13 +130,12 @@ export type RemoveFieldBound = () => Promise<void>;
 
 interface EditFieldParams<T extends keyof FieldMap> extends FieldCoords {
   newField: FieldMap[T];
-  defaultValue?: FieldMap[T]['value'];
 }
 export type EditField<T extends keyof FieldMap> = (
   params: EditFieldParams<T>,
 ) => Promise<void>;
 export type EditFieldBound<T extends keyof FieldMap> = (
-  params: Pick<EditFieldParams<T>, 'newField' | 'defaultValue'>,
+  params: Pick<EditFieldParams<T>, 'newField'>,
 ) => Promise<void>;
 
 /** All data related to a generator component to render the component */

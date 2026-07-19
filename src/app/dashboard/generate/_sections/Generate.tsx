@@ -40,7 +40,7 @@ export default function Generate({ initialFieldMatrix }: GenerateProps) {
   };
 
   const addField: AddField = async (params) => {
-    const { row, newField, addNewRow, defaultValue } = params;
+    const { row, newField, addNewRow } = params;
     const newFieldMatrix = [...fieldMatrix];
     if (addNewRow) {
       newFieldMatrix[row] = [newField];
@@ -53,7 +53,6 @@ export default function Generate({ initialFieldMatrix }: GenerateProps) {
       row,
       column: 'column' in params ? params.column : 0,
       uiFieldData: newField,
-      defaultValue,
     });
 
     setFieldMatrix(newFieldMatrix);
@@ -76,7 +75,6 @@ export default function Generate({ initialFieldMatrix }: GenerateProps) {
     row,
     column,
     newField,
-    defaultValue,
   }) => {
     const newFieldMatrix = [...fieldMatrix];
     newFieldMatrix[row]![column] = newField;
@@ -85,7 +83,6 @@ export default function Generate({ initialFieldMatrix }: GenerateProps) {
       row,
       column,
       uiFieldData: newField,
-      defaultValue,
     });
 
     setFieldMatrix(newFieldMatrix);

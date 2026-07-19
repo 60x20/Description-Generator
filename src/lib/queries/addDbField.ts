@@ -16,13 +16,11 @@ interface AddDbFieldParamsBase<T extends keyof FieldMap> {
   row: number;
   column: number;
   uiFieldData: FieldMap[T];
-  defaultValue?: FieldMap[T]['value'];
 }
 export default async function addDbField({
   row,
   column,
   uiFieldData,
-  defaultValue,
   userId,
 }: AddDbFieldParams) {
   const {
@@ -46,7 +44,7 @@ export default async function addDbField({
           }
         : {}),
 
-      default_value: defaultValue,
+      default_value: uiFieldData.defaultValue,
       ...(uiFieldData.type === 'checkbox'
         ? { description: uiFieldData.description }
         : {}),

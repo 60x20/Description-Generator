@@ -39,12 +39,11 @@ export default function GeneratorSelect({
       }}
       field={field}
       fieldType="select"
-      editFieldBound={async ({ newField, defaultValue }) => {
+      editFieldBound={async ({ newField }) => {
         await editField({
           row,
           column,
           newField,
-          defaultValue,
         });
       }}
     >
