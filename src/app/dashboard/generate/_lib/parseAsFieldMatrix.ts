@@ -26,6 +26,7 @@ export default function parseAsFieldMatrix({
           fieldName: dbField.field_name,
           description: dbField.description!,
           value: Boolean(dbField.default_value),
+          defaultValue: Boolean(dbField.default_value),
           ...(dbField.title
             ? {
                 title: {
@@ -43,26 +44,35 @@ export default function parseAsFieldMatrix({
       }
       case 'number':
       case 'text': {
+        const defaultValue = {
+          get text() {
+            return typeof dbField.default_value === 'string'
+              ? dbField.default_value
+              : /** @TODO since typed as JSONB, DB might store the string as number ("1" => 1) */
+                typeof dbField.default_value === 'number'
+                ? String(dbField.default_value || 0)
+                : undefined;
+          },
+          get number() {
+            return typeof dbField.default_value === 'number'
+              ? dbField.default_value
+              : undefined;
+          },
+        };
+
         const freeformField: FieldMap[typeof dbField.field_type] = {
           fieldName: dbField.field_name,
 
           ...(dbField.field_type === 'text'
             ? {
                 type: 'text',
-                value:
-                  typeof dbField.default_value === 'string'
-                    ? dbField.default_value
-                    : /** @TODO since typed as JSONB, DB might store the string as number ("1" => 1) */
-                      typeof dbField.default_value === 'number'
-                      ? String(dbField.default_value || 0)
-                      : '',
+                value: defaultValue.text || '',
+                defaultValue: defaultValue.text,
               }
             : {
                 type: 'number',
-                value:
-                  typeof dbField.default_value === 'number'
-                    ? dbField.default_value
-                    : '', // allow empty input
+                value: defaultValue.number || '', // allow empty input
+                defaultValue: defaultValue.number,
               }),
 
           ...(dbField.add_to_title === true
@@ -100,13 +110,16 @@ export default function parseAsFieldMatrix({
           }),
         );
 
+        const defaultValue =
+          typeof dbField.default_value === 'number'
+            ? dbField.default_value
+            : undefined;
+
         const selectField: FieldMap[typeof dbField.field_type] = {
           type: 'select',
           fieldName: dbField.field_name,
-          value:
-            typeof dbField.default_value === 'number'
-              ? dbField.default_value
-              : 0, // default to no-select
+          value: defaultValue || 0, // default to no-select
+          defaultValue: defaultValue,
           options: [
             emptyOption,
             // assert since selects without options are filtered out after retrieval from DB
