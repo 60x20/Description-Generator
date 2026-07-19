@@ -990,6 +990,7 @@ function SelectFieldForm(
                               type="button"
                               variant="ghost"
                               size="icon"
+                              title="Remove option"
                               onClick={() => {
                                 remove(index);
                               }}
