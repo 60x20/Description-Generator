@@ -27,11 +27,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from '@/components/ui/dialog';
-import {
-  Field,
-  FieldGroup,
-  FieldSeparator,
-} from '@/components/ui/field';
+import { Field, FieldGroup, FieldSeparator } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import {
@@ -104,7 +100,7 @@ type NumberFormSchema = z.infer<typeof numberFormSchema>;
 type SelectFormSchema = z.infer<typeof selectFormSchema>;
 type OptionSchema = z.infer<typeof optionSchema>;
 
-interface SchemaMap {
+export interface SchemaMap {
   checkbox: CheckboxFormSchema;
   number: NumberFormSchema;
   text: TextFormSchema;
@@ -180,19 +176,20 @@ function parseFieldIntoFormDefault(field: UiField) {
         titleText: field.title?.text ?? '',
         titleOrder: field.title?.order ?? '',
         titlePriority: field.title?.priority ?? '',
-        /** @TODO defaultValue is not stored on UiField */
-        defaultValue: false,
+        defaultValue: field.defaultValue ?? false,
       };
       return checkboxDefault;
     }
     case 'number':
     case 'text': {
-      const freeformDefault: SchemaMap['text' | 'number'] = {
+      const freeformDefault: SchemaMap[typeof field.type] = {
         fieldName: field.fieldName,
         addToTitle: field.title?.addToTitle ?? false,
         titleOrder: field.title?.order ?? '',
         titlePriority: field.title?.priority ?? '',
-        defaultValue: '',
+        ...(field.type === 'text'
+          ? { defaultValue: field.defaultValue || '' }
+          : { defaultValue: field.defaultValue || '' }),
       };
       return freeformDefault;
     }
@@ -207,8 +204,10 @@ function parseFieldIntoFormDefault(field: UiField) {
           titleOrder: option.title?.order ?? '',
           titlePriority: option.title?.priority ?? '',
         })) satisfies OptionSchema[] as [OptionSchema, ...OptionSchema[]],
-        /** @TODO make sure to subtract 1 if read from field since empty option isn't shown */
-        defaultValue: '',
+        defaultValue:
+          field.defaultValue === 0 || field.defaultValue === undefined
+            ? ''
+            : field.defaultValue - 1, // subtract 1 since empty option isn't shown
       };
       return selectDefault;
     }
@@ -281,13 +280,14 @@ function CheckboxFieldForm(
           }
         : undefined,
       value: defaultValue,
+      defaultValue: defaultValue,
     };
 
     if (props.mode === 'ADD') {
-      await props.addFieldBound({ newField: newCheckboxField, defaultValue });
+      await props.addFieldBound({ newField: newCheckboxField });
       form.reset();
     } else {
-      await props.editFieldBound({ newField: newCheckboxField, defaultValue });
+      await props.editFieldBound({ newField: newCheckboxField });
       props.setIsDialogOpen(false);
       form.reset(parseFieldIntoFormDefault(newCheckboxField)); // reset to new values
     }
@@ -427,19 +427,14 @@ function CheckboxFieldForm(
   );
 }
 
-interface FieldData<T extends keyof FieldMap> {
-  field: FieldMap[T];
-  defaultValue: FieldMap[T]['value'];
-}
-
 function extractFreeformFieldData(params: {
   data: SchemaMap['text'];
   fieldType: 'text';
-}): FieldData<'text'>;
+}): FieldMap['text'];
 function extractFreeformFieldData(params: {
   data: SchemaMap['number'];
   fieldType: 'number';
-}): FieldData<'number'>;
+}): FieldMap['number'];
 function extractFreeformFieldData({
   data,
   fieldType,
@@ -470,17 +465,16 @@ function extractFreeformFieldData({
         ? {
             type: 'text',
             value: defaultValue.text,
+            defaultValue: defaultValue.text,
           }
         : {
             type: 'number',
             value: defaultValue.number,
+            defaultValue: defaultValue.number,
           })(),
   };
 
-  return {
-    field: newFreeformField,
-    defaultValue: defaultValue[fieldType],
-  };
+  return newFreeformField;
 }
 function TextFieldForm(props: AddFieldFormProps | EditFieldFormProps<'text'>) {
   const form = useForm({
@@ -492,24 +486,22 @@ function TextFieldForm(props: AddFieldFormProps | EditFieldFormProps<'text'>) {
   });
 
   async function onSubmit(data: TextFormSchema) {
-    const fieldData = extractFreeformFieldData({
+    const newTextField = extractFreeformFieldData({
       data,
       fieldType: 'text',
     });
 
     if (props.mode === 'ADD') {
       await props.addFieldBound({
-        newField: fieldData.field,
-        defaultValue: fieldData.defaultValue,
+        newField: newTextField,
       });
       form.reset();
     } else {
       await props.editFieldBound({
-        newField: fieldData.field,
-        defaultValue: fieldData.defaultValue,
+        newField: newTextField,
       });
       props.setIsDialogOpen(false);
-      form.reset(parseFieldIntoFormDefault(fieldData.field)); // reset to new values
+      form.reset(parseFieldIntoFormDefault(newTextField)); // reset to new values
     }
   }
 
@@ -646,24 +638,22 @@ function NumberFieldForm(
   });
 
   async function onSubmit(data: NumberFormSchema) {
-    const fieldData = extractFreeformFieldData({
+    const newNumberField = extractFreeformFieldData({
       data,
       fieldType: 'number',
     });
 
     if (props.mode === 'ADD') {
       await props.addFieldBound({
-        newField: fieldData.field,
-        defaultValue: fieldData.defaultValue,
+        newField: newNumberField,
       });
       form.reset();
     } else {
       await props.editFieldBound({
-        newField: fieldData.field,
-        defaultValue: fieldData.defaultValue,
+        newField: newNumberField,
       });
       props.setIsDialogOpen(false);
-      form.reset(parseFieldIntoFormDefault(fieldData.field)); // reset to new values
+      form.reset(parseFieldIntoFormDefault(newNumberField)); // reset to new values
     }
   }
 
@@ -803,6 +793,12 @@ function SelectFieldForm(
     control: form.control,
     name: 'options',
   });
+  function handleOptionRemove(index: number) {
+    // reset defaultValue when removing to prevent shifting problems
+    form.setValue('defaultValue', '');
+
+    remove(index);
+  }
 
   async function onSubmit(data: SelectFormSchema) {
     const defaultValue = (() => {
@@ -830,13 +826,14 @@ function SelectFieldForm(
       fieldName: data.fieldName,
       options: [emptyOption, ...validOptions],
       value: defaultValue ?? 0, // default to no-select
+      defaultValue: defaultValue,
     };
 
     if (props.mode === 'ADD') {
-      await props.addFieldBound({ newField: newSelectField, defaultValue });
+      await props.addFieldBound({ newField: newSelectField });
       form.reset();
     } else {
-      await props.editFieldBound({ newField: newSelectField, defaultValue });
+      await props.editFieldBound({ newField: newSelectField });
       props.setIsDialogOpen(false);
       form.reset(parseFieldIntoFormDefault(newSelectField)); // reset to new values
     }
@@ -895,7 +892,7 @@ function SelectFieldForm(
                 <RadioGroup
                   className="max-h-[50vh] overflow-y-auto"
                   onValueChange={field.onChange}
-                  defaultValue={String(field.value)}
+                  value={String(field.value)}
                 >
                   {fields.map((option, index) => {
                     return (
@@ -999,8 +996,9 @@ function SelectFieldForm(
                               type="button"
                               variant="ghost"
                               size="icon"
+                              title="Remove option"
                               onClick={() => {
-                                remove(index);
+                                handleOptionRemove(index);
                               }}
                               className="text-destructive hover:bg-destructive/10"
                             >

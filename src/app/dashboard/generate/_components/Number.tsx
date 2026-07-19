@@ -32,12 +32,11 @@ export default function GeneratorNumber({
       }}
       field={field}
       fieldType="number"
-      editFieldBound={async ({ newField, defaultValue }) => {
+      editFieldBound={async ({ newField }) => {
         await editField({
           row,
           column,
           newField,
-          defaultValue,
         });
       }}
     >

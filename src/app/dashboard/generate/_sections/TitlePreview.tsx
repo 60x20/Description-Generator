@@ -16,7 +16,7 @@ export default function TitlePreview({
   return (
     <section className="p-1">
       <p className="relative border-b-2 border-black">
-        <span>{title}</span>
+        <span data-testid="generated-title">{title}</span>
         <span className="absolute right-1 bottom-0 translate-y-full">{`${title.length}/${maxTitleSize}`}</span>
         <CopyButton textToCopy={title} className="absolute right-1 bottom-1" />
       </p>

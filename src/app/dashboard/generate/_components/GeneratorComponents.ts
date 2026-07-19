@@ -30,11 +30,13 @@ interface FieldBase {
   fieldName: string;
   type: keyof FieldMap;
   value: FieldMap[keyof FieldMap]['value'];
+  defaultValue?: FieldMap[keyof FieldMap]['defaultValue'];
 }
 
 interface CheckboxField extends FieldBase {
   type: 'checkbox';
   value: boolean;
+  defaultValue?: CheckboxField['value'];
   description: string;
   title?: TitleWithText;
 }
@@ -43,6 +45,7 @@ interface TextField extends FieldBase {
   type: 'text';
   /** `''` string for no-input */
   value: string;
+  defaultValue?: TextField['value'];
   title?: FreeformTitle;
 }
 
@@ -62,6 +65,7 @@ interface SelectField extends FieldBase {
   type: 'select';
   /** selected option index */
   value: number;
+  defaultValue?: SelectField['value'];
   options: [EmptyOption, ValidOption, ...ValidOption[]];
 }
 
@@ -69,6 +73,7 @@ interface NumberField extends FieldBase {
   type: 'number';
   /** `''` string for no-input */
   value: number | '';
+  defaultValue?: NumberField['value'];
   title?: FreeformTitle;
 }
 
@@ -101,12 +106,10 @@ export type SetField<T extends keyof FieldMap> = (
 
 interface AddFieldParams extends FieldCoords {
   newField: UiField;
-  defaultValue?: UiField['value'];
   addNewRow: false;
 }
 interface AddFieldToNewRowParams {
   newField: UiField;
-  defaultValue?: UiField['value'];
   row: number;
   addNewRow: true;
 }
@@ -118,10 +121,8 @@ export type AddField = (
  */
 export type AddFieldBound = ({
   newField,
-  defaultValue,
 }: {
   newField: UiField;
-  defaultValue?: UiField['value'];
 }) => Promise<void>;
 
 export type RemoveField = (params: FieldCoords) => Promise<void>;
@@ -129,13 +130,12 @@ export type RemoveFieldBound = () => Promise<void>;
 
 interface EditFieldParams<T extends keyof FieldMap> extends FieldCoords {
   newField: FieldMap[T];
-  defaultValue?: FieldMap[T]['value'];
 }
 export type EditField<T extends keyof FieldMap> = (
   params: EditFieldParams<T>,
 ) => Promise<void>;
 export type EditFieldBound<T extends keyof FieldMap> = (
-  params: Pick<EditFieldParams<T>, 'newField' | 'defaultValue'>,
+  params: Pick<EditFieldParams<T>, 'newField'>,
 ) => Promise<void>;
 
 /** All data related to a generator component to render the component */

@@ -28,12 +28,11 @@ export default function GeneratorCheckbox({
       }}
       field={field}
       fieldType="checkbox"
-      editFieldBound={async ({ newField, defaultValue }) => {
+      editFieldBound={async ({ newField }) => {
         await editField({
           row,
           column,
           newField,
-          defaultValue,
         });
       }}
     >

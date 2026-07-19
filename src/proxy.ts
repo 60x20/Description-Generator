@@ -2,6 +2,8 @@ import { withAuth } from '@kinde-oss/kinde-auth-nextjs/middleware';
 
 export default withAuth({
   publicPaths: ['/'],
+  isReturnToCurrentPage: true,
+  loginPage: '/api/auth/login',
 });
 
 export const config = {

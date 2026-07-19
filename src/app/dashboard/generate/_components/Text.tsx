@@ -28,12 +28,11 @@ export default function GeneratorText({
       }}
       field={field}
       fieldType="text"
-      editFieldBound={async ({ newField, defaultValue }) => {
+      editFieldBound={async ({ newField }) => {
         await editField({
           row,
           column,
           newField,
-          defaultValue,
         });
       }}
     >
