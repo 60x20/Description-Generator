@@ -124,12 +124,14 @@ export const mockFieldMatrix: FieldMatrix = [
       title: { addToTitle: true, order: 'left', priority: 'high' },
       type: 'text',
       value: 'Los Angeles',
+      defaultValue: 'Los Angeles',
     },
     {
       fieldName: 'Area',
       title: { addToTitle: true, order: 'left', priority: 'mid' },
       type: 'number',
       value: 100,
+      defaultValue: 100,
     },
   ],
   [
@@ -139,6 +141,7 @@ export const mockFieldMatrix: FieldMatrix = [
       title: { text: 'BALCONY' },
       type: 'checkbox',
       value: true,
+      defaultValue: true,
     },
     {
       fieldName: 'Has Refrigerator',
@@ -159,6 +162,7 @@ export const mockFieldMatrix: FieldMatrix = [
       fieldName: 'Heating System',
       type: 'select',
       value: 1,
+      defaultValue: 1,
       options: [
         emptyOption,
         {
