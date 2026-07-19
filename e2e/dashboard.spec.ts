@@ -89,6 +89,7 @@ test.describe('/dashboard', () => {
         await expect(checkboxFieldForm.saveButton).toBeDisabled();
 
         // edit inputs should be prepopulated
+        /** @TODO prefer implementing a re-usable .readValues() method or intercept submission */
         // top-level
         await expect(checkboxFieldForm.nameInput).toHaveValue(
           mockCheckboxFieldData.fieldName,
