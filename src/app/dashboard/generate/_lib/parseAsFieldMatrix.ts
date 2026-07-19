@@ -26,7 +26,10 @@ export default function parseAsFieldMatrix({
           fieldName: dbField.field_name,
           description: dbField.description!,
           value: Boolean(dbField.default_value),
-          defaultValue: Boolean(dbField.default_value),
+          defaultValue:
+            dbField.default_value === null
+              ? undefined
+              : Boolean(dbField.default_value),
           ...(dbField.title
             ? {
                 title: {
