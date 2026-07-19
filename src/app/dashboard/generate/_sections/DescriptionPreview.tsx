@@ -20,7 +20,7 @@ export default function DescriptionPreview({
       >
         {description}
       </div>
-      <CopyButton elementRef={ref} className="absolute -top-4 right-1" />
+      <CopyButton elementRef={ref} className="absolute top-0 right-1" />
     </section>
   );
 }
