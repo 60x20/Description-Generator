@@ -793,6 +793,12 @@ function SelectFieldForm(
     control: form.control,
     name: 'options',
   });
+  function handleOptionRemove(index: number) {
+    // reset defaultValue when removing to prevent shifting problems
+    form.setValue('defaultValue', '');
+
+    remove(index);
+  }
 
   async function onSubmit(data: SelectFormSchema) {
     const defaultValue = (() => {
@@ -886,7 +892,7 @@ function SelectFieldForm(
                 <RadioGroup
                   className="max-h-[50vh] overflow-y-auto"
                   onValueChange={field.onChange}
-                  defaultValue={String(field.value)}
+                  value={String(field.value)}
                 >
                   {fields.map((option, index) => {
                     return (
@@ -992,7 +998,7 @@ function SelectFieldForm(
                               size="icon"
                               title="Remove option"
                               onClick={() => {
-                                remove(index);
+                                handleOptionRemove(index);
                               }}
                               className="text-destructive hover:bg-destructive/10"
                             >
