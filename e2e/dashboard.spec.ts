@@ -172,6 +172,30 @@ test.describe('/dashboard', () => {
           await expect(createdSelectField).toBeVisible();
         });
 
+        test('should edit options', async ({ generatePage }) => {
+          const selectField = generatePage.getSelectField(
+            mockSelectFieldData.defaultValue,
+            mockSelectFieldData.options,
+          );
+
+          // open edit menu
+          const selectEditFieldForm =
+            await generatePage.openSelectEditFieldForm(selectField);
+
+          // pick last as default then delete last to check index shifting problems
+          await selectEditFieldForm.selectOptionAsDefault(
+            mockSelectFieldData.options.length - 1,
+          );
+          await selectEditFieldForm.deleteOption(
+            mockSelectFieldData.options.length - 1,
+          );
+          await selectEditFieldForm.saveButton.click();
+
+          // expect the element to have an empty value
+          await expect(
+            generatePage.getSelectField('', mockSelectFieldData.options),
+          ).toBeVisible();
+        });
       });
     });
   });

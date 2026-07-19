@@ -98,4 +98,14 @@ export default class SelectFieldForm {
     // fill title order
     await this.selectTitleOrder(optionData.titleOrder);
   }
+
+  async selectOptionAsDefault(index: number) {
+    await this.defaultValueRadioGroup.getByRole('radio').nth(index).check();
+  }
+  async deleteOption(index: number) {
+    await this.page
+      .getByRole('button', { name: 'Remove option' })
+      .nth(index)
+      .click();
+  }
 }

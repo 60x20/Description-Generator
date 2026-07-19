@@ -62,6 +62,15 @@ export default class GeneratePage {
           : '',
     });
   }
+  async openSelectFieldContextMenu(selectField: Locator) {
+    await selectField.click({ button: 'right' });
+  }
+  async openSelectEditFieldForm(selectField: Locator) {
+    await this.openSelectFieldContextMenu(selectField);
+    await this.page.getByRole('menuitem', { name: 'Edit' }).click();
+
+    return new SelectFieldForm(this.page);
+  }
   async openAddSelectFieldForm() {
     await this.firstAddFieldButton.click();
     await this.page.getByRole('button', { name: 'Add Select Field' }).click();
