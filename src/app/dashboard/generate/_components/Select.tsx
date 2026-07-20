@@ -1,5 +1,6 @@
 'use client';
 
+import { Field } from '@/components/ui/field';
 import FieldContextMenu from './FieldContextMenu';
 import type { GeneratorSelectProps } from './GeneratorComponents';
 
@@ -12,6 +13,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
+import { Label } from '@/components/ui/label';
 
 /**
  * Adds the title and the description attached the to selected option,
@@ -48,34 +50,37 @@ export default function GeneratorSelect({
         });
       }}
     >
-      <Select
-        name={fieldName}
-        onValueChange={changeHandler}
-        // render 0 as '' to trigger placeholder
-        value={String(value || '')}
-      >
-        <SelectTrigger className="w-48">
-          <SelectValue placeholder={field.fieldName} />
-        </SelectTrigger>
+      <Field orientation="horizontal">
+        <Label htmlFor={`select-${row}-${column}`}>{fieldName}</Label>
+        <Select
+          name={fieldName}
+          onValueChange={changeHandler}
+          // render 0 as '' to trigger placeholder
+          value={String(value || '')}
+        >
+          <SelectTrigger className="w-48" id={`select-${row}-${column}`}>
+            <SelectValue placeholder={field.fieldName} />
+          </SelectTrigger>
 
-        <SelectContent position="popper">
-          <SelectGroup>
-            <SelectLabel>{fieldName}</SelectLabel>
-            {options.map((option, index) =>
-              option.optionName === null ? (
-                // make sure 0 has '' as value to trigger placeholder
-                <SelectItem key={'0'} value={''}>
-                  &nbsp;
-                </SelectItem>
-              ) : (
-                <SelectItem key={index} value={String(index)}>
-                  {option.optionName}
-                </SelectItem>
-              ),
-            )}
-          </SelectGroup>
-        </SelectContent>
-      </Select>
+          <SelectContent position="popper">
+            <SelectGroup>
+              <SelectLabel>{fieldName}</SelectLabel>
+              {options.map((option, index) =>
+                option.optionName === null ? (
+                  // make sure 0 has '' as value to trigger placeholder
+                  <SelectItem key={'0'} value={''}>
+                    &nbsp;
+                  </SelectItem>
+                ) : (
+                  <SelectItem key={index} value={String(index)}>
+                    {option.optionName}
+                  </SelectItem>
+                ),
+              )}
+            </SelectGroup>
+          </SelectContent>
+        </Select>
+      </Field>
     </FieldContextMenu>
   );
 }
