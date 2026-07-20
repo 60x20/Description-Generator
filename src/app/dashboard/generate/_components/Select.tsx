@@ -29,7 +29,8 @@ export default function GeneratorSelect({
   column,
 }: GeneratorSelectProps) {
   function changeHandler(val: string) {
-    setField({ row, column, newValue: Number(val) });
+    // save no-select ('') as 0
+    setField({ row, column, newValue: Number(val || 0) });
   }
 
   return (
@@ -50,17 +51,20 @@ export default function GeneratorSelect({
       <Select
         name={fieldName}
         onValueChange={changeHandler}
-        value={String(value)}
+        // render 0 as '' to trigger placeholder
+        value={String(value || '')}
       >
         <SelectTrigger className="w-48">
-          <SelectValue />
+          <SelectValue placeholder={field.fieldName} />
         </SelectTrigger>
+
         <SelectContent position="popper">
           <SelectGroup>
             <SelectLabel>{fieldName}</SelectLabel>
             {options.map((option, index) =>
               option.optionName === null ? (
-                <SelectItem key={'0'} value={'0'}>
+                // make sure 0 has '' as value to trigger placeholder
+                <SelectItem key={'0'} value={''}>
                   &nbsp;
                 </SelectItem>
               ) : (
