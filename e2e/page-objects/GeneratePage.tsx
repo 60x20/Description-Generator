@@ -1,7 +1,6 @@
 import type { Locator, Page } from '@playwright/test';
 import CheckboxFieldForm from './CheckboxFieldForm';
 import SelectFieldForm from './SelectFieldForm';
-import type { SchemaMap } from '@/app/dashboard/generate/_components/FieldForm';
 
 export default class GeneratePage {
   readonly page: Page;
@@ -49,18 +48,8 @@ export default class GeneratePage {
     return new CheckboxFieldForm(this.page);
   }
 
-  /** @TODO prefer labels; located through selected option */
-  getSelectField(
-    selectedValue: SchemaMap['select']['defaultValue'],
-    options: SchemaMap['select']['options'],
-  ) {
-    return this.page.getByRole('combobox').filter({
-      hasText:
-        selectedValue !== '' && selectedValue !== 0
-          ? // remove 1 since empty option isn't included
-            options[selectedValue - 1].optionName
-          : '',
-    });
+  getSelectField(fieldName: string) {
+    return this.page.getByRole('combobox', { name: fieldName });
   }
   async openSelectFieldContextMenu(selectField: Locator) {
     await selectField.click({ button: 'right' });

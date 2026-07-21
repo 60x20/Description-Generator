@@ -166,16 +166,14 @@ test.describe('/dashboard', () => {
 
           // make sure created
           const createdSelectField = generatePage.getSelectField(
-            mockSelectFieldData.defaultValue,
-            mockSelectFieldData.options,
+            mockSelectFieldData.fieldName,
           );
           await expect(createdSelectField).toBeVisible();
         });
 
         test('should edit options', async ({ generatePage }) => {
           const selectField = generatePage.getSelectField(
-            mockSelectFieldData.defaultValue,
-            mockSelectFieldData.options,
+            mockSelectFieldData.fieldName,
           );
 
           // open edit menu
@@ -191,10 +189,8 @@ test.describe('/dashboard', () => {
           );
           await selectEditFieldForm.saveButton.click();
 
-          // expect the element to have an empty value
-          await expect(
-            generatePage.getSelectField('', mockSelectFieldData.options),
-          ).toBeVisible();
+          // expect the element to render placeholder
+          await expect(selectField).toHaveText(mockSelectFieldData.fieldName);
         });
       });
     });
