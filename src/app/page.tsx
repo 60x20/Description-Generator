@@ -5,6 +5,7 @@ import {
 
 import { Button } from '@/components/ui/button';
 import Image from 'next/image';
+import { ThemeToggle } from '@/components/ThemeToggle';
 import { FaGithub } from 'react-icons/fa';
 import Link from 'next/link';
 
@@ -44,6 +45,7 @@ export default function Home() {
             <FaGithub />
           </Link>
         </Button>
+        <ThemeToggle />
       </footer>
     </>
   );
