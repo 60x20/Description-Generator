@@ -31,13 +31,24 @@ export default function Home() {
           </div>
         </header>
         <Separator />
-        <main className="flex grow flex-col text-center">
+        <main className="flex grow flex-col gap-4 text-center">
           <h1 className="mt-4 text-3xl">
             Generate <b>Descriptions</b> and <b>Titles</b> for your Ads simply
             by selecting
           </h1>
-          <section>
-            {/* <Image></Image> */}
+          <section className="flew-row flex justify-center p-4">
+            <div className="relative">
+              {/* Glow Effect */}
+              <div className="absolute -inset-1 rounded-2xl bg-linear-to-r from-indigo-500 to-purple-500 opacity-20 blur-xl" />
+              <div className="relative rounded bg-gray-100 p-3 shadow-2xl">
+                <Image
+                  src="/generate.png"
+                  width={640}
+                  height={360}
+                  alt="Generation demo"
+                />
+              </div>
+            </div>
           </section>
         </main>
       </div>
