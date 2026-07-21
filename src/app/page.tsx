@@ -5,6 +5,8 @@ import {
 
 import { Button } from '@/components/ui/button';
 import Image from 'next/image';
+import { FaGithub } from 'react-icons/fa';
+import Link from 'next/link';
 
 export default function Home() {
   return (
@@ -36,7 +38,13 @@ export default function Home() {
           </section>
         </main>
       </div>
-      <footer className="bg-black text-white">footer</footer>
+      <footer className="flex flex-row justify-center gap-2 bg-black p-1">
+        <Button asChild>
+          <Link href={process.env.GITHUB_URL!} target="_blank">
+            <FaGithub />
+          </Link>
+        </Button>
+      </footer>
     </>
   );
 }
