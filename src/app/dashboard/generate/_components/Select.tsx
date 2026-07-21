@@ -50,7 +50,7 @@ export default function GeneratorSelect({
         });
       }}
     >
-      <Field orientation="horizontal">
+      <Field orientation="horizontal" className="w-fit">
         <Label htmlFor={`select-${row}-${column}`}>{fieldName}</Label>
         <Select
           name={fieldName}
