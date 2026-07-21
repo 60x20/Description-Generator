@@ -8,6 +8,7 @@ import Image from 'next/image';
 import { ThemeToggle } from '@/components/ThemeToggle';
 import { FaGithub } from 'react-icons/fa';
 import Link from 'next/link';
+import { Separator } from '@/components/ui/separator';
 
 export default function Home() {
   return (
@@ -29,6 +30,7 @@ export default function Home() {
             </Button>
           </div>
         </header>
+        <Separator />
         <main className="flex grow flex-col text-center">
           <h1 className="mt-4 text-3xl">
             Generate <b>Descriptions</b> and <b>Titles</b> for your Ads simply
