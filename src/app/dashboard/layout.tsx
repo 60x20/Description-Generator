@@ -13,7 +13,7 @@ export default function DashboardLayout({
         <Sidebar />
         <div className="grid min-h-dvh grid-rows-[auto_1fr]">
           <Header />
-          <main className="bg-slate-100">{children}</main>
+          <main>{children}</main>
         </div>
       </EditModeProvider>
     </div>

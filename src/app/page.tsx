@@ -13,7 +13,7 @@ export default function Home() {
   return (
     <>
       <div className="flex min-h-dvh flex-col">
-        <header className="flew-row flex items-center justify-between bg-white p-1 text-center text-black">
+        <header className="flew-row flex items-center justify-between p-1 text-center">
           {/* left group */}
           <div className="flex flex-row items-center gap-4">
             <Image src="/generate.svg" width={32} height={32} alt="icon" />
@@ -29,7 +29,7 @@ export default function Home() {
             </Button>
           </div>
         </header>
-        <main className="flex grow flex-col bg-gray-200 text-center">
+        <main className="flex grow flex-col text-center">
           <h1 className="mt-4 text-3xl">
             Generate <b>Descriptions</b> and <b>Titles</b> for your Ads simply
             by selecting
