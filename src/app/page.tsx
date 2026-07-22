@@ -45,7 +45,7 @@ export default function Home() {
               <div className="absolute -inset-1 rounded-2xl bg-linear-to-r from-indigo-500 to-purple-500 opacity-20 blur-xl" />
               <div className="relative rounded bg-gray-100 p-3 shadow-2xl">
                 <Image
-                  src="/generate.png"
+                  src="/dashboard_generate.png"
                   width={640}
                   height={360}
                   alt="Generation demo"
