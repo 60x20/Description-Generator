@@ -9,6 +9,7 @@ import { ThemeToggle } from '@/components/ThemeToggle';
 import { FaGithub } from 'react-icons/fa';
 import Link from 'next/link';
 import { Separator } from '@/components/ui/separator';
+import { HowItWorks } from './_components/HowItWorks';
 
 export default function Home() {
   return (
@@ -21,7 +22,9 @@ export default function Home() {
           </div>
           {/* right group */}
           <div className="flex flex-row items-center gap-2">
-            <span>how it works</span>
+            <Button asChild variant={'ghost'}>
+              <Link href="/#how-it-works">How It Works</Link>
+            </Button>
             <Button asChild>
               <LoginLink>Log in</LoginLink>
             </Button>
@@ -52,6 +55,8 @@ export default function Home() {
           </section>
         </main>
       </div>
+      <Separator />
+      <HowItWorks />
       <footer className="flex flex-row justify-center gap-2 bg-black p-1">
         <Button asChild>
           <Link href={process.env.GITHUB_URL!} target="_blank">
