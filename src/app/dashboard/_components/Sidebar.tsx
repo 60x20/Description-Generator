@@ -15,7 +15,7 @@ import {
 
 import { useEditModeContext } from '@/app/dashboard/generate/_contexts/EditModeProvider';
 
-export default function Sidebar() {
+export default function Sidebar({ className }: React.ComponentProps<'aside'>) {
   const pathname = usePathname();
 
   const { editMode, setEditMode } = useEditModeContext();
@@ -35,6 +35,7 @@ export default function Sidebar() {
       className={cn(
         'flex min-h-dvh flex-col justify-between bg-slate-800 p-2 transition-all duration-300',
         panelExpanded ? 'w-48' : 'w-16',
+        className,
       )}
     >
       <div className="flex flex-col gap-4">
