@@ -37,7 +37,7 @@ export default function GeneratorText({
       }}
     >
       <Field orientation="horizontal" className="w-fit">
-        <Label htmlFor={`number-${row}-${column}`}>{fieldName}</Label>
+        <Label htmlFor={`text-${row}-${column}`}>{fieldName}</Label>
         <Input
           id={`text-${row}-${column}`}
           onChange={changeHandler}

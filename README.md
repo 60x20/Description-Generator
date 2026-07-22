@@ -11,13 +11,13 @@ A Full-Stack SaaS for generating description and titles from custom-made fields.
 ## Demos
 
 <p align="center">
-  <img src="./public/generate.png" alt="Generation demo" width="800" />
+  <img src="./public/dashboard_generate.png" alt="Generation demo" width="800" />
   <br />
   <em>Description Generation</em>
 </p>
 
 <p align="center">
-  <img src="./public/edit_field.png" alt="Field Editing Demo" width="800" />
+  <img src="./public/field-editing.png" alt="Field Editing Demo" width="800" />
   <br />
   <em>Field Editing</em>
 </p>

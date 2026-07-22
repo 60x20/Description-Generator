@@ -1,3 +1,4 @@
+import { ThemeToggle } from '@/components/ThemeToggle';
 import { Button } from '@/components/ui/button';
 import { LogoutLink } from '@kinde-oss/kinde-auth-nextjs';
 import { getKindeServerSession } from '@kinde-oss/kinde-auth-nextjs/server';
@@ -25,6 +26,7 @@ export default async function Header() {
       ) : (
         <CircleUserRound />
       )}
+      <ThemeToggle variant={'outline'} />
     </header>
   );
 }
