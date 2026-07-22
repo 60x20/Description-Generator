@@ -31,8 +31,8 @@ export default function Home() {
           </div>
         </header>
         <Separator />
-        <main className="flex grow flex-col gap-4 text-center">
-          <h1 className="mt-4 text-3xl">
+        <main className="flex grow flex-col gap-8 text-center">
+          <h1 className="mt-8 text-3xl">
             Generate <b>Descriptions</b> and <b>Titles</b> for your Ads simply
             by selecting
           </h1>
