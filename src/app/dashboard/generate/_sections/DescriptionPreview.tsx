@@ -14,7 +14,7 @@ export default function DescriptionPreview({
   return (
     <section className="relative p-1">
       <div
-        className="flex flex-col gap-4"
+        className="flex flex-col gap-4 [&>*:first-child]:pr-20"
         ref={ref}
         data-testid="generated-description"
       >
