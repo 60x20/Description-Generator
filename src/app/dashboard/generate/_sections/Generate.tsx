@@ -23,8 +23,12 @@ import { Separator } from '@/components/ui/separator';
 interface GenerateProps {
   /** will be altered on the UI, without saving to DB */
   initialFieldMatrix: FieldMatrix;
+  maxTitleSize?: number;
 }
-export default function Generate({ initialFieldMatrix }: GenerateProps) {
+export default function Generate({
+  initialFieldMatrix,
+  maxTitleSize = 100,
+}: GenerateProps) {
   const [fieldMatrix, setFieldMatrix] =
     useState<FieldMatrix>(initialFieldMatrix);
 
@@ -100,7 +104,7 @@ export default function Generate({ initialFieldMatrix }: GenerateProps) {
         }}
       />
       <Separator />
-      <TitlePreview {...{ fieldMatrix }} />
+      <TitlePreview {...{ fieldMatrix, maxTitleSize }} />
       <Separator />
       <DescriptionPreview {...{ fieldMatrix }} />
     </div>

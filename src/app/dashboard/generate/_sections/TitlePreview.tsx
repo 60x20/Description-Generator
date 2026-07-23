@@ -8,10 +8,12 @@ import CopyButton from '@/components/CopyButton';
 
 export default function TitlePreview({
   fieldMatrix,
+  maxTitleSize,
 }: {
   fieldMatrix: FieldMatrix;
+  maxTitleSize: number;
 }) {
-  const title = generateTitle(fieldMatrix);
+  const title = generateTitle(fieldMatrix, maxTitleSize);
 
   return (
     <section className="p-1">
@@ -24,10 +26,8 @@ export default function TitlePreview({
   );
 }
 
-/** @TODO make maxTitleSize a dynamic user preference */
-const maxTitleSize = 100;
 export type FlattenedTitles = Record<Priorities, TitleWithText[]>;
-function generateTitle(fieldMatrix: FieldMatrix): string {
+function generateTitle(fieldMatrix: FieldMatrix, maxTitleSize: number): string {
   const titles = flattenIntoTitles(fieldMatrix);
 
   const selectedTitles = selectTitlesUntilLimit(titles, maxTitleSize);
