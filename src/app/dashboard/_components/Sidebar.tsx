@@ -18,7 +18,7 @@ import { useEditModeContext } from '@/app/dashboard/generate/_contexts/EditModeP
 export default function Sidebar({ className }: React.ComponentProps<'aside'>) {
   const pathname = usePathname();
 
-  const { editMode, setEditMode } = useEditModeContext();
+  const { editMode, updateEditMode } = useEditModeContext();
 
   const [panelExpanded, setPanelExpanded] = useState(false);
 
@@ -77,7 +77,7 @@ export default function Sidebar({ className }: React.ComponentProps<'aside'>) {
         <div className="flex flex-col gap-4">
           <Button
             onClick={() => {
-              setEditMode(!editMode);
+              updateEditMode(!editMode);
             }}
           >
             Edit mode{' '}
