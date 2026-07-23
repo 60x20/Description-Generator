@@ -22,12 +22,18 @@ const {
   calculateTextLengthFromTitles,
 } = testExports!;
 
+const mockMaxTitleSize = 100;
+
 describe('generateTitle()', () => {
   it('should generate title correctly', () => {
-    expect(generateTitle(mockFieldMatrix)).toBe(mockGeneratedTitle);
+    expect(generateTitle(mockFieldMatrix, mockMaxTitleSize)).toBe(
+      mockGeneratedTitle,
+    );
   });
   it('should handle sparse input correctly', () => {
-    expect(generateTitle(mockSparseFieldMatrix)).toBe(mockSparseGeneratedTitle);
+    expect(generateTitle(mockSparseFieldMatrix, mockMaxTitleSize)).toBe(
+      mockSparseGeneratedTitle,
+    );
   });
 });
 describe('flattenIntoTitles()', () => {
