@@ -43,7 +43,7 @@ export default function FieldContextMenu({
   return editMode ? (
     <>
       <ContextMenu>
-        <ContextMenuTrigger>{children}</ContextMenuTrigger>
+        <ContextMenuTrigger asChild>{children}</ContextMenuTrigger>
         <ContextMenuContent>
           <ContextMenuGroup>
             <ContextMenuItem
