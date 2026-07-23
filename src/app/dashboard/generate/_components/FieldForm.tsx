@@ -53,7 +53,7 @@ const requiredStringSchema = z.string().trim().min(1).max(255);
 /** could be an empty string */
 const optionalStringSchema = z.string().trim().max(255);
 const optionalNumberSchema = z.union([z.number(), z.literal('')]);
-const optionalNumberFromStringInputSchema = z
+export const optionalNumberFromStringInputSchema = z
   .string() // tell RHF the input is string
   .or(z.number()) // also allow numbers
   .transform((val) => {

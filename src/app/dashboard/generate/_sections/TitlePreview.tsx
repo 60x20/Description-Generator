@@ -15,6 +15,9 @@ import {
   ContextMenuItem,
   ContextMenuTrigger,
 } from '@/components/ui/context-menu';
+import z from 'zod';
+import { optionalNumberFromStringInputSchema } from '../_components/FieldForm';
+
 export default function TitlePreview({
   fieldMatrix,
   maxTitleSize,
@@ -61,6 +64,10 @@ function MaxTitleSizeEditMenu({
     </>
   );
 }
+
+const maxTitleSizeSchema = z.object({
+  size: optionalNumberFromStringInputSchema,
+});
 export type FlattenedTitles = Record<Priorities, TitleWithText[]>;
 function generateTitle(fieldMatrix: FieldMatrix, maxTitleSize: number): string {
   const titles = flattenIntoTitles(fieldMatrix);
