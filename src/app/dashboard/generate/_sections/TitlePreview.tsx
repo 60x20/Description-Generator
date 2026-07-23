@@ -15,7 +15,25 @@ import {
   ContextMenuItem,
   ContextMenuTrigger,
 } from '@/components/ui/context-menu';
+import { useState } from 'react';
+
+import {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from '@/components/ui/dialog';
+
 import z from 'zod';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { Controller, useForm } from 'react-hook-form';
+
+import { Button } from '@/components/ui/button';
+import { Field, FieldGroup } from '@/components/ui/field';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 import { optionalNumberFromStringInputSchema } from '../_components/FieldForm';
 
 export default function TitlePreview({
@@ -42,9 +60,13 @@ export default function TitlePreview({
 
 function MaxTitleSizeEditMenu({
   children,
+  maxTitleSize,
 }: {
   children: React.ReactNode;
+  maxTitleSize: number;
 }) {
+  const [isDialogOpen, setIsDialogOpen] = useState(false);
+
   return (
     <>
       <ContextMenu>
@@ -61,6 +83,13 @@ function MaxTitleSizeEditMenu({
           </ContextMenuGroup>
         </ContextMenuContent>
       </ContextMenu>
+
+      {/* Edit Dialog */}
+      {isDialogOpen && (
+        <MaxTitleSizeEditDialog
+          {...{ maxTitleSize, isDialogOpen, setIsDialogOpen }}
+        />
+      )}
     </>
   );
 }
@@ -68,6 +97,66 @@ function MaxTitleSizeEditMenu({
 const maxTitleSizeSchema = z.object({
   size: optionalNumberFromStringInputSchema,
 });
+function MaxTitleSizeEditDialog({
+  maxTitleSize,
+  isDialogOpen,
+  setIsDialogOpen,
+}: {
+  maxTitleSize: number;
+  isDialogOpen: boolean;
+  setIsDialogOpen: React.Dispatch<React.SetStateAction<boolean>>;
+}) {
+  const form = useForm({
+    defaultValues: { size: maxTitleSize },
+    resolver: zodResolver(maxTitleSizeSchema),
+  });
+
+  async function onSubmit(data: z.infer<typeof maxTitleSizeSchema>) {
+    setIsDialogOpen(false);
+    form.reset({ size: data.size }); // reset to new value
+  }
+
+  return (
+    <Dialog {...{ open: isDialogOpen, onOpenChange: setIsDialogOpen }}>
+      <DialogContent className="sm:max-w-sm">
+        <DialogHeader>
+          <DialogTitle>Edit Max Title Size</DialogTitle>
+        </DialogHeader>
+
+        <form onSubmit={form.handleSubmit(onSubmit)}>
+          <FieldGroup className="pb-2">
+            <Controller
+              control={form.control}
+              name="size"
+              render={({ field }) => {
+                return (
+                  <Field>
+                    <Label htmlFor={field.name}>Max Title Size</Label>
+                    <Input type="number" {...field} id={field.name} />
+                  </Field>
+                );
+              }}
+            />
+          </FieldGroup>
+
+          <DialogFooter>
+            <DialogClose asChild>
+              <Button variant="outline">Cancel</Button>
+            </DialogClose>
+            <Button
+              type="submit"
+              // disable if not modified
+              disabled={!form.formState.isDirty || form.formState.isSubmitting}
+            >
+              Save
+            </Button>
+          </DialogFooter>
+        </form>
+      </DialogContent>
+    </Dialog>
+  );
+}
+
 export type FlattenedTitles = Record<Priorities, TitleWithText[]>;
 function generateTitle(fieldMatrix: FieldMatrix, maxTitleSize: number): string {
   const titles = flattenIntoTitles(fieldMatrix);
