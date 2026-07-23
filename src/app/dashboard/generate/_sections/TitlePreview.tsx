@@ -1,3 +1,5 @@
+'use client';
+
 import {
   prioritiesHighToLow,
   type FieldMatrix,
@@ -6,6 +8,13 @@ import {
 } from '../_components/GeneratorComponents';
 import CopyButton from '@/components/CopyButton';
 
+import {
+  ContextMenu,
+  ContextMenuContent,
+  ContextMenuGroup,
+  ContextMenuItem,
+  ContextMenuTrigger,
+} from '@/components/ui/context-menu';
 export default function TitlePreview({
   fieldMatrix,
   maxTitleSize,
@@ -20,12 +29,38 @@ export default function TitlePreview({
       <p className="relative flex flex-row items-end justify-between border-b-2 border-black dark:border-white">
         <span data-testid="generated-title">{title}</span>
         <CopyButton textToCopy={title} className="-translate-1" />
-        <span className="absolute right-1 bottom-0 translate-y-full">{`${title.length}/${maxTitleSize}`}</span>
+        <MaxTitleSizeEditMenu {...{ maxTitleSize }}>
+          <span className="absolute right-1 bottom-0 translate-y-full">{`${title.length}/${maxTitleSize}`}</span>
+        </MaxTitleSizeEditMenu>
       </p>
     </section>
   );
 }
 
+function MaxTitleSizeEditMenu({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <>
+      <ContextMenu>
+        <ContextMenuTrigger asChild>{children}</ContextMenuTrigger>
+        <ContextMenuContent>
+          <ContextMenuGroup>
+            <ContextMenuItem
+              onClick={() => {
+                setIsDialogOpen(true);
+              }}
+            >
+              Edit Max Title Size
+            </ContextMenuItem>
+          </ContextMenuGroup>
+        </ContextMenuContent>
+      </ContextMenu>
+    </>
+  );
+}
 export type FlattenedTitles = Record<Priorities, TitleWithText[]>;
 function generateTitle(fieldMatrix: FieldMatrix, maxTitleSize: number): string {
   const titles = flattenIntoTitles(fieldMatrix);
