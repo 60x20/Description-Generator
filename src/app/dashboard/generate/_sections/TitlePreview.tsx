@@ -1,3 +1,5 @@
+'use client';
+
 import {
   prioritiesHighToLow,
   type FieldMatrix,
@@ -6,28 +8,170 @@ import {
 } from '../_components/GeneratorComponents';
 import CopyButton from '@/components/CopyButton';
 
+import {
+  ContextMenu,
+  ContextMenuContent,
+  ContextMenuGroup,
+  ContextMenuItem,
+  ContextMenuTrigger,
+} from '@/components/ui/context-menu';
+import { useState } from 'react';
+
+import {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from '@/components/ui/dialog';
+
+import z from 'zod';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { Controller, useForm } from 'react-hook-form';
+
+import { Button } from '@/components/ui/button';
+import { Field, FieldGroup } from '@/components/ui/field';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { optionalNumberFromStringInputSchema } from '../_components/FieldForm';
+
+interface TitlePreviewProps {
+  fieldMatrix: FieldMatrix;
+  maxTitleSize: number;
+  updateMaxTitleSize: (newMaxTitleSize: number) => Promise<void>;
+}
 export default function TitlePreview({
   fieldMatrix,
-}: {
-  fieldMatrix: FieldMatrix;
-}) {
-  const title = generateTitle(fieldMatrix);
+  maxTitleSize,
+  updateMaxTitleSize,
+}: TitlePreviewProps) {
+  const title = generateTitle(fieldMatrix, maxTitleSize);
 
   return (
     <section className="p-1">
       <p className="relative flex flex-row items-end justify-between border-b-2 border-black dark:border-white">
         <span data-testid="generated-title">{title}</span>
         <CopyButton textToCopy={title} className="-translate-1" />
-        <span className="absolute right-1 bottom-0 translate-y-full">{`${title.length}/${maxTitleSize}`}</span>
+        <MaxTitleSizeEditMenu {...{ maxTitleSize, updateMaxTitleSize }}>
+          <span className="absolute right-1 bottom-0 translate-y-full">{`${title.length}/${maxTitleSize}`}</span>
+        </MaxTitleSizeEditMenu>
       </p>
     </section>
   );
 }
 
-/** @TODO make maxTitleSize a dynamic user preference */
-const maxTitleSize = 100;
+function MaxTitleSizeEditMenu({
+  children,
+  maxTitleSize,
+  updateMaxTitleSize,
+}: {
+  children: React.ReactNode;
+  maxTitleSize: number;
+  updateMaxTitleSize: TitlePreviewProps['updateMaxTitleSize'];
+}) {
+  const [isDialogOpen, setIsDialogOpen] = useState(false);
+
+  return (
+    <>
+      <ContextMenu>
+        <ContextMenuTrigger asChild>{children}</ContextMenuTrigger>
+        <ContextMenuContent>
+          <ContextMenuGroup>
+            <ContextMenuItem
+              onClick={() => {
+                setIsDialogOpen(true);
+              }}
+            >
+              Edit Max Title Size
+            </ContextMenuItem>
+          </ContextMenuGroup>
+        </ContextMenuContent>
+      </ContextMenu>
+
+      {/* Edit Dialog */}
+      {isDialogOpen && (
+        <MaxTitleSizeEditDialog
+          {...{
+            maxTitleSize,
+            updateMaxTitleSize,
+            isDialogOpen,
+            setIsDialogOpen,
+          }}
+        />
+      )}
+    </>
+  );
+}
+
+const maxTitleSizeSchema = z.object({
+  size: optionalNumberFromStringInputSchema,
+});
+function MaxTitleSizeEditDialog({
+  maxTitleSize,
+  updateMaxTitleSize,
+  isDialogOpen,
+  setIsDialogOpen,
+}: {
+  maxTitleSize: number;
+  isDialogOpen: boolean;
+  setIsDialogOpen: React.Dispatch<React.SetStateAction<boolean>>;
+  updateMaxTitleSize: TitlePreviewProps['updateMaxTitleSize'];
+}) {
+  const form = useForm({
+    defaultValues: { size: maxTitleSize },
+    resolver: zodResolver(maxTitleSizeSchema),
+  });
+
+  async function onSubmit(data: z.infer<typeof maxTitleSizeSchema>) {
+    await updateMaxTitleSize(data.size === '' ? 100 : data.size);
+    setIsDialogOpen(false);
+    form.reset({ size: data.size }); // reset to new value
+  }
+
+  return (
+    <Dialog {...{ open: isDialogOpen, onOpenChange: setIsDialogOpen }}>
+      <DialogContent className="sm:max-w-sm">
+        <DialogHeader>
+          <DialogTitle>Edit Max Title Size</DialogTitle>
+        </DialogHeader>
+
+        <form onSubmit={form.handleSubmit(onSubmit)}>
+          <FieldGroup className="pb-2">
+            <Controller
+              control={form.control}
+              name="size"
+              render={({ field }) => {
+                return (
+                  <Field>
+                    <Label htmlFor={field.name}>Max Title Size</Label>
+                    <Input type="number" {...field} id={field.name} />
+                  </Field>
+                );
+              }}
+            />
+          </FieldGroup>
+
+          <DialogFooter>
+            <DialogClose asChild>
+              <Button variant="outline">Cancel</Button>
+            </DialogClose>
+            <Button
+              type="submit"
+              // disable if not modified
+              disabled={!form.formState.isDirty || form.formState.isSubmitting}
+            >
+              Save
+            </Button>
+          </DialogFooter>
+        </form>
+      </DialogContent>
+    </Dialog>
+  );
+}
+
 export type FlattenedTitles = Record<Priorities, TitleWithText[]>;
-function generateTitle(fieldMatrix: FieldMatrix): string {
+function generateTitle(fieldMatrix: FieldMatrix, maxTitleSize: number): string {
   const titles = flattenIntoTitles(fieldMatrix);
 
   const selectedTitles = selectTitlesUntilLimit(titles, maxTitleSize);

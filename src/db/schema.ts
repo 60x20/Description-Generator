@@ -18,6 +18,7 @@ export const usersTable = pgTable('users', {
   name: varchar({ length: 255 }),
   email: varchar({ length: 255 }).unique(),
   created_at: timestamp({ withTimezone: true }).defaultNow(),
+  max_title_size: integer(),
 });
 
 export const fieldTypeEnum = pgEnum('field_type', [
