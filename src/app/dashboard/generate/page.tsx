@@ -17,7 +17,7 @@ export default async function () {
     <Generate
       {...{
         initialFieldMatrix: parseAsFieldMatrix({ dbFieldsWithOptions }),
-        maxTitleSize: userPreferences.maxTitleSize ?? undefined, // replace null with undefined to use default
+        maxTitleSizeDB: userPreferences.maxTitleSize ?? undefined, // replace null with undefined to use default
       }}
     />
   );

@@ -36,13 +36,16 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { optionalNumberFromStringInputSchema } from '../_components/FieldForm';
 
+interface TitlePreviewProps {
+  fieldMatrix: FieldMatrix;
+  maxTitleSize: number;
+  updateMaxTitleSize: (newMaxTitleSize: number) => Promise<void>;
+}
 export default function TitlePreview({
   fieldMatrix,
   maxTitleSize,
-}: {
-  fieldMatrix: FieldMatrix;
-  maxTitleSize: number;
-}) {
+  updateMaxTitleSize,
+}: TitlePreviewProps) {
   const title = generateTitle(fieldMatrix, maxTitleSize);
 
   return (
@@ -50,7 +53,7 @@ export default function TitlePreview({
       <p className="relative flex flex-row items-end justify-between border-b-2 border-black dark:border-white">
         <span data-testid="generated-title">{title}</span>
         <CopyButton textToCopy={title} className="-translate-1" />
-        <MaxTitleSizeEditMenu {...{ maxTitleSize }}>
+        <MaxTitleSizeEditMenu {...{ maxTitleSize, updateMaxTitleSize }}>
           <span className="absolute right-1 bottom-0 translate-y-full">{`${title.length}/${maxTitleSize}`}</span>
         </MaxTitleSizeEditMenu>
       </p>
@@ -61,9 +64,11 @@ export default function TitlePreview({
 function MaxTitleSizeEditMenu({
   children,
   maxTitleSize,
+  updateMaxTitleSize,
 }: {
   children: React.ReactNode;
   maxTitleSize: number;
+  updateMaxTitleSize: TitlePreviewProps['updateMaxTitleSize'];
 }) {
   const [isDialogOpen, setIsDialogOpen] = useState(false);
 
@@ -87,7 +92,12 @@ function MaxTitleSizeEditMenu({
       {/* Edit Dialog */}
       {isDialogOpen && (
         <MaxTitleSizeEditDialog
-          {...{ maxTitleSize, isDialogOpen, setIsDialogOpen }}
+          {...{
+            maxTitleSize,
+            updateMaxTitleSize,
+            isDialogOpen,
+            setIsDialogOpen,
+          }}
         />
       )}
     </>
@@ -99,12 +109,14 @@ const maxTitleSizeSchema = z.object({
 });
 function MaxTitleSizeEditDialog({
   maxTitleSize,
+  updateMaxTitleSize,
   isDialogOpen,
   setIsDialogOpen,
 }: {
   maxTitleSize: number;
   isDialogOpen: boolean;
   setIsDialogOpen: React.Dispatch<React.SetStateAction<boolean>>;
+  updateMaxTitleSize: TitlePreviewProps['updateMaxTitleSize'];
 }) {
   const form = useForm({
     defaultValues: { size: maxTitleSize },
@@ -112,6 +124,7 @@ function MaxTitleSizeEditDialog({
   });
 
   async function onSubmit(data: z.infer<typeof maxTitleSizeSchema>) {
+    await updateMaxTitleSize(data.size === '' ? 100 : data.size);
     setIsDialogOpen(false);
     form.reset({ size: data.size }); // reset to new value
   }

@@ -13,24 +13,31 @@ import {
   type EditField,
   type FieldMap,
 } from '../_components/GeneratorComponents';
+import { Separator } from '@/components/ui/separator';
 
 // actions
 import addFieldToDbAction from '@/lib/actions/addFieldToDbAction';
 import removeFieldFromDbAction from '@/lib/actions/removeFieldFromDbAction';
 import editFieldInDbAction from '@/lib/actions/editFieldInDbAction';
-import { Separator } from '@/components/ui/separator';
+import updateUserPreferencesAction from '@/lib/actions/updateUserPreferencesAction';
 
 interface GenerateProps {
   /** will be altered on the UI, without saving to DB */
   initialFieldMatrix: FieldMatrix;
-  maxTitleSize?: number;
+  maxTitleSizeDB?: number;
 }
 export default function Generate({
   initialFieldMatrix,
-  maxTitleSize = 100,
+  maxTitleSizeDB = 100,
 }: GenerateProps) {
   const [fieldMatrix, setFieldMatrix] =
     useState<FieldMatrix>(initialFieldMatrix);
+
+  const [maxTitleSize, setMaxTitleSize] = useState(maxTitleSizeDB);
+  async function updateMaxTitleSize(newMaxTitleSize: number) {
+    setMaxTitleSize(newMaxTitleSize);
+    await updateUserPreferencesAction({ maxTitleSize: newMaxTitleSize });
+  }
 
   const setField: SetField<'checkbox' | 'text' | 'number' | 'select'> = ({
     row,
@@ -104,7 +111,7 @@ export default function Generate({
         }}
       />
       <Separator />
-      <TitlePreview {...{ fieldMatrix, maxTitleSize }} />
+      <TitlePreview {...{ fieldMatrix, maxTitleSize, updateMaxTitleSize }} />
       <Separator />
       <DescriptionPreview {...{ fieldMatrix }} />
     </div>
